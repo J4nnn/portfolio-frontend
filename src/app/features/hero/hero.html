@@ -1,0 +1,62 @@
+<!--
+  Hero Section — Libadwaita AdwStatusPage style
+  ─────────────────────────────────────────────────────────────────
+  Structure:
+    section#hero
+    └── .hero-content       ← page-container centering wrapper
+        └── .hero-inner     ← vertically stacked, center-aligned
+            ├── .hero-avatar      ← circular avatar placeholder
+            ├── h1.hero-name
+            ├── p.hero-alias      ← "aka J4nn" badge
+            ├── p.hero-tagline
+            ├── p.hero-bio
+            └── .hero-actions     ← CTA buttons row
+-->
+
+<section id="hero" class="hero-section" aria-labelledby="hero-heading">
+  <div class="hero-content">
+
+    <div appReveal class="hero-inner">
+
+      <!-- Avatar placeholder — replace mat-icon with an <img> when you have a photo -->
+      <div class="hero-avatar" aria-label="Profile photo placeholder" aria-hidden="true">
+        <mat-icon>person</mat-icon>
+      </div>
+
+      <h1 id="hero-heading" class="hero-name">Janer</h1>
+
+      <!-- Alias chip -->
+      <p class="hero-alias">aka <span class="alias-badge">J4nn</span></p>
+
+      <p class="hero-tagline">
+        Software Developer &middot; Creative Problem Solver
+      </p>
+
+      <p class="hero-bio">
+        I craft clean, performant web applications with a focus on great user
+        experience. Passionate about the intersection of elegant design and
+        solid engineering — turning ideas into things people actually enjoy using.
+      </p>
+
+      <div class="hero-actions" role="group" aria-label="Call to action">
+        <a
+          mat-flat-button
+          href="#projects"
+          aria-label="Scroll to projects section"
+        >
+          View Projects
+          <mat-icon iconPositionEnd>south</mat-icon>
+        </a>
+
+        <a
+          mat-stroked-button
+          href="#contact"
+          aria-label="Scroll to contact section"
+        >
+          Get in Touch
+        </a>
+      </div>
+
+    </div><!-- /.hero-inner -->
+  </div><!-- /.hero-content -->
+</section>

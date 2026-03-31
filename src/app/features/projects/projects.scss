@@ -1,0 +1,152 @@
+// ─── Projects Section ────────────────────────────────────────────────────────
+@use '../../../styles/mixins' as m;
+
+.projects-section {
+  padding:    var(--space-xl) var(--space-md);
+  // Alternate surface — slightly different from window-bg to break up sections
+  background: var(--adw-view-bg);
+}
+
+.projects-wrap {
+  @include m.page-container;
+}
+
+// ─── Section Header ──────────────────────────────────────────────────────────
+
+.section-header {
+  margin-bottom: var(--space-lg);
+}
+
+.section-tag {
+  display:        inline-flex;
+  align-items:    center;
+  gap:            var(--space-xs);
+  font-size:      0.72rem;
+  font-weight:    600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color:          var(--adw-accent-color);
+  margin-bottom:  var(--space-xs);
+
+  &::before {
+    content:       '';
+    display:       block;
+    width:         24px;
+    height:        2px;
+    background:    var(--adw-accent-bg);
+    border-radius: 1px;
+    flex-shrink:   0;
+  }
+}
+
+.section-title {
+  margin:         0;
+  font-size:      clamp(1.8rem, 4vw, 2.75rem);
+  font-weight:    700;
+  letter-spacing: -0.025em;
+  color:          var(--adw-view-fg);
+  line-height:    1.1;
+}
+
+// ─── Projects Grid ───────────────────────────────────────────────────────────
+
+.projects-grid {
+  list-style: none;
+  margin:     0;
+  padding:    0;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap:     var(--space-md);
+}
+
+// ─── Project Card ────────────────────────────────────────────────────────────
+
+.project-card {
+  @include m.adw-card;
+  @include m.hover-lift;
+
+  padding:        var(--space-md);
+  display:        flex;
+  flex-direction: column;
+  gap:            var(--space-xs);
+
+  .card-tags {
+    margin-top:  auto;
+    padding-top: var(--space-sm);
+  }
+}
+
+.project-card.featured {
+  @media (min-width: 620px) {
+    grid-column: span 2;
+  }
+}
+
+// ─── Card Top Row ────────────────────────────────────────────────────────────
+
+.card-top {
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+  margin-bottom:   var(--space-xs);
+}
+
+.folder-icon {
+  font-size: 2rem;
+  width:     2rem;
+  height:    2rem;
+  color:     var(--adw-accent-color);
+  opacity:   0.8;
+}
+
+.card-links {
+  display:      flex;
+  align-items:  center;
+  margin-right: -8px;
+}
+
+// ─── Card Content ────────────────────────────────────────────────────────────
+
+.card-title {
+  margin:         0;
+  font-size:      1.15rem;
+  font-weight:    600;
+  color:          var(--adw-card-fg);
+  letter-spacing: -0.01em;
+}
+
+.card-description {
+  margin:             0;
+  font-size:          0.9rem;
+  line-height:        1.7;
+  color:              var(--adw-dim-label);
+  display:            -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow:           hidden;
+}
+
+// ─── Tech Stack Tags ─────────────────────────────────────────────────────────
+
+.card-tags {
+  list-style: none;
+  margin:     0;
+  padding:    0;
+  display:    flex;
+  flex-wrap:  wrap;
+  gap:        6px;
+}
+
+.tag {
+  display:       inline-block;
+  font-size:     0.72rem;
+  font-weight:   600;
+  font-family:   'Courier New', monospace;
+  padding:       3px 10px;
+  border-radius: var(--radius-sm);
+
+  background: color-mix(in srgb, var(--adw-accent-bg) 12%, transparent);
+  color:      var(--adw-accent-color);
+  border:     1px solid color-mix(in srgb, var(--adw-accent-bg) 25%, transparent);
+}

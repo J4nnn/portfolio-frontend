@@ -1,0 +1,205 @@
+// ─── About Section ───────────────────────────────────────────────────────────
+@use '../../../styles/mixins' as m;
+
+.about-section {
+  padding: var(--space-xl) var(--space-md);
+}
+
+.about-wrap {
+  @include m.page-container;
+}
+
+// ─── Section Header ──────────────────────────────────────────────────────────
+
+.section-header {
+  margin-bottom: var(--space-lg);
+}
+
+.section-tag {
+  display:        inline-flex;
+  align-items:    center;
+  gap:            var(--space-xs);
+  font-size:      0.72rem;
+  font-weight:    600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color:          var(--adw-accent-color);
+  margin-bottom:  var(--space-xs);
+
+  &::before {
+    content:       '';
+    display:       block;
+    width:         24px;
+    height:        2px;
+    background:    var(--adw-accent-bg);
+    border-radius: 1px;
+    flex-shrink:   0;
+  }
+}
+
+.section-title {
+  margin:         0;
+  font-size:      clamp(1.8rem, 4vw, 2.75rem);
+  font-weight:    700;
+  letter-spacing: -0.025em;
+  color:          var(--adw-view-fg);
+  line-height:    1.1;
+}
+
+// ─── Two-Column Grid ─────────────────────────────────────────────────────────
+
+.about-grid {
+  display:     grid;
+  grid-template-columns: 300px 1fr;
+  gap:         var(--space-lg);
+  align-items: start;
+
+  @media (max-width: 860px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ─── Photo Card ──────────────────────────────────────────────────────────────
+
+.photo-card {
+  @include m.adw-card;
+  padding:        var(--space-md);
+  display:        flex;
+  flex-direction: column;
+  gap:            var(--space-md);
+
+  @media (max-width: 860px) {
+    max-width: 360px;
+  }
+}
+
+.photo-placeholder {
+  aspect-ratio:    1 / 1;
+  border-radius:   var(--radius-md);
+  background:      color-mix(in srgb, var(--adw-accent-bg) 8%, var(--adw-view-bg));
+  border:          2px dashed color-mix(in srgb, var(--adw-accent-bg) 30%, transparent);
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+
+  mat-icon {
+    font-size:  80px;
+    width:      80px;
+    height:     80px;
+    color:      color-mix(in srgb, var(--adw-accent-bg) 40%, transparent);
+  }
+}
+
+.profile-photo {
+  width:         100%;
+  aspect-ratio:  1 / 1;
+  object-fit:    cover;
+  border-radius: var(--radius-md);
+  display:       block;
+}
+
+// ─── Quick Facts ─────────────────────────────────────────────────────────────
+
+.quick-facts {
+  list-style: none;
+  margin:     0;
+  padding:    0;
+  display:    flex;
+  flex-direction: column;
+  gap:        var(--space-xs);
+}
+
+.fact-item {
+  display:     flex;
+  align-items: center;
+  gap:         10px;
+  font-size:   0.9rem;
+  color:       var(--adw-dim-label);
+
+  mat-icon {
+    font-size:   18px;
+    width:       18px;
+    height:      18px;
+    flex-shrink: 0;
+    color:       var(--adw-accent-color);
+  }
+}
+
+// ─── Text Content Card ───────────────────────────────────────────────────────
+
+.about-text {
+  @include m.adw-card;
+  padding:        var(--space-lg);
+  display:        flex;
+  flex-direction: column;
+  gap:            var(--space-sm);
+
+  @media (max-width: 600px) {
+    padding: var(--space-md);
+  }
+}
+
+.about-intro {
+  margin:      0;
+  font-size:   1.2rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color:       var(--adw-view-fg);
+
+  strong {
+    color: var(--adw-accent-color);
+  }
+}
+
+.about-body {
+  margin:      0;
+  font-size:   1rem;
+  line-height: 1.75;
+  color:       var(--adw-dim-label);
+}
+
+// ─── Stats Row ───────────────────────────────────────────────────────────────
+
+.stats-row {
+  display:   flex;
+  flex-wrap: wrap;
+  gap:       var(--space-sm);
+  margin-top: var(--space-xs);
+}
+
+.stat-card {
+  @include m.adw-card;
+  padding:        var(--space-sm) var(--space-md);
+  border-radius:  var(--radius-md);
+
+  display:        flex;
+  flex-direction: column;
+  align-items:    center;
+  gap:            4px;
+  min-width:      100px;
+  flex:           1 1 100px;
+}
+
+.stat-number {
+  font-size:   1.75rem;
+  font-weight: 700;
+  line-height: 1;
+  color:       var(--adw-accent-color);
+  letter-spacing: -0.02em;
+}
+
+.stat-label {
+  font-size:      0.75rem;
+  font-weight:    500;
+  color:          var(--adw-dim-label);
+  text-align:     center;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+// ─── CV Button ───────────────────────────────────────────────────────────────
+
+.cv-btn {
+  align-self:  flex-start;
+  margin-top:  var(--space-xs);
+}

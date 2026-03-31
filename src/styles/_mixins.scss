@@ -1,0 +1,49 @@
+// ─── Reusable SCSS Mixins ────────────────────────────────────────────────────
+
+// Applies the Libadwaita card look: flat surface with a hairline border
+// and a very subtle ambient shadow (matching AdwBin/GtkListBox cards).
+// Reference: https://gnome.pages.gitlab.gnome.org/libadwaita/doc/main/css-variables.html
+@mixin adw-card {
+  background:    var(--adw-card-bg);
+  border:        1px solid var(--adw-card-border);
+  border-radius: var(--radius-lg);
+  // One layer of ambient shadow — keeps cards grounded without looking floaty
+  box-shadow:    0 1px 3px var(--adw-card-shade);
+  color:         var(--adw-card-fg);
+}
+
+// Hover state for interactive cards (project cards, skill category cards).
+// Libadwaita cards respond to hover with a slightly deeper shadow rather than
+// a translate — this matches the GtkListBox "activatable" row feel.
+@mixin hover-lift {
+  transition: box-shadow var(--transition-fast);
+
+  &:hover {
+    box-shadow:
+      0 2px 6px  var(--adw-card-shade),
+      0 6px 18px rgba(0, 0, 0, 0.08);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+// Centers content both horizontally and vertically.
+@mixin flex-center {
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+}
+
+// Constrains content to a readable max-width and centers it on the page.
+@mixin page-container {
+  width:     100%;
+  max-width: 1100px;
+  margin:    0 auto;
+  padding:   0 var(--space-md);
+
+  @media (max-width: 600px) {
+    padding: 0 var(--space-sm);
+  }
+}

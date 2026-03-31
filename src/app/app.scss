@@ -1,0 +1,118 @@
+// ─── App Shell Styles ────────────────────────────────────────────────────────
+@use '../styles/mixins' as m;
+
+// ─── Layout Container ────────────────────────────────────────────────────────
+
+.app-container {
+  height: 100%;
+}
+
+// ─── Header & Toolbar ────────────────────────────────────────────────────────
+
+.app-header {
+  position: sticky;
+  top:      0;
+  z-index:  100;
+}
+
+// Flat Libadwaita headerbar — no blur, no glass.
+// Uses --adw-headerbar-* tokens that match GNOME's actual headerbar colours.
+.adw-toolbar {
+  // Override Material's toolbar background token to use our headerbar color
+  --mat-toolbar-container-background-color: var(--adw-headerbar-bg);
+
+  color:         var(--adw-headerbar-fg);
+  border-bottom: 1px solid var(--adw-headerbar-border);
+  border-radius: 0;
+}
+
+// Brand / logo text
+.brand {
+  font-size:      1.25rem;
+  font-weight:    700;
+  letter-spacing: -0.02em;
+  color:          var(--adw-accent-color);
+  margin-right:   var(--space-md);
+
+  transition: opacity var(--transition-fast);
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+// ─── Desktop Navigation ──────────────────────────────────────────────────────
+
+.desktop-nav {
+  display: flex;
+  gap:     var(--space-xs);
+
+  @media (max-width: 768px) {
+    display: none;
+  }
+}
+
+// ─── Mobile Menu Button ──────────────────────────────────────────────────────
+
+.menu-btn {
+  display: none;
+
+  @media (max-width: 768px) {
+    display: inline-flex;
+  }
+}
+
+// ─── Mobile Sidenav ──────────────────────────────────────────────────────────
+
+.app-sidenav {
+  width:   260px;
+  padding: var(--space-md);
+
+  // Sidenav uses the card surface (slightly elevated from window)
+  background:    var(--adw-card-bg);
+  border-left:   1px solid var(--adw-card-border);
+  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+}
+
+.sidenav-nav {
+  display:        flex;
+  flex-direction: column;
+  gap:            var(--space-xs);
+  margin-top:     var(--space-md);
+}
+
+// ─── Main Content ────────────────────────────────────────────────────────────
+
+#main-content {
+  min-height: calc(100dvh - 64px);
+}
+
+// ─── Footer ──────────────────────────────────────────────────────────────────
+
+.app-footer {
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  flex-wrap:       wrap;
+  gap:             var(--space-md);
+
+  padding:         var(--space-md) var(--space-lg);
+  border-top:      1px solid var(--adw-card-border);
+
+  font-size:       0.875rem;
+  color:           var(--adw-dim-label);
+}
+
+.footer-copy {
+  margin: 0;
+}
+
+.footer-links {
+  display:     flex;
+  align-items: center;
+  gap:         var(--space-xs);
+}

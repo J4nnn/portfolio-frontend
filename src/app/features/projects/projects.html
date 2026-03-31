@@ -1,0 +1,88 @@
+<!--
+  Projects Section
+  ─────────────────────────────────────────────────────────────────
+  Structure:
+    section#projects
+    └── .projects-wrap      ← max-width container
+        ├── .section-header ← tag + h2 (same pattern as About)
+        └── .projects-grid  ← CSS grid of project cards
+            └── article.project-card  (repeated via @for)
+                ├── .card-top         ← folder icon + link buttons
+                ├── h3.card-title
+                ├── p.card-description
+                └── ul.card-tags      ← tech stack chips (plain <li> elements)
+-->
+
+<section id="projects" class="projects-section" aria-labelledby="projects-heading">
+  <div class="projects-wrap">
+
+    <header appReveal class="section-header">
+      <span class="section-tag" aria-hidden="true">Projects</span>
+      <h2 id="projects-heading" class="section-title">Things I've Built</h2>
+    </header>
+
+    <!--
+      @for iterates the PROJECTS array. `track project.title` tells Angular
+      how to identify each item so it can update the DOM efficiently when
+      the list changes (similar to trackBy in the old *ngFor syntax).
+    -->
+    <ul class="projects-grid" aria-label="Project list">
+
+      <!-- let i = $index gives us the loop index for staggered delays -->
+      @for (project of projects; track project.title; let i = $index) {
+
+        <li
+          appReveal
+          [delay]="i * 80"
+          class="project-card"
+          [class.featured]="project.featured"
+        >
+
+          <!-- Top row: folder icon on the left, action buttons on the right -->
+          <div class="card-top" aria-hidden="true">
+            <mat-icon class="folder-icon">folder_open</mat-icon>
+            <div class="card-links">
+              <!-- GitHub link -->
+              <a
+                mat-icon-button
+                [href]="project.github"
+                target="_blank"
+                rel="noopener noreferrer"
+                [attr.aria-label]="'View ' + project.title + ' source code on GitHub'"
+              >
+                <mat-icon>code</mat-icon>
+              </a>
+
+              <!-- Live link — only rendered when project.live is not null -->
+              @if (project.live) {
+                <a
+                  mat-icon-button
+                  [href]="project.live"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  [attr.aria-label]="'Open live demo of ' + project.title"
+                >
+                  <mat-icon>open_in_new</mat-icon>
+                </a>
+              }
+            </div>
+          </div>
+
+          <!-- Project title — h3 because the section h2 is the parent heading -->
+          <h3 class="card-title">{{ project.title }}</h3>
+
+          <p class="card-description">{{ project.description }}</p>
+
+          <!-- Tech stack — a semantic list of technology tags -->
+          <ul class="card-tags" aria-label="Technologies used in {{ project.title }}">
+            @for (tag of project.tags; track tag) {
+              <li class="tag">{{ tag }}</li>
+            }
+          </ul>
+
+        </li><!-- /.project-card -->
+      }
+
+    </ul><!-- /.projects-grid -->
+  </div><!-- /.projects-wrap -->
+</section>

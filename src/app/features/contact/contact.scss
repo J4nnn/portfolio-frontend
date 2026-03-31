@@ -1,0 +1,178 @@
+// ─── Contact Section ─────────────────────────────────────────────────────────
+@use '../../../styles/mixins' as m;
+
+.contact-section {
+  padding:    var(--space-xl) var(--space-md);
+  // Alternate view surface — matches Projects' bg rhythm
+  background: var(--adw-view-bg);
+}
+
+.contact-wrap {
+  @include m.page-container;
+}
+
+// ─── Section Header ──────────────────────────────────────────────────────────
+
+.section-header {
+  margin-bottom: var(--space-lg);
+}
+
+.section-tag {
+  display:        inline-flex;
+  align-items:    center;
+  gap:            var(--space-xs);
+  font-size:      0.72rem;
+  font-weight:    600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color:          var(--adw-accent-color);
+  margin-bottom:  var(--space-xs);
+
+  &::before {
+    content:       '';
+    display:       block;
+    width:         24px;
+    height:        2px;
+    background:    var(--adw-accent-bg);
+    border-radius: 1px;
+    flex-shrink:   0;
+  }
+}
+
+.section-title {
+  margin:         0;
+  font-size:      clamp(1.8rem, 4vw, 2.75rem);
+  font-weight:    700;
+  letter-spacing: -0.025em;
+  color:          var(--adw-view-fg);
+  line-height:    1.1;
+}
+
+// ─── Two-Column Grid ─────────────────────────────────────────────────────────
+
+.contact-grid {
+  display:     grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap:         var(--space-lg);
+  align-items: start;
+
+  @media (max-width: 860px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ─── Left Info Panel ─────────────────────────────────────────────────────────
+
+.contact-info {
+  display:        flex;
+  flex-direction: column;
+  gap:            var(--space-md);
+}
+
+.info-tagline {
+  margin:      0;
+  font-size:   1.1rem;
+  line-height: 1.7;
+  color:       var(--adw-dim-label);
+}
+
+.info-email {
+  display:     inline-flex;
+  align-items: center;
+  gap:         var(--space-xs);
+  font-size:   1rem;
+  font-weight: 500;
+  color:       var(--adw-accent-color);
+
+  transition: opacity var(--transition-fast);
+
+  &:hover {
+    opacity: 0.75;
+  }
+
+  mat-icon {
+    font-size: 20px;
+    width:     20px;
+    height:    20px;
+  }
+}
+
+.social-links {
+  display:     flex;
+  align-items: center;
+  gap:         var(--space-xs);
+  margin-left: -8px;
+}
+
+// ─── Form Card ───────────────────────────────────────────────────────────────
+
+.form-card {
+  @include m.adw-card;
+  padding: var(--space-lg);
+
+  @media (max-width: 600px) {
+    padding: var(--space-md);
+  }
+
+  form {
+    display:        flex;
+    flex-direction: column;
+    gap:            var(--space-sm);
+  }
+}
+
+.full-width {
+  width: 100%;
+}
+
+// ─── Submit Button ───────────────────────────────────────────────────────────
+
+.submit-btn {
+  align-self:  flex-start;
+  margin-top:  var(--space-xs);
+}
+
+// ─── Success State ───────────────────────────────────────────────────────────
+
+.success-state {
+  display:         flex;
+  flex-direction:  column;
+  align-items:     center;
+  justify-content: center;
+  text-align:      center;
+  gap:             var(--space-sm);
+  min-height:      320px;
+  padding:         var(--space-md);
+}
+
+.success-icon {
+  width:           72px;
+  height:          72px;
+  border-radius:   50%;
+  background:      color-mix(in srgb, var(--adw-accent-bg) 14%, transparent);
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+
+  mat-icon {
+    font-size: 36px;
+    width:     36px;
+    height:    36px;
+    color:     var(--adw-accent-color);
+  }
+}
+
+.success-title {
+  margin:      0;
+  font-size:   1.4rem;
+  font-weight: 700;
+  color:       var(--adw-view-fg);
+}
+
+.success-body {
+  margin:      0;
+  font-size:   0.95rem;
+  line-height: 1.7;
+  color:       var(--adw-dim-label);
+  max-width:   340px;
+}

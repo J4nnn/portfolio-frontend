@@ -1,0 +1,100 @@
+// ─── Libadwaita Design Tokens ────────────────────────────────────────────────
+// These are the real CSS variables that Libadwaita defines internally.
+// We mirror them here so every component speaks the same design language as
+// a native GNOME application.
+//
+// Reference: https://gnome.pages.gitlab.gnome.org/libadwaita/doc/main/css-variables.html
+
+:root {
+  // ── Accent (GNOME Blue) ───────────────────────────────────────────────────
+  // --adw-accent-color   → for text/icons drawn ON the page surface
+  // --adw-accent-bg      → for element backgrounds (buttons, checkboxes, etc.)
+  // --adw-accent-fg      → for text drawn ON top of --adw-accent-bg
+  --adw-accent-color: #1c71d8;
+  --adw-accent-bg:    #3584e4;
+  --adw-accent-fg:    #ffffff;
+
+  // ── Window & View Surfaces ────────────────────────────────────────────────
+  // "window" is the outermost page surface (slightly off-white).
+  // "view"   is the content area surface (pure white), used for cards,
+  //          text editors, listboxes etc. — slightly brighter than window.
+  --adw-window-bg: #fafafa;
+  --adw-window-fg: rgba(0, 0, 0, 0.85);
+  --adw-view-bg:   #ffffff;
+  --adw-view-fg:   rgba(0, 0, 0, 0.85);
+
+  // ── Headerbar ─────────────────────────────────────────────────────────────
+  // GNOME headerbars are a lighter grey than the window, providing a subtle
+  // chrome feel without being heavy.
+  --adw-headerbar-bg:     #ebebeb;
+  --adw-headerbar-fg:     rgba(0, 0, 0, 0.85);
+  --adw-headerbar-border: rgba(0, 0, 0, 0.12);
+
+  // ── Cards ─────────────────────────────────────────────────────────────────
+  // Cards sit on top of the window surface. In light mode they're pure white.
+  // The border is very subtle — just enough to separate card from background.
+  --adw-card-bg:     #ffffff;
+  --adw-card-fg:     rgba(0, 0, 0, 0.85);
+  --adw-card-border: rgba(0, 0, 0, 0.12);
+  --adw-card-shade:  rgba(0, 0, 0, 0.07);
+
+  // ── Semantic Colours ──────────────────────────────────────────────────────
+  --adw-success-color: #26a269;
+  --adw-success-bg:    #2ec27e;
+  --adw-warning-color: #ae7c14;
+  --adw-error-color:   #c01c28;
+
+  // ── Opacity Variants ──────────────────────────────────────────────────────
+  // "dim-label" is the standard Libadwaita colour for secondary/hint text.
+  // "shade" is used for dividers and very subtle backgrounds.
+  --adw-dim-label: rgba(0, 0, 0, 0.55);
+  --adw-shade:     rgba(0, 0, 0, 0.07);
+
+  // ── Border Radius ─────────────────────────────────────────────────────────
+  // Libadwaita is notably more conservative with rounding than Ametrine.
+  // 12px for cards, pill for buttons — clean, modern, recognisably GNOME.
+  --radius-lg:   12px;    // cards, panels, dialogs
+  --radius-md:    9px;    // inner elements, icon badges
+  --radius-sm:    6px;    // small tags
+  --radius-pill: 9999px;  // buttons (suggested-action style)
+
+  // ── Spacing ───────────────────────────────────────────────────────────────
+  --space-xs:  6px;
+  --space-sm: 12px;
+  --space-md: 18px;
+  --space-lg: 36px;
+  --space-xl: 72px;
+
+  // ── Transitions ───────────────────────────────────────────────────────────
+  --transition-fast:   0.15s ease;
+  --transition-normal: 0.25s ease;
+}
+
+// ─── Dark Mode ───────────────────────────────────────────────────────────────
+// Libadwaita's dark mode uses true dark greys (not black).
+// Window is #242424, cards are #303030 (slightly raised from the surface).
+
+[data-theme='dark'] {
+  --adw-accent-color: #78aeed;  // lighter blue — readable on dark bg
+  --adw-accent-bg:    #3584e4;  // same button blue in both modes
+  --adw-accent-fg:    #ffffff;
+
+  --adw-window-bg: #242424;
+  --adw-window-fg: rgba(255, 255, 255, 0.85);
+  --adw-view-bg:   #1e1e1e;
+  --adw-view-fg:   rgba(255, 255, 255, 0.85);
+
+  --adw-headerbar-bg:     #303030;
+  --adw-headerbar-fg:     rgba(255, 255, 255, 0.85);
+  --adw-headerbar-border: rgba(0, 0, 0, 0.5);
+
+  // Cards are lighter than the window in dark mode — same principle as light,
+  // just inverted: card-bg (#303030) > window-bg (#242424).
+  --adw-card-bg:     #303030;
+  --adw-card-fg:     rgba(255, 255, 255, 0.85);
+  --adw-card-border: rgba(255, 255, 255, 0.08);
+  --adw-card-shade:  rgba(0, 0, 0, 0.36);
+
+  --adw-dim-label: rgba(255, 255, 255, 0.55);
+  --adw-shade:     rgba(0, 0, 0, 0.36);
+}

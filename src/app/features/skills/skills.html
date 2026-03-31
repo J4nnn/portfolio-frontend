@@ -1,0 +1,57 @@
+<!--
+  Skills Section
+  ─────────────────────────────────────────────────────────────────
+  Structure:
+    section#skills
+    └── .skills-wrap
+        ├── .section-header
+        └── .skills-grid         ← auto-fill CSS grid of category cards
+            └── .category-card   (one per category, e.g. "Languages")
+                ├── .cat-header  ← icon + category name
+                └── ul.chip-list ← one .chip per skill
+-->
+
+<section id="skills" class="skills-section" aria-labelledby="skills-heading">
+  <div class="skills-wrap">
+
+    <header appReveal class="section-header">
+      <span class="section-tag" aria-hidden="true">Skills</span>
+      <h2 id="skills-heading" class="section-title">What I Work With</h2>
+    </header>
+
+    <!--
+      The outer list is semantic: each category is a list item.
+      Screen readers will announce "list of N items" which gives
+      useful context about how many categories there are.
+    -->
+    <ul class="skills-grid" aria-label="Skill categories">
+
+      @for (category of categories; track category.name; let i = $index) {
+
+        <li appReveal [delay]="i * 80" class="category-card">
+
+          <!-- Category header: icon + name -->
+          <div class="cat-header">
+            <!--
+              aria-hidden on the decorative icon — the category name <h3>
+              already conveys what the card is about.
+            -->
+            <div class="cat-icon-wrap" aria-hidden="true">
+              <mat-icon>{{ category.icon }}</mat-icon>
+            </div>
+            <h3 class="cat-name">{{ category.name }}</h3>
+          </div>
+
+          <!-- Skill chips — a semantic list of skill names -->
+          <ul class="chip-list" [attr.aria-label]="category.name + ' skills'">
+            @for (skill of category.skills; track skill.name) {
+              <li class="chip">{{ skill.name }}</li>
+            }
+          </ul>
+
+        </li><!-- /.category-card -->
+      }
+
+    </ul><!-- /.skills-grid -->
+  </div><!-- /.skills-wrap -->
+</section>

@@ -1,0 +1,138 @@
+// ─── Skills Section ──────────────────────────────────────────────────────────
+@use '../../../styles/mixins' as m;
+
+.skills-section {
+  padding: var(--space-xl) var(--space-md);
+  // Inherits --adw-window-bg from body — alternates with Projects' view-bg
+}
+
+.skills-wrap {
+  @include m.page-container;
+}
+
+// ─── Section Header ──────────────────────────────────────────────────────────
+
+.section-header {
+  margin-bottom: var(--space-lg);
+}
+
+.section-tag {
+  display:        inline-flex;
+  align-items:    center;
+  gap:            var(--space-xs);
+  font-size:      0.72rem;
+  font-weight:    600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color:          var(--adw-accent-color);
+  margin-bottom:  var(--space-xs);
+
+  &::before {
+    content:       '';
+    display:       block;
+    width:         24px;
+    height:        2px;
+    background:    var(--adw-accent-bg);
+    border-radius: 1px;
+    flex-shrink:   0;
+  }
+}
+
+.section-title {
+  margin:         0;
+  font-size:      clamp(1.8rem, 4vw, 2.75rem);
+  font-weight:    700;
+  letter-spacing: -0.025em;
+  color:          var(--adw-window-fg);
+  line-height:    1.1;
+}
+
+// ─── Category Grid ───────────────────────────────────────────────────────────
+
+.skills-grid {
+  list-style: none;
+  margin:     0;
+  padding:    0;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap:     var(--space-md);
+}
+
+// ─── Category Card ───────────────────────────────────────────────────────────
+
+.category-card {
+  @include m.adw-card;
+  @include m.hover-lift;
+
+  padding:        var(--space-md);
+  display:        flex;
+  flex-direction: column;
+  gap:            var(--space-md);
+}
+
+// ─── Category Header ─────────────────────────────────────────────────────────
+
+.cat-header {
+  display:     flex;
+  align-items: center;
+  gap:         var(--space-sm);
+}
+
+.cat-icon-wrap {
+  width:           44px;
+  height:          44px;
+  border-radius:   var(--radius-md);
+  flex-shrink:     0;
+  background:      color-mix(in srgb, var(--adw-accent-bg) 14%, transparent);
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+
+  mat-icon {
+    font-size: 22px;
+    width:     22px;
+    height:    22px;
+    color:     var(--adw-accent-color);
+  }
+}
+
+.cat-name {
+  margin:         0;
+  font-size:      1.05rem;
+  font-weight:    600;
+  color:          var(--adw-card-fg);
+  letter-spacing: -0.01em;
+}
+
+// ─── Skill Chips ─────────────────────────────────────────────────────────────
+
+.chip-list {
+  list-style: none;
+  margin:     0;
+  padding:    0;
+  display:    flex;
+  flex-wrap:  wrap;
+  gap:        8px;
+}
+
+// Chips use a neutral tint — accent color used sparingly (only in icon wrap)
+// so skill names read as content, not decoration.
+.chip {
+  display:       inline-block;
+  font-size:     0.8rem;
+  font-weight:   500;
+  padding:       5px 12px;
+  border-radius: var(--radius-sm);
+
+  background: var(--adw-card-shade);
+  color:      var(--adw-card-fg);
+  border:     1px solid var(--adw-card-border);
+
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+
+  &:hover {
+    background:   color-mix(in srgb, var(--adw-accent-bg) 10%, var(--adw-card-shade));
+    border-color: color-mix(in srgb, var(--adw-accent-bg) 30%, transparent);
+  }
+}
