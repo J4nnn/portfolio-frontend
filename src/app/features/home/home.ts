@@ -1,27 +1,26 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { HeroComponent } from '../hero/hero';
+import { SkillsComponent } from '../skills/skills';
 import { AboutComponent } from '../about/about';
 import { ProjectsComponent } from '../projects/projects';
-import { SkillsComponent } from '../skills/skills';
 import { ContactComponent } from '../contact/contact';
 
-// Home is the single routed page of the portfolio.
-// It acts as a container that stacks all the sections in order.
-// Each section is its own standalone component.
+// Home stacks all sections in the order defined by the design guide:
+// Hero → Core Stack (tech) → Research & Experience (about) → Projects (work) → Contact
 @Component({
   selector: 'app-home',
   imports: [
     HeroComponent,
+    SkillsComponent,
     AboutComponent,
     ProjectsComponent,
-    SkillsComponent,
     ContactComponent,
   ],
   template: `
     <app-hero />
+    <app-skills />
     <app-about />
     <app-projects />
-    <app-skills />
     <app-contact />
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -1,15 +1,14 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { MatIconModule } from '@angular/material/icon';
-import { SKILL_CATEGORIES } from './skills.data';
 import { RevealDirective } from '../../shared/reveal.directive';
+import { TECH_STACK } from './skills.data';
 
 @Component({
   selector: 'app-skills',
-  imports: [MatIconModule, RevealDirective],
+  imports: [RevealDirective],
   templateUrl: './skills.html',
   styleUrl: './skills.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SkillsComponent {
-  protected readonly categories = SKILL_CATEGORIES;
+  protected readonly stack = TECH_STACK;
 }

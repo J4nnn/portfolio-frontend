@@ -1,138 +1,120 @@
 <!--
-  About Section
+  About Section — Research group card + Experience timeline (id="about")
   ─────────────────────────────────────────────────────────────────
-  Layout (desktop):
-    section#about
-    └── .about-wrap          ← max-width container
-        ├── .section-header  ← tag label + h2
-        └── .about-grid      ← CSS grid: [photo card] [text card]
-            ├── .photo-card
-            │   ├── .photo-placeholder  ← swap with NgOptimizedImage when ready
-            │   └── .quick-facts        ← location, availability, education
-            └── .about-text
-                ├── intro + bio paragraphs
-                ├── .stats-row          ← 3 highlight numbers
-                └── download CV button
+  Layout (desktop): 2-column grid
+    ├── .about-info-card  ← research/work description + highlights
+    └── .experience-list  ← stacked experience cards
 -->
 
 <section id="about" class="about-section" aria-labelledby="about-heading">
   <div class="about-wrap">
 
-    <header appReveal class="section-header">
-      <span class="section-tag" aria-hidden="true">About</span>
-      <h2 id="about-heading" class="section-title">Who I Am</h2>
-    </header>
+    <h2 id="about-heading" appReveal class="about-heading">
+      <span class="heading-line" aria-hidden="true"></span>
+      Research &amp; Experience
+    </h2>
 
     <div class="about-grid">
 
-      <!-- ── Left: Photo Card ──────────────────────────────────────────── -->
-      <!-- [delay]="100" staggers slightly after the header reveals -->
-      <div appReveal [delay]="100" class="photo-card" aria-label="Profile card">
+      <!-- ── Left: Info / Research Card ──────────────────────────────── -->
+      <div appReveal [delay]="100" class="about-info-card">
 
-        <!--
-          Photo placeholder — replace this entire block with:
+        <h3 class="info-title">Frontend Engineering &amp; Research</h3>
 
-          <img
-            ngSrc="/your-photo.webp"
-            alt="Janer smiling"
-            width="400"
-            height="400"
-            class="profile-photo"
-            priority
-          />
+        <p class="info-body">
+          Collaborating on multi-dimensional engineering challenges. Developing
+          visualization tools for complex data sets and optimizing model
+          inference on edge devices. Focus on sustainable engineering systems
+          and computational efficiency.
+        </p>
 
-          NgOptimizedImage (ngSrc) automatically adds lazy loading,
-          srcset for responsive sizes, and prevents layout shift.
-        -->
-        <div class="photo-placeholder" aria-label="Profile photo — coming soon">
-          <mat-icon aria-hidden="true">person</mat-icon>
-        </div>
+        <ul class="info-highlights" aria-label="Key focus areas">
+          <li class="info-highlight">
+            <span class="material-symbols-outlined highlight-icon" aria-hidden="true">check_circle</span>
+            <span>Angular Signals &amp; standalone architectures</span>
+          </li>
+          <li class="info-highlight">
+            <span class="material-symbols-outlined highlight-icon" aria-hidden="true">check_circle</span>
+            <span>Real-time data streaming interfaces</span>
+          </li>
+          <li class="info-highlight">
+            <span class="material-symbols-outlined highlight-icon" aria-hidden="true">check_circle</span>
+            <span>AI model fine-tuning for research</span>
+          </li>
+        </ul>
 
-        <!-- Quick facts list — icon + one line of text -->
+        <!-- Quick facts -->
         <ul class="quick-facts" aria-label="Quick facts">
           <li class="fact-item">
-            <mat-icon aria-hidden="true">location_on</mat-icon>
+            <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
             <!-- TODO: replace with your actual location -->
             <span>Earth, Milky Way</span>
           </li>
           <li class="fact-item">
-            <mat-icon aria-hidden="true">work</mat-icon>
+            <span class="material-symbols-outlined" aria-hidden="true">work</span>
             <span>Open to opportunities</span>
           </li>
           <li class="fact-item">
-            <mat-icon aria-hidden="true">school</mat-icon>
+            <span class="material-symbols-outlined" aria-hidden="true">school</span>
             <!-- TODO: replace with your field/degree -->
             <span>Computer Science</span>
           </li>
-          <li class="fact-item">
-            <mat-icon aria-hidden="true">code</mat-icon>
-            <span>Full-Stack Development</span>
-          </li>
         </ul>
+
       </div>
 
-      <!-- ── Right: Text Content ───────────────────────────────────────── -->
-      <div appReveal [delay]="200" class="about-text">
+      <!-- ── Right: Experience Timeline ──────────────────────────────── -->
+      <div class="experience-list" role="list" aria-label="Work experience">
 
-        <!-- Intro — the "strong" name gives screen readers a clear landmark -->
-        <p class="about-intro">
-          Hi! I'm <strong>Janer</strong> — a software developer who loves
-          turning complex problems into clean, intuitive experiences on the web.
-        </p>
-
-        <!-- Bio — TODO: replace lorem with real text -->
-        <p class="about-body">
-          I've been writing code for as long as I can remember, and I still
-          get excited when something finally clicks into place. My focus is on
-          building full-stack web applications that are fast, accessible, and a
-          pleasure to use — not just functional, but actually enjoyable.
-        </p>
-
-        <p class="about-body">
-          When I'm not in front of a screen, you'll probably find me exploring
-          new music, overthinking side projects, or convincing myself that
-          <em>this time</em> I'll finally finish that personal project backlog.
-        </p>
-
-        <!-- ── Highlight Stats ─────────────────────────────────────────── -->
-        <!--
-          TODO: update the numbers and labels to match your real experience.
-          These are purely presentational — no semantic meaning, so aria-hidden
-          hides the decorative number from screen readers and we rely on the
-          visible text for context.
-        -->
-        <div class="stats-row" role="list" aria-label="Highlights">
-
-          <div class="stat-card" role="listitem">
-            <span class="stat-number" aria-hidden="true">3+</span>
-            <span class="stat-label">Years of experience</span>
+        <!-- Experience card 1 -->
+        <div appReveal [delay]="150" class="exp-card" role="listitem">
+          <div class="exp-info">
+            <p class="exp-period">2022 — Present</p>
+            <h4 class="exp-title">Engineering Research Lead</h4>
+            <p class="exp-company">Structural Analytics Foundation</p>
           </div>
-
-          <div class="stat-card" role="listitem">
-            <span class="stat-number" aria-hidden="true">10+</span>
-            <span class="stat-label">Projects built</span>
-          </div>
-
-          <div class="stat-card" role="listitem">
-            <span class="stat-number" aria-hidden="true">∞</span>
-            <span class="stat-label">Cups of coffee</span>
-          </div>
-
+          <span class="material-symbols-outlined exp-arrow" aria-hidden="true">arrow_forward</span>
         </div>
 
-        <!-- CV download — TODO: replace href with the real PDF path -->
-        <a
-          mat-flat-button
-          href="/cv.pdf"
-          download="Janer_CV.pdf"
-          aria-label="Download my CV as a PDF"
-          class="cv-btn"
-        >
-          <mat-icon aria-hidden="true">download</mat-icon>
-          Download CV
-        </a>
+        <!-- Experience card 2 -->
+        <div appReveal [delay]="225" class="exp-card" role="listitem">
+          <div class="exp-info">
+            <p class="exp-period">2020 — 2022</p>
+            <h4 class="exp-title">Frontend Engineer</h4>
+            <p class="exp-company">Velocity Systems Inc.</p>
+          </div>
+          <span class="material-symbols-outlined exp-arrow" aria-hidden="true">arrow_forward</span>
+        </div>
 
-      </div><!-- /.about-text -->
-    </div><!-- /.about-grid -->
-  </div><!-- /.about-wrap -->
+        <!-- Experience card 3 -->
+        <div appReveal [delay]="300" class="exp-card" role="listitem">
+          <div class="exp-info">
+            <p class="exp-period">Ongoing</p>
+            <h4 class="exp-title">Open Source Contributor</h4>
+            <p class="exp-company">Angular Ecosystem</p>
+          </div>
+          <span class="material-symbols-outlined exp-arrow" aria-hidden="true">arrow_forward</span>
+        </div>
+
+        <!-- Stats row -->
+        <div appReveal [delay]="375" class="stats-row" role="list" aria-label="Career highlights">
+          <div class="stat-item" role="listitem">
+            <span class="stat-num" aria-hidden="true">3+</span>
+            <span class="stat-label">Years coding</span>
+          </div>
+          <div class="stat-item" role="listitem">
+            <span class="stat-num" aria-hidden="true">10+</span>
+            <span class="stat-label">Projects built</span>
+          </div>
+          <div class="stat-item" role="listitem">
+            <span class="stat-num" aria-hidden="true">∞</span>
+            <span class="stat-label">Cups of coffee</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
 </section>

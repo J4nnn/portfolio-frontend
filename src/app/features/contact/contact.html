@@ -1,26 +1,26 @@
 <!--
-  Contact Section
+  Contact Section (id="contact")
   ─────────────────────────────────────────────────────────────────
   Structure:
     section#contact
     └── .contact-wrap
-        ├── .section-header
-        └── .contact-grid         ← 2 cols on desktop
-            ├── .contact-info     ← left: tagline + email + social links
-            └── .form-card        ← right: reactive form (or success message)
+        ├── .contact-header
+        └── .contact-grid
+            ├── .contact-info    ← tagline + email + socials
+            └── .contact-form-wrap   ← reactive form or success state
 -->
 
 <section id="contact" class="contact-section" aria-labelledby="contact-heading">
   <div class="contact-wrap">
 
-    <header appReveal class="section-header">
-      <span class="section-tag" aria-hidden="true">Contact</span>
-      <h2 id="contact-heading" class="section-title">Let's Work Together</h2>
-    </header>
+    <h2 id="contact-heading" appReveal class="contact-heading">
+      <span class="heading-line" aria-hidden="true"></span>
+      Let's Work Together
+    </h2>
 
     <div class="contact-grid">
 
-      <!-- ── Left: Info Panel ───────────────────────────────────────── -->
+      <!-- ── Left: Info ──────────────────────────────────────────────── -->
       <div appReveal [delay]="100" class="contact-info">
 
         <p class="info-tagline">
@@ -28,159 +28,150 @@
           My inbox is always open.
         </p>
 
-        <!-- Direct email link -->
         <a
           class="info-email"
           href="mailto:your@email.com"
-          aria-label="Send me an email"
+          aria-label="Send me an email at your@email.com"
         >
-          <mat-icon aria-hidden="true">mail_outline</mat-icon>
+          <span class="material-symbols-outlined" aria-hidden="true">mail_outline</span>
           <!-- TODO: replace with your real email -->
-          <span>your@email.com</span>
+          <span>your&#64;email.com</span>
         </a>
 
-        <!-- Social links -->
-        <!-- TODO: replace href values with your real profiles -->
         <nav class="social-links" aria-label="Social profiles">
-
+          <!-- TODO: replace href values with your real profiles -->
           <a
-            mat-icon-button
             href="https://github.com/"
             target="_blank"
             rel="noopener noreferrer"
+            class="social-link"
             aria-label="GitHub profile (opens in new tab)"
           >
-            <mat-icon>code</mat-icon>
+            <span class="material-symbols-outlined" aria-hidden="true">code</span>
+            GitHub
           </a>
-
           <a
-            mat-icon-button
             href="https://linkedin.com/in/"
             target="_blank"
             rel="noopener noreferrer"
+            class="social-link"
             aria-label="LinkedIn profile (opens in new tab)"
           >
-            <mat-icon>person</mat-icon>
+            <span class="material-symbols-outlined" aria-hidden="true">person</span>
+            LinkedIn
           </a>
-
         </nav>
-      </div><!-- /.contact-info -->
 
-      <!-- ── Right: Form Card ───────────────────────────────────────── -->
-      <div appReveal [delay]="200" class="form-card">
+      </div>
 
-        <!--
-          @if / @else is Angular's native control flow.
-          We show either the form or the success message — never both.
-        -->
+      <!-- ── Right: Form ─────────────────────────────────────────────── -->
+      <div appReveal [delay]="200" class="contact-form-wrap">
+
         @if (submitted()) {
 
-          <!-- Success state — shown after form submission -->
+          <!-- Success state -->
           <div class="success-state" role="status" aria-live="polite">
-            <div class="success-icon" aria-hidden="true">
-              <mat-icon>check_circle</mat-icon>
-            </div>
+            <span class="material-symbols-outlined success-icon" aria-hidden="true">check_circle</span>
             <h3 class="success-title">Message sent!</h3>
             <p class="success-body">
               Your email client should have opened with the message pre-filled.
               I'll get back to you as soon as I can.
             </p>
-            <button mat-stroked-button (click)="resetForm()">
+            <button class="btn-outline" (click)="resetForm()">
               Send another message
             </button>
           </div>
 
         } @else {
 
-          <!--
-            [formGroup] binds this <form> element to the reactive FormGroup
-            defined in the component class. All formControlName directives
-            inside will look up their control from this group.
-          -->
           <form
             [formGroup]="form"
             (ngSubmit)="onSubmit()"
             novalidate
+            class="contact-form"
             aria-label="Contact form"
           >
 
-            <!-- Name field -->
-            <mat-form-field appearance="outline" class="full-width">
-              <mat-label>Name</mat-label>
+            <!-- Name -->
+            <div class="field-group">
+              <label for="contact-name" class="field-label">Name</label>
               <input
-                matInput
+                id="contact-name"
+                class="field-input"
+                [class.field-input--error]="form.get('name')?.invalid && form.get('name')?.touched"
+                type="text"
                 formControlName="name"
                 placeholder="Your name"
                 autocomplete="name"
+                aria-required="true"
               />
-              <!-- mat-error only appears when the control is invalid AND touched -->
-              <mat-error>
-                @if (form.get('name')?.hasError('required')) {
-                  Name is required.
-                } @else if (form.get('name')?.hasError('minlength')) {
-                  Name must be at least 2 characters.
-                }
-              </mat-error>
-            </mat-form-field>
+              @if (form.get('name')?.invalid && form.get('name')?.touched) {
+                <span class="field-error" role="alert">
+                  @if (form.get('name')?.hasError('required')) { Name is required. }
+                  @else if (form.get('name')?.hasError('minlength')) { At least 2 characters. }
+                </span>
+              }
+            </div>
 
-            <!-- Email field -->
-            <mat-form-field appearance="outline" class="full-width">
-              <mat-label>Email</mat-label>
+            <!-- Email -->
+            <div class="field-group">
+              <label for="contact-email" class="field-label">Email</label>
               <input
-                matInput
-                formControlName="email"
+                id="contact-email"
+                class="field-input"
+                [class.field-input--error]="form.get('email')?.invalid && form.get('email')?.touched"
                 type="email"
+                formControlName="email"
                 placeholder="your@email.com"
                 autocomplete="email"
+                aria-required="true"
               />
-              <mat-error>
-                @if (form.get('email')?.hasError('required')) {
-                  Email is required.
-                } @else if (form.get('email')?.hasError('email')) {
-                  Please enter a valid email address.
-                }
-              </mat-error>
-            </mat-form-field>
+              @if (form.get('email')?.invalid && form.get('email')?.touched) {
+                <span class="field-error" role="alert">
+                  @if (form.get('email')?.hasError('required')) { Email is required. }
+                  @else if (form.get('email')?.hasError('email')) { Enter a valid email. }
+                </span>
+              }
+            </div>
 
-            <!-- Message field -->
-            <mat-form-field appearance="outline" class="full-width">
-              <mat-label>Message</mat-label>
-              <!--
-                cdkTextareaAutosize is from the CDK and makes the textarea
-                grow as the user types. min/max rows set reasonable bounds.
-              -->
+            <!-- Message -->
+            <div class="field-group">
+              <label for="contact-message" class="field-label">Message</label>
               <textarea
-                matInput
+                id="contact-message"
+                class="field-input field-textarea"
+                [class.field-input--error]="form.get('message')?.invalid && form.get('message')?.touched"
                 formControlName="message"
                 placeholder="Tell me about your project or idea..."
                 rows="5"
+                aria-required="true"
                 aria-describedby="message-hint"
               ></textarea>
-              <mat-hint id="message-hint">Minimum 10 characters</mat-hint>
-              <mat-error>
-                @if (form.get('message')?.hasError('required')) {
-                  A message is required.
-                } @else if (form.get('message')?.hasError('minlength')) {
-                  Message must be at least 10 characters.
-                }
-              </mat-error>
-            </mat-form-field>
+              <span id="message-hint" class="field-hint">Minimum 10 characters</span>
+              @if (form.get('message')?.invalid && form.get('message')?.touched) {
+                <span class="field-error" role="alert">
+                  @if (form.get('message')?.hasError('required')) { A message is required. }
+                  @else if (form.get('message')?.hasError('minlength')) { At least 10 characters. }
+                </span>
+              }
+            </div>
 
-            <!-- Submit button -->
             <button
-              mat-flat-button
               type="submit"
-              class="submit-btn"
-              aria-label="Send message"
+              class="btn-submit"
+              aria-label="Send your message"
             >
-              <mat-icon aria-hidden="true">send</mat-icon>
+              <span class="material-symbols-outlined" aria-hidden="true">send</span>
               Send Message
             </button>
 
           </form>
 
         }
-      </div><!-- /.form-card -->
-    </div><!-- /.contact-grid -->
-  </div><!-- /.contact-wrap -->
+
+      </div>
+
+    </div>
+
+  </div>
 </section>

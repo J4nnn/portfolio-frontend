@@ -1,63 +1,31 @@
-// ─── Skills Data ─────────────────────────────────────────────────────────────
-// Edit this file to update your skill categories and individual skills.
-// The component reads from this array — no template changes needed.
+// ─── Tech Stack Data ──────────────────────────────────────────────────────────
+// Edit this file to update the "Core Stack" bento grid cards.
+// No need to touch the component or template.
 
-export interface Skill {
-  name: string;
+export interface StackItem {
+  title:       string;
+  label:       string;   // category label shown in the card header (e.g. "Framework")
+  symbol:      string;   // Material Symbols Outlined name
+  description: string;
 }
 
-export interface SkillCategory {
-  name:   string;
-  icon:   string;   // Material icon name shown in the category card header
-  skills: Skill[];
-}
-
-export const SKILL_CATEGORIES: SkillCategory[] = [
+export const TECH_STACK: StackItem[] = [
   {
-    name: 'Languages',
-    icon: 'code',
-    skills: [
-      { name: 'TypeScript' },
-      { name: 'JavaScript' },
-      { name: 'Python' },
-      { name: 'HTML5' },
-      { name: 'CSS / SCSS' },
-      { name: 'SQL' },
-    ],
+    title:       'Angular',
+    label:       'Framework',
+    symbol:      'change_history',
+    description: 'Expertise in Signals, Standalone Components, and complex reactive state management.',
   },
   {
-    name: 'Frameworks & Libraries',
-    icon: 'layers',
-    skills: [
-      { name: 'Angular' },
-      { name: 'Angular Material' },
-      { name: 'Node.js' },
-      { name: 'Express' },
-      { name: 'RxJS' },
-      { name: 'Fastify' },
-    ],
+    title:       'Python',
+    label:       'Logic',
+    symbol:      'terminal',
+    description: 'Data processing, AI model fine-tuning, and research scripting.',
   },
   {
-    name: 'Tools & Platforms',
-    icon: 'build',
-    skills: [
-      { name: 'Git & GitHub' },
-      { name: 'Docker' },
-      { name: 'Linux' },
-      { name: 'Vite' },
-      { name: 'Vitest' },
-      { name: 'VS Code' },
-    ],
-  },
-  {
-    name: 'Design & UX',
-    icon: 'palette',
-    skills: [
-      { name: 'Figma' },
-      { name: 'Responsive Design' },
-      { name: 'Accessibility (WCAG)' },
-      { name: 'Design Systems' },
-      { name: 'Material Design 3' },
-    ],
+    title:       'Linux Systems',
+    label:       'Environment',
+    symbol:      'memory',
+    description: 'System-level engineering, kernel modification, and high-performance setups.',
   },
 ];

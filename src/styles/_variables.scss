@@ -1,100 +1,101 @@
-// ─── Libadwaita Design Tokens ────────────────────────────────────────────────
-// These are the real CSS variables that Libadwaita defines internally.
-// We mirror them here so every component speaks the same design language as
-// a native GNOME application.
+// ─── Kinetic Obsidian Design Tokens ──────────────────────────────────────────
+// Dark-only palette. Material Design 3 tonal surfaces with a single
+// high-contrast purple accent. No borders — depth through tonal stepping only.
 //
-// Reference: https://gnome.pages.gitlab.gnome.org/libadwaita/doc/main/css-variables.html
+// Ref: DESIGN.md — "The Architectural Void"
 
 :root {
-  // ── Accent (GNOME Blue) ───────────────────────────────────────────────────
-  // --adw-accent-color   → for text/icons drawn ON the page surface
-  // --adw-accent-bg      → for element backgrounds (buttons, checkboxes, etc.)
-  // --adw-accent-fg      → for text drawn ON top of --adw-accent-bg
-  --adw-accent-color: #1c71d8;
-  --adw-accent-bg:    #3584e4;
-  --adw-accent-fg:    #ffffff;
+  // ── Accent (Purple) ────────────────────────────────────────────────────────
+  --primary:            #b89fff;
+  --primary-dim:        #a98bff;
+  --primary-fixed:      #ab8eff;
+  --primary-fixed-dim:  #9f7dff;
+  --on-primary:         #37008e;
+  --on-primary-fixed:   #000000;
+  --primary-container:  #ab8eff;
+  --inverse-primary:    #6945c8;
+  --surface-tint:       #b89fff;
 
-  // ── Window & View Surfaces ────────────────────────────────────────────────
-  // "window" is the outermost page surface (slightly off-white).
-  // "view"   is the content area surface (pure white), used for cards,
-  //          text editors, listboxes etc. — slightly brighter than window.
-  --adw-window-bg: #fafafa;
-  --adw-window-fg: rgba(0, 0, 0, 0.85);
-  --adw-view-bg:   #ffffff;
-  --adw-view-fg:   rgba(0, 0, 0, 0.85);
+  // ── Surface Hierarchy ──────────────────────────────────────────────────────
+  // "Up" means "Lighter". Depth through tonal stepping, never shadows.
+  --surface-dim:               #0e0e0e;
+  --surface:                   #0e0e0e;
+  --surface-container-lowest:  #000000;
+  --surface-container-low:     #131313;  // section alternation
+  --surface-container:         #1a1a1a;  // level 1 cards
+  --surface-container-high:    #20201f;  // level 2 cards
+  --surface-container-highest: #262626;  // level 3 / popovers
+  --surface-bright:            #2c2c2c;
+  --surface-variant:           #262626;
+  --background:                #0e0e0e;
+  --inverse-surface:           #fcf9f8;
 
-  // ── Headerbar ─────────────────────────────────────────────────────────────
-  // GNOME headerbars are a lighter grey than the window, providing a subtle
-  // chrome feel without being heavy.
-  --adw-headerbar-bg:     #ebebeb;
-  --adw-headerbar-fg:     rgba(0, 0, 0, 0.85);
-  --adw-headerbar-border: rgba(0, 0, 0, 0.12);
+  // ── On-Surface Text ────────────────────────────────────────────────────────
+  --on-surface:         #ffffff;
+  --on-surface-variant: #adaaaa;
+  --on-background:      #ffffff;
+  --inverse-on-surface: #565555;
 
-  // ── Cards ─────────────────────────────────────────────────────────────────
-  // Cards sit on top of the window surface. In light mode they're pure white.
-  // The border is very subtle — just enough to separate card from background.
-  --adw-card-bg:     #ffffff;
-  --adw-card-fg:     rgba(0, 0, 0, 0.85);
-  --adw-card-border: rgba(0, 0, 0, 0.12);
-  --adw-card-shade:  rgba(0, 0, 0, 0.07);
+  // ── Secondary ──────────────────────────────────────────────────────────────
+  --secondary:              #e4e2e1;
+  --secondary-dim:          #d6d4d3;
+  --secondary-fixed:        #e4e2e1;
+  --secondary-fixed-dim:    #d6d4d3;
+  --secondary-container:    #474746;
+  --on-secondary:           #525151;
+  --on-secondary-fixed:     #3f3f3f;
+  --on-secondary-container: #d2d0cf;
 
-  // ── Semantic Colours ──────────────────────────────────────────────────────
-  --adw-success-color: #26a269;
-  --adw-success-bg:    #2ec27e;
-  --adw-warning-color: #ae7c14;
-  --adw-error-color:   #c01c28;
+  // ── Tertiary ───────────────────────────────────────────────────────────────
+  --tertiary:                  #fbf9f8;
+  --tertiary-dim:              #edeaea;
+  --tertiary-fixed:            #ffffff;
+  --tertiary-fixed-dim:        #f3f0f0;
+  --tertiary-container:        #edeaea;
+  --on-tertiary:               #5f5f5f;
+  --on-tertiary-fixed:         #505050;
+  --on-tertiary-fixed-variant: #6e6d6d;
+  --on-tertiary-container:     #575756;
 
-  // ── Opacity Variants ──────────────────────────────────────────────────────
-  // "dim-label" is the standard Libadwaita colour for secondary/hint text.
-  // "shade" is used for dividers and very subtle backgrounds.
-  --adw-dim-label: rgba(0, 0, 0, 0.55);
-  --adw-shade:     rgba(0, 0, 0, 0.07);
+  // ── Outline ────────────────────────────────────────────────────────────────
+  --outline:         #767575;
+  --outline-variant: #484847;
 
-  // ── Border Radius ─────────────────────────────────────────────────────────
-  // Libadwaita is notably more conservative with rounding than Ametrine.
-  // 12px for cards, pill for buttons — clean, modern, recognisably GNOME.
-  --radius-lg:   12px;    // cards, panels, dialogs
-  --radius-md:    9px;    // inner elements, icon badges
-  --radius-sm:    6px;    // small tags
-  --radius-pill: 9999px;  // buttons (suggested-action style)
+  // ── Error ──────────────────────────────────────────────────────────────────
+  --error:              #ff6e84;
+  --error-dim:          #d73357;
+  --error-container:    #a70138;
+  --on-error:           #490013;
+  --on-error-container: #ffb2b9;
 
-  // ── Spacing ───────────────────────────────────────────────────────────────
-  --space-xs:  6px;
-  --space-sm: 12px;
-  --space-md: 18px;
-  --space-lg: 36px;
-  --space-xl: 72px;
+  // ── Border Radius ──────────────────────────────────────────────────────────
+  // "Don't use sharp corners — everything is heavily rounded"
+  --radius-xl:   3rem;     // footer top rounding
+  --radius-lg:   2rem;     // cards
+  --radius-md:   1rem;     // inner elements, inputs
+  --radius-sm:   0.375rem; // tags / chips
+  --radius-pill: 9999px;   // nav, primary buttons
 
-  // ── Transitions ───────────────────────────────────────────────────────────
+  // ── Spacing ────────────────────────────────────────────────────────────────
+  --space-xs:   6px;
+  --space-sm:  12px;
+  --space-md:  18px;
+  --space-lg:  36px;
+  --space-xl:  72px;
+  --space-2xl: 128px;
+
+  // ── Typography ─────────────────────────────────────────────────────────────
+  --font-headline: 'Manrope', sans-serif;
+  --font-body:     'Inter', sans-serif;
+
+  // ── Transitions ────────────────────────────────────────────────────────────
   --transition-fast:   0.15s ease;
-  --transition-normal: 0.25s ease;
-}
+  --transition-normal: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow:   0.65s cubic-bezier(0.16, 1, 0.3, 1);
 
-// ─── Dark Mode ───────────────────────────────────────────────────────────────
-// Libadwaita's dark mode uses true dark greys (not black).
-// Window is #242424, cards are #303030 (slightly raised from the surface).
-
-[data-theme='dark'] {
-  --adw-accent-color: #78aeed;  // lighter blue — readable on dark bg
-  --adw-accent-bg:    #3584e4;  // same button blue in both modes
-  --adw-accent-fg:    #ffffff;
-
-  --adw-window-bg: #242424;
-  --adw-window-fg: rgba(255, 255, 255, 0.85);
-  --adw-view-bg:   #1e1e1e;
-  --adw-view-fg:   rgba(255, 255, 255, 0.85);
-
-  --adw-headerbar-bg:     #303030;
-  --adw-headerbar-fg:     rgba(255, 255, 255, 0.85);
-  --adw-headerbar-border: rgba(0, 0, 0, 0.5);
-
-  // Cards are lighter than the window in dark mode — same principle as light,
-  // just inverted: card-bg (#303030) > window-bg (#242424).
-  --adw-card-bg:     #303030;
-  --adw-card-fg:     rgba(255, 255, 255, 0.85);
-  --adw-card-border: rgba(255, 255, 255, 0.08);
-  --adw-card-shade:  rgba(0, 0, 0, 0.36);
-
-  --adw-dim-label: rgba(255, 255, 255, 0.55);
-  --adw-shade:     rgba(0, 0, 0, 0.36);
+  // ── Shadows ────────────────────────────────────────────────────────────────
+  // Ambient: deep occlusion of light, not a dark glow
+  --shadow-ambient: 0 20px 40px rgba(0, 0, 0, 0.4);
+  --shadow-card:    0 4px 24px rgba(0, 0, 0, 0.3);
+  --shadow-nav:     0 8px 32px rgba(0, 0, 0, 0.4);
 }
