@@ -16,7 +16,9 @@
         </mat-card-content>
         @if (project.url) {
           <mat-card-actions>
-            <a mat-button [href]="project.url" target="_blank" rel="noopener">View</a>
+            <a mat-button [href]="project.url" target="_blank" rel="noopener">
+              View <mat-icon iconPositionEnd>open_in_new</mat-icon>
+            </a>
           </mat-card-actions>
         }
       </mat-card>

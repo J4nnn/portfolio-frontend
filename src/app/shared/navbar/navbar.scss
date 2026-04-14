@@ -7,9 +7,19 @@ mat-toolbar {
 }
 
 .brand {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
   font-weight: 600;
   font-size: 1.1rem;
   letter-spacing: -0.02em;
+
+  mat-icon {
+    font-size: 1.2rem;
+    width: 1.2rem;
+    height: 1.2rem;
+    opacity: 0.8;
+  }
 }
 
 .spacer {

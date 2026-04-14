@@ -1,4 +1,5 @@
 section {
+  position: relative;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
@@ -46,4 +47,24 @@ h1 {
   display: flex;
   gap: 1rem;
   flex-wrap: wrap;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0.5;
+  animation: bounce 2s ease-in-out infinite;
+
+  mat-icon {
+    font-size: 2rem;
+    width: 2rem;
+    height: 2rem;
+  }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%       { transform: translateX(-50%) translateY(6px); }
 }

@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
 
 interface Project {
   title: string;
@@ -12,7 +13,7 @@ interface Project {
 
 @Component({
   selector: 'app-projects',
-  imports: [MatCardModule, MatChipsModule, MatButtonModule],
+  imports: [MatCardModule, MatChipsModule, MatButtonModule, MatIconModule],
   templateUrl: './projects.html',
   styleUrl: './projects.scss',
 })
