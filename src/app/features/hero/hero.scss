@@ -20,6 +20,21 @@ h1 {
   color: var(--mat-sys-primary);
 }
 
+.cursor {
+  display: inline-block;
+  font-weight: 300;
+  animation: blink 1s step-end infinite;
+
+  &.done {
+    animation: blink 1s step-end infinite;
+  }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
 .subtitle {
   font-size: clamp(1.1rem, 2.5vw, 1.4rem);
   font-weight: 400;

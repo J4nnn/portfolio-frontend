@@ -1,5 +1,5 @@
 <section id="hero">
-  <h1>Hi, I'm <span class="highlight">Janer Vega</span></h1>
+  <h1>Hi, I'm <span class="highlight">{{ displayedName() }}<span class="cursor" [class.done]="displayedName() === 'Janer Vega'">|</span></span></h1>
   <p class="subtitle">Software Developer</p>
   <div class="actions">
     <button mat-flat-button (click)="scrollTo('projects')">View my work</button>
