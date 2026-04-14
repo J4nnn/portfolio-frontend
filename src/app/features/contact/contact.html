@@ -1,0 +1,12 @@
+<section id="contact">
+  <h2>Contact</h2>
+  <p class="lead">Feel free to reach out. I'm always open to new opportunities and conversations.</p>
+  <div class="links">
+    @for (link of links; track link.label) {
+      <a mat-stroked-button [href]="link.href" target="_blank" rel="noopener">
+        <mat-icon>{{ link.icon }}</mat-icon>
+        {{ link.label }}
+      </a>
+    }
+  </div>
+</section>
