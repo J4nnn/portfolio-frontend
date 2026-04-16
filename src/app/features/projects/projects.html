@@ -1,11 +1,50 @@
 <section id="projects" fadeIn>
   <h2>{{ t().labs.title }}</h2>
 
-  @if (loading()) {
+  <!-- Codewars stats card -->
+  @if (cwLoading()) {
+    <div class="cw-card"><mat-spinner diameter="24" /></div>
+  } @else if (cwError()) {
+    <div class="cw-card"><span style="opacity:0.5;font-size:0.9rem">Codewars: could not load stats</span></div>
+  } @else if (cwStats(); as cw) {
+    <div class="cw-card">
+      <div class="cw-left">
+        <span class="cw-rank" [style.color]="cw.rankColor" [style.border-color]="cw.rankColor">
+          {{ cw.rank }}
+        </span>
+        <div class="cw-identity">
+          <span class="cw-name">{{ cw.username }}</span>
+          <span class="cw-platform">Codewars</span>
+        </div>
+      </div>
+      <div class="cw-stats">
+        <div class="cw-stat">
+          <span class="cw-stat-value">{{ cw.completed }}</span>
+          <span class="cw-stat-label">{{ t().labs.codewarsCompleted }}</span>
+        </div>
+        <div class="cw-stat">
+          <span class="cw-stat-value">{{ cw.attempted }}</span>
+          <span class="cw-stat-label">{{ t().labs.codewarsAttempted }}</span>
+        </div>
+        @if (cw.languages.length > 0) {
+          <div class="cw-stat">
+            <span class="cw-stat-value">{{ cw.languages.join(', ') }}</span>
+            <span class="cw-stat-label">{{ t().labs.codewarsLanguages }}</span>
+          </div>
+        }
+      </div>
+      <a mat-stroked-button [href]="cw.profileUrl" target="_blank" rel="noopener" class="cw-link">
+        {{ t().labs.codewarsProfile }} <mat-icon iconPositionEnd>open_in_new</mat-icon>
+      </a>
+    </div>
+  }
+
+  <!-- GitHub repos -->
+  @if (reposLoading()) {
     <div class="state-center">
       <mat-spinner diameter="40" />
     </div>
-  } @else if (error()) {
+  } @else if (reposError()) {
     <div class="state-center">
       <mat-icon>error_outline</mat-icon>
       <p>{{ t().labs.error }}</p>

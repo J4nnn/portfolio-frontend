@@ -20,6 +20,10 @@ export interface Translations {
     empty: string;
     error: string;
     viewOnGithub: string;
+    codewarsCompleted: string;
+    codewarsAttempted: string;
+    codewarsLanguages: string;
+    codewarsProfile: string;
   };
   contact: {
     title: string;
@@ -50,6 +54,10 @@ export const translations: Record<'en' | 'es', Translations> = {
       empty: 'No public repositories yet — stay tuned.',
       error: 'Could not load repositories. Check back later.',
       viewOnGithub: 'View on GitHub',
+      codewarsCompleted: 'Completed',
+      codewarsAttempted: 'Attempted',
+      codewarsLanguages: 'Languages',
+      codewarsProfile: 'View profile',
     },
     contact: {
       title: 'Contact',
@@ -78,6 +86,10 @@ export const translations: Record<'en' | 'es', Translations> = {
       empty: 'Aún no hay repositorios públicos — pronto habrá.',
       error: 'No se pudieron cargar los repositorios. Vuelve más tarde.',
       viewOnGithub: 'Ver en GitHub',
+      codewarsCompleted: 'Completados',
+      codewarsAttempted: 'Intentados',
+      codewarsLanguages: 'Lenguajes',
+      codewarsProfile: 'Ver perfil',
     },
     contact: {
       title: 'Contacto',
