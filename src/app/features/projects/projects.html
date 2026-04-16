@@ -1,27 +1,49 @@
-<section id="projects">
-  <h2>Projects</h2>
-  <div class="grid">
-    @for (project of projects; track project.title) {
-      <mat-card>
-        <mat-card-header>
-          <mat-card-title>{{ project.title }}</mat-card-title>
-        </mat-card-header>
-        <mat-card-content>
-          <p>{{ project.description }}</p>
-          <mat-chip-set>
-            @for (tag of project.tags; track tag) {
-              <mat-chip>{{ tag }}</mat-chip>
+<section id="projects" fadeIn>
+  <h2>{{ t().labs.title }}</h2>
+
+  @if (loading()) {
+    <div class="state-center">
+      <mat-spinner diameter="40" />
+    </div>
+  } @else if (error()) {
+    <div class="state-center">
+      <mat-icon>error_outline</mat-icon>
+      <p>{{ t().labs.error }}</p>
+    </div>
+  } @else if (repos().length === 0) {
+    <div class="state-center">
+      <mat-icon>folder_open</mat-icon>
+      <p>{{ t().labs.empty }}</p>
+    </div>
+  } @else {
+    <div class="grid">
+      @for (repo of repos(); track repo.url) {
+        <mat-card>
+          <mat-card-header>
+            <mat-card-title>{{ repo.title }}</mat-card-title>
+            @if (repo.stars > 0) {
+              <span class="stars">
+                <mat-icon>star</mat-icon>{{ repo.stars }}
+              </span>
             }
-          </mat-chip-set>
-        </mat-card-content>
-        @if (project.url) {
+          </mat-card-header>
+          <mat-card-content>
+            <p>{{ repo.description }}</p>
+            @if (repo.tags.length > 0) {
+              <mat-chip-set>
+                @for (tag of repo.tags; track tag) {
+                  <mat-chip>{{ tag }}</mat-chip>
+                }
+              </mat-chip-set>
+            }
+          </mat-card-content>
           <mat-card-actions>
-            <a mat-button [href]="project.url" target="_blank" rel="noopener">
-              View <mat-icon iconPositionEnd>open_in_new</mat-icon>
+            <a mat-button [href]="repo.url" target="_blank" rel="noopener">
+              {{ t().labs.viewOnGithub }} <mat-icon iconPositionEnd>open_in_new</mat-icon>
             </a>
           </mat-card-actions>
-        }
-      </mat-card>
-    }
-  </div>
+        </mat-card>
+      }
+    </div>
+  }
 </section>

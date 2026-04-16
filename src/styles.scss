@@ -8,8 +8,8 @@ $light-theme: mat.define-theme((
     primary: mat.$azure-palette,
   ),
   typography: (
-    brand-family: 'Inter, sans-serif',
-    plain-family: 'Inter, sans-serif',
+    brand-family: 'Nunito, sans-serif',
+    plain-family: 'Nunito, sans-serif',
   ),
 ));
 
@@ -19,21 +19,29 @@ $dark-theme: mat.define-theme((
     primary: mat.$azure-palette,
   ),
   typography: (
-    brand-family: 'Inter, sans-serif',
-    plain-family: 'Inter, sans-serif',
+    brand-family: 'Nunito, sans-serif',
+    plain-family: 'Nunito, sans-serif',
   ),
 ));
 
+/* Default: light */
 :root {
   @include mat.all-component-themes($light-theme);
   color-scheme: light;
 }
 
+/* Browser prefers dark and user hasn't overridden */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not(.light-theme) {
     @include mat.all-component-themes($dark-theme);
     color-scheme: dark;
   }
+}
+
+/* Manual dark override */
+:root.dark-theme {
+  @include mat.all-component-themes($dark-theme);
+  color-scheme: dark;
 }
 
 *, *::before, *::after {
@@ -42,9 +50,21 @@ $dark-theme: mat.define-theme((
 
 html {
   scroll-behavior: smooth;
+  font-size: 18px;
 }
 
 body {
   margin: 0;
-  font-family: 'Inter', sans-serif;
+  font-family: 'Nunito', sans-serif;
+}
+
+[fadeIn] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+
+  &.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

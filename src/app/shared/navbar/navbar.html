@@ -5,8 +5,11 @@
   </span>
   <span class="spacer"></span>
   <nav>
-    <button mat-button (click)="scrollTo('about')">About</button>
-    <button mat-button (click)="scrollTo('projects')">Projects</button>
-    <button mat-button (click)="scrollTo('contact')">Contact</button>
+    <button mat-button (click)="scrollTo('about')">{{ t().navbar.about }}</button>
+    <button mat-button (click)="scrollTo('projects')">{{ t().navbar.labs }}</button>
+    <button mat-button (click)="scrollTo('contact')">{{ t().navbar.contact }}</button>
+    <button mat-icon-button (click)="theme.toggle()" [attr.aria-label]="theme.isDark() ? 'Switch to light mode' : 'Switch to dark mode'">
+      <mat-icon>{{ theme.isDark() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+    </button>
   </nav>
 </mat-toolbar>

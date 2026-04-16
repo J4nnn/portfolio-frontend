@@ -25,10 +25,6 @@ h1 {
   display: inline-block;
   font-weight: 300;
   animation: blink 1s step-end infinite;
-
-  &.done {
-    animation: blink 1s step-end infinite;
-  }
 }
 
 @keyframes blink {
@@ -56,12 +52,6 @@ h1 {
   transform: translateX(-50%);
   opacity: 0.5;
   animation: bounce 2s ease-in-out infinite;
-
-  mat-icon {
-    font-size: 2rem;
-    width: 2rem;
-    height: 2rem;
-  }
 }
 
 @keyframes bounce {
