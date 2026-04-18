@@ -7,14 +7,16 @@ section {
   padding: 0 2rem;
   max-width: 800px;
   margin: 0 auto;
+  scroll-snap-align: start;
 }
 
 h1 {
-  font-size: clamp(2.5rem, 6vw, 4rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
+  font-size: var(--mat-sys-display-large-size);
+  font-weight: 800;
+  letter-spacing: var(--mat-sys-display-large-tracking);
+  line-height: var(--mat-sys-display-large-line-height);
   margin: 0 0 1rem;
+  font-family: 'Space Grotesk', sans-serif;
 }
 
 .highlight {
@@ -33,9 +35,10 @@ h1 {
 }
 
 .subtitle {
-  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
-  font-weight: 400;
-  opacity: 0.7;
+  font-size: var(--mat-sys-headline-small-size);
+  font-weight: 300;
+  letter-spacing: var(--mat-sys-headline-small-tracking);
+  color: var(--mat-sys-on-surface-variant);
   margin: 0 0 2.5rem;
 }
 
@@ -45,16 +48,3 @@ h1 {
   flex-wrap: wrap;
 }
 
-.scroll-hint {
-  position: absolute;
-  bottom: 2.5rem;
-  left: 50%;
-  transform: translateX(-50%);
-  opacity: 0.5;
-  animation: bounce 2s ease-in-out infinite;
-}
-
-@keyframes bounce {
-  0%, 100% { transform: translateX(-50%) translateY(0); }
-  50%       { transform: translateX(-50%) translateY(6px); }
-}

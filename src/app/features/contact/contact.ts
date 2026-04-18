@@ -21,7 +21,7 @@ export class Contact {
 
   links: ContactLink[] = [
     { label: 'GitHub', icon: 'code', href: 'https://github.com/J4nnn' },
-    { label: 'Email', icon: 'mail', href: 'mailto:j4nn.dev@gmail.com' },
-    { label: 'LinkedIn', icon: 'work', href: 'https://www.linkedin.com/in/j4nn/' },
+    { label: 'Email', icon: 'alternate_email', href: 'mailto:j4nn.dev@gmail.com' },
+    { label: 'LinkedIn', icon: 'badge', href: 'https://www.linkedin.com/in/j4nn/' },
   ];
 }

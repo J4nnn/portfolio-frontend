@@ -1,8 +1,8 @@
 <mat-toolbar>
-  <span class="brand">
+  <button class="brand" mat-button (click)="scrollTo('hero')">
     <mat-icon>terminal</mat-icon>
     Janer Vega
-  </span>
+  </button>
   <span class="spacer"></span>
   <nav>
     <button mat-button (click)="scrollTo('about')">{{ t().navbar.about }}</button>

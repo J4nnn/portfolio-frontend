@@ -1,4 +1,7 @@
 export interface Translations {
+  nav: {
+    home: string;
+  };
   navbar: {
     about: string;
     labs: string;
@@ -33,6 +36,7 @@ export interface Translations {
 
 export const translations: Record<'en' | 'es', Translations> = {
   en: {
+    nav: { home: 'Home' },
     navbar: {
       about: 'About',
       labs: 'Labs',
@@ -46,8 +50,8 @@ export const translations: Record<'en' | 'es', Translations> = {
     },
     about: {
       title: 'About',
-      p1: "I'm a Systems Engineering student with a strong interest in how software and infrastructure work together. I have hands-on experience with Linux, Docker, and systems administration — and I'm currently channeling that foundation into frontend development with Angular.",
-      p2: 'I enjoy building interfaces that are clean, functional, and well-crafted. Whether configuring a server or designing a component, I care about understanding the full picture.',
+      p1: "I'm a Systems Engineering student who spends way too much time on Linux. I got into servers and Docker before I touched any frontend — so I guess I came from the infrastructure side.",
+      p2: "Lately I've been building interfaces with Angular and actually enjoying it. I like things that are simple and work well. This site is somewhere between a portfolio and an ongoing experiment.",
     },
     labs: {
       title: 'Labs',
@@ -65,6 +69,7 @@ export const translations: Record<'en' | 'es', Translations> = {
     },
   },
   es: {
+    nav: { home: 'Inicio' },
     navbar: {
       about: 'Sobre mí',
       labs: 'Labs',
@@ -78,8 +83,8 @@ export const translations: Record<'en' | 'es', Translations> = {
     },
     about: {
       title: 'Sobre mí',
-      p1: 'Soy estudiante de Ingeniería de Sistemas con fuerte interés en cómo el software y la infraestructura trabajan juntos. Tengo experiencia práctica con Linux, Docker y administración de sistemas — y actualmente estoy canalizando esa base hacia el desarrollo frontend con Angular.',
-      p2: 'Disfruto construir interfaces limpias, funcionales y bien elaboradas. Ya sea configurando un servidor o diseñando un componente, me importa entender el panorama completo.',
+      p1: 'Soy estudiante de Ingeniería de Sistemas y paso demasiado tiempo en Linux. Llegué al frontend desde el lado de servidores y Docker, así que no fue el camino más directo.',
+      p2: 'Últimamente estoy haciendo interfaces con Angular y la verdad me está gustando. Me gustan las cosas simples que funcionan bien. Este sitio es algo entre portafolio y experimento.',
     },
     labs: {
       title: 'Labs',
