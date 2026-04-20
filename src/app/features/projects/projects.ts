@@ -1,4 +1,6 @@
-import { Component, inject, signal, OnInit, ElementRef, AfterViewInit, OnDestroy, effect } from '@angular/core';
+import { AsyncPipe } from '@angular/common';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, effect, inject } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatButtonModule } from '@angular/material/button';
@@ -9,32 +11,59 @@ import { CodewarsService, CodewarsStats } from '../../core/codewars.service';
 import { I18nService } from '../../core/i18n.service';
 import { animateOnScroll } from '../../core/animations';
 import gsap from 'gsap';
+import { catchError, map, of, startWith } from 'rxjs';
+
+interface ReposState {
+  status: 'loading' | 'ready' | 'error';
+  data: GithubRepo[];
+}
+
+interface CodewarsState {
+  status: 'loading' | 'ready' | 'error';
+  data: CodewarsStats | null;
+}
 
 @Component({
   selector: 'app-projects',
-  imports: [MatCardModule, MatChipsModule, MatButtonModule, MatIconModule, MatProgressSpinnerModule],
+  imports: [MatCardModule, MatChipsModule, MatButtonModule, MatIconModule, MatProgressSpinnerModule, AsyncPipe],
   templateUrl: './projects.html',
   styleUrl: './projects.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Projects implements OnInit, AfterViewInit, OnDestroy {
+export class Projects implements AfterViewInit, OnDestroy {
   private readonly github = inject(GithubService);
   private readonly codewars = inject(CodewarsService);
   private readonly el = inject(ElementRef<HTMLElement>);
   readonly t = inject(I18nService).t;
 
-  repos = signal<GithubRepo[]>([]);
-  reposLoading = signal(true);
-  reposError = signal(false);
+  readonly reposState$ = this.github.getRepos().pipe(
+    map((data): ReposState => ({ status: 'ready', data })),
+    startWith({ status: 'loading', data: [] } as ReposState),
+    catchError(() => of({ status: 'error', data: [] } as ReposState)),
+  );
 
-  cwStats = signal<CodewarsStats | null>(null);
-  cwLoading = signal(true);
-  cwError = signal(false);
+  readonly cwState$ = this.codewars.getStats().pipe(
+    map((data): CodewarsState => ({ status: 'ready', data })),
+    startWith({ status: 'loading', data: null } as CodewarsState),
+    catchError((err) => {
+      console.error('Codewars error:', err);
+      return of({ status: 'error', data: null } as CodewarsState);
+    }),
+  );
+
+  private readonly reposState = toSignal(this.reposState$, {
+    initialValue: { status: 'loading', data: [] } as ReposState,
+  });
+  private readonly cwState = toSignal(this.cwState$, {
+    initialValue: { status: 'loading', data: null } as CodewarsState,
+  });
 
   private ctx: gsap.Context | null = null;
 
   constructor() {
     effect(() => {
-      if (this.repos().length > 0) {
+      const reposState = this.reposState();
+      if (reposState.status === 'ready' && reposState.data.length > 0) {
         queueMicrotask(() => {
           const cards = this.el.nativeElement.querySelectorAll('mat-card');
           gsap.from(cards, {
@@ -50,7 +79,8 @@ export class Projects implements OnInit, AfterViewInit, OnDestroy {
     });
 
     effect(() => {
-      if (this.cwStats()) {
+      const cwState = this.cwState();
+      if (cwState.status === 'ready' && cwState.data) {
         queueMicrotask(() => {
           const card = this.el.nativeElement.querySelector('.cw-card');
           if (card) gsap.from(card, { opacity: 0, y: -24, duration: 0.7, ease: 'power3.out' });
@@ -67,18 +97,6 @@ export class Projects implements OnInit, AfterViewInit, OnDestroy {
 
     this.ctx = animateOnScroll(root, () => {
       gsap.to(h2, { opacity: 1, x: 0, duration: 0.9, ease: 'power3.out' });
-    });
-  }
-
-  ngOnInit(): void {
-    this.github.getRepos().subscribe({
-      next: data => { this.repos.set(data); this.reposLoading.set(false); },
-      error: () => { this.reposError.set(true); this.reposLoading.set(false); },
-    });
-
-    this.codewars.getStats().subscribe({
-      next: data => { this.cwStats.set(data); this.cwLoading.set(false); },
-      error: (err) => { console.error('Codewars error:', err); this.cwError.set(true); this.cwLoading.set(false); },
     });
   }
 

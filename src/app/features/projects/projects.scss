@@ -101,6 +101,11 @@ h2 {
   }
 }
 
+.cw-state-text {
+  font-size: 0.9rem;
+  color: var(--mat-sys-on-surface-variant);
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));

@@ -5,6 +5,7 @@ export interface Translations {
   navbar: {
     about: string;
     labs: string;
+    blog: string;
     contact: string;
   };
   hero: {
@@ -21,8 +22,10 @@ export interface Translations {
   };
   labs: {
     title: string;
+    loading: string;
     empty: string;
     error: string;
+    codewarsError: string;
     viewOnGithub: string;
     codewarsCompleted: string;
     codewarsAttempted: string;
@@ -33,17 +36,31 @@ export interface Translations {
     title: string;
     lead: string;
   };
+  blog: {
+    title: string;
+    subtitle: string;
+    readMore: string;
+    empty: string;
+    error: string;
+    backToBlog: string;
+    notFound: string;
+    publishedOn: string;
+    minutesToRead: string;
+  };
   footer: {
     builtWith: string;
   };
 }
 
-export const translations: Record<'en' | 'es', Translations> = {
+export type AppLang = 'en' | 'es';
+
+export const translations: Record<AppLang, Translations> = {
   en: {
     nav: { home: 'Home' },
     navbar: {
       about: 'About',
       labs: 'Labs',
+      blog: 'Blog',
       contact: 'Contact',
     },
     hero: {
@@ -60,8 +77,10 @@ export const translations: Record<'en' | 'es', Translations> = {
     },
     labs: {
       title: 'Labs',
+      loading: 'Loading content...',
       empty: 'No public repositories yet — stay tuned.',
       error: 'Could not load repositories. Check back later.',
+      codewarsError: 'Could not load Codewars stats. Check back later.',
       viewOnGithub: 'View on GitHub',
       codewarsCompleted: 'Completed',
       codewarsAttempted: 'Attempted',
@@ -72,6 +91,17 @@ export const translations: Record<'en' | 'es', Translations> = {
       title: 'Contact',
       lead: "Feel free to reach out. I'm always open to new opportunities and conversations.",
     },
+    blog: {
+      title: 'Blog',
+      subtitle: 'Notes on frontend, Linux, and what I am learning while building.',
+      readMore: 'Read post',
+      empty: 'No posts yet for this language.',
+      error: 'Could not load blog posts. Try again later.',
+      backToBlog: 'Back to blog',
+      notFound: 'Post not found.',
+      publishedOn: 'Published on',
+      minutesToRead: 'min read',
+    },
     footer: {
       builtWith: 'Built with Angular',
     },
@@ -81,6 +111,7 @@ export const translations: Record<'en' | 'es', Translations> = {
     navbar: {
       about: 'Sobre mí',
       labs: 'Labs',
+      blog: 'Blog',
       contact: 'Contacto',
     },
     hero: {
@@ -97,8 +128,10 @@ export const translations: Record<'en' | 'es', Translations> = {
     },
     labs: {
       title: 'Labs',
+      loading: 'Cargando contenido...',
       empty: 'Aún no hay repositorios públicos — pronto habrá.',
       error: 'No se pudieron cargar los repositorios. Vuelve más tarde.',
+      codewarsError: 'No se pudieron cargar las estadísticas de Codewars. Vuelve más tarde.',
       viewOnGithub: 'Ver en GitHub',
       codewarsCompleted: 'Completados',
       codewarsAttempted: 'Intentados',
@@ -108,6 +141,17 @@ export const translations: Record<'en' | 'es', Translations> = {
     contact: {
       title: 'Contacto',
       lead: 'No dudes en escribirme. Siempre estoy abierto a nuevas oportunidades y conversaciones.',
+    },
+    blog: {
+      title: 'Blog',
+      subtitle: 'Notas sobre frontend, Linux y lo que voy aprendiendo mientras construyo.',
+      readMore: 'Leer artículo',
+      empty: 'Aún no hay artículos en este idioma.',
+      error: 'No se pudieron cargar los artículos. Intenta más tarde.',
+      backToBlog: 'Volver al blog',
+      notFound: 'No se encontró el artículo.',
+      publishedOn: 'Publicado el',
+      minutesToRead: 'min de lectura',
     },
     footer: {
       builtWith: 'Hecho con Angular',

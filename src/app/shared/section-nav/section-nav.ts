@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { SectionNavService } from '../../core/section-nav.service';
 import { I18nService } from '../../core/i18n.service';
@@ -8,6 +8,7 @@ import { I18nService } from '../../core/i18n.service';
   imports: [MatIconModule],
   templateUrl: './section-nav.html',
   styleUrl: './section-nav.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SectionNav {
   protected readonly nav = inject(SectionNavService);

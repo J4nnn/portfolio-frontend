@@ -1,59 +1,72 @@
-# Portfolio
+# Portfolio Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.7.
+Personal portfolio built with Angular 21, Angular Material, and GSAP.
 
-## Development server
+## Features
 
-To start a local development server, run:
+- Standalone Angular architecture (no NgModules).
+- Bilingual UI (English/Spanish) with signal-based i18n.
+- Light/dark theme toggle with preference persistence.
+- Animated sections and transitions using GSAP.
+- Dynamic Labs section fed by GitHub and Codewars APIs.
+- Markdown-first blog with lazy-loaded routes (`/blog`, `/blog/:slug`).
 
-```bash
-ng serve
+## Tech Stack
+
+- Angular 21
+- TypeScript
+- Angular Material (M3)
+- GSAP
+- Vitest (via `ng test`)
+
+## Project Structure
+
+```text
+src/app/
+  core/       # i18n, theme, API services, animations, blog service
+  features/   # home, hero, about, projects, contact, blog
+  shared/     # navbar, footer, section navigation
+
+public/blog/
+  index.json  # post metadata
+  posts/      # markdown files
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Getting Started
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Install dependencies:
 
 ```bash
-ng generate component component-name
+bun install
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Start the dev server:
 
 ```bash
-ng generate --help
+bun run start
 ```
 
-## Building
+Open `http://localhost:4200/`.
 
-To build the project run:
+## Scripts
 
 ```bash
-ng build
+bun run start  # ng serve
+bun run build  # production build to dist/
+bun run watch  # development build in watch mode
+bun run test   # run unit tests
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## External Data Sources
 
-## Running unit tests
+- GitHub repositories: `src/app/core/github.service.ts`
+- Codewars stats: `src/app/core/codewars.service.ts`
+- Blog content index: `public/blog/index.json`
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Update usernames there if you want to point the portfolio to another profile.
 
-```bash
-ng test
-```
+## Writing Blog Posts
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+1. Add metadata to `public/blog/index.json`.
+2. Create a markdown file in `public/blog/posts/` named `<slug>.md`.
+3. Keep `slug` in `index.json` aligned with the markdown filename.

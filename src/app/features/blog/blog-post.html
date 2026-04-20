@@ -1,0 +1,45 @@
+<section class="blog-post">
+  <a mat-button routerLink="/blog">
+    <mat-icon iconPositionStart>arrow_back</mat-icon>
+    {{ t().blog.backToBlog }}
+  </a>
+
+  @if (vm$ | async; as vm) {
+    @if (vm.status === 'loading') {
+      <div class="state-center">
+        <mat-spinner diameter="38" />
+      </div>
+    } @else if (vm.status === 'error') {
+      <div class="state-center">
+        <mat-icon>error_outline</mat-icon>
+        <p>{{ t().blog.error }}</p>
+      </div>
+    } @else if (vm.status === 'not_found') {
+      <div class="state-center">
+        <mat-icon>article</mat-icon>
+        <p>{{ t().blog.notFound }}</p>
+      </div>
+    } @else if (vm.post; as post) {
+      <article>
+        <header>
+          <h1>{{ post.title }}</h1>
+          <p class="meta">
+            {{ t().blog.publishedOn }}
+            {{ post.publishedAt | date: 'longDate' }}
+            · {{ post.readingTimeMinutes }} {{ t().blog.minutesToRead }}
+          </p>
+
+          @if (post.tags.length > 0) {
+            <mat-chip-set>
+              @for (tag of post.tags; track tag) {
+                <mat-chip>{{ tag }}</mat-chip>
+              }
+            </mat-chip-set>
+          }
+        </header>
+
+        <div class="content" [innerHTML]="post.contentHtml"></div>
+      </article>
+    }
+  }
+</section>

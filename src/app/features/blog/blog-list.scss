@@ -1,0 +1,44 @@
+.blog-list {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: calc(64px + 2rem) 1rem 2.5rem;
+
+  header {
+    margin-bottom: 1.5rem;
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-family: 'Crimson Pro', serif;
+    }
+
+    p {
+      margin: 0.6rem 0 0;
+      opacity: 0.8;
+      max-width: 65ch;
+    }
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+mat-card {
+  height: 100%;
+}
+
+mat-card-content p {
+  margin-top: 0.5rem;
+}
+
+.state-center {
+  display: grid;
+  place-items: center;
+  gap: 0.5rem;
+  min-height: 180px;
+  text-align: center;
+  opacity: 0.9;
+}

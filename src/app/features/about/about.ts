@@ -1,4 +1,4 @@
-import { Component, inject, ElementRef, AfterViewInit, OnDestroy } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, inject } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { I18nService } from '../../core/i18n.service';
 import { animateOnScroll } from '../../core/animations';
@@ -9,6 +9,7 @@ import gsap from 'gsap';
   imports: [MatIconModule],
   templateUrl: './about.html',
   styleUrl: './about.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class About implements AfterViewInit, OnDestroy {
   readonly t = inject(I18nService).t;

@@ -1,13 +1,14 @@
 <mat-toolbar>
-  <button class="brand" mat-button (click)="scrollTo('hero')">
+  <a class="brand" mat-button routerLink="/" fragment="hero">
     <mat-icon>asterisk</mat-icon>
     J4nn
-  </button>
+  </a>
   <span class="spacer"></span>
-  <nav>
-    <button class="nav-link" mat-button (click)="scrollTo('about')">{{ t().navbar.about }}</button>
-    <button class="nav-link" mat-button (click)="scrollTo('projects')">{{ t().navbar.labs }}</button>
-    <button class="nav-link" mat-button (click)="scrollTo('contact')">{{ t().navbar.contact }}</button>
+  <nav aria-label="Primary">
+    <a class="nav-link" mat-button routerLink="/" fragment="about">{{ t().navbar.about }}</a>
+    <a class="nav-link" mat-button routerLink="/" fragment="projects">{{ t().navbar.labs }}</a>
+    <a class="nav-link" mat-button routerLink="/blog">{{ t().navbar.blog }}</a>
+    <a class="nav-link" mat-button routerLink="/" fragment="contact">{{ t().navbar.contact }}</a>
     <button mat-icon-button (click)="theme.toggle()" [attr.aria-label]="theme.isDark() ? 'Switch to light mode' : 'Switch to dark mode'">
       <mat-icon>{{ theme.isDark() ? 'light_mode' : 'dark_mode' }}</mat-icon>
     </button>

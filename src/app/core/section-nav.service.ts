@@ -1,4 +1,5 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
 
 export const SECTION_IDS = ['hero', 'about', 'projects', 'contact'] as const;
 export type SectionId = (typeof SECTION_IDS)[number];
@@ -6,6 +7,7 @@ export type SectionId = (typeof SECTION_IDS)[number];
 @Injectable({ providedIn: 'root' })
 export class SectionNavService {
   readonly activeIndex = signal(0);
+  private readonly router = inject(Router);
   private observer: IntersectionObserver | null = null;
 
   init(): void {
@@ -33,6 +35,9 @@ export class SectionNavService {
   }
 
   scrollTo(index: number): void {
-    document.getElementById(SECTION_IDS[index])?.scrollIntoView({ behavior: 'smooth' });
+    const id = SECTION_IDS[index];
+    const [path] = this.router.url.split('#');
+    void this.router.navigateByUrl(`${path}#${id}`);
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   }
 }

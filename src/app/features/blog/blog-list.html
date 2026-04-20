@@ -1,0 +1,55 @@
+<section class="blog-list">
+  <header>
+    <h1>{{ t().blog.title }}</h1>
+    <p>{{ t().blog.subtitle }}</p>
+  </header>
+
+  @if (vm$ | async; as vm) {
+    @if (vm.status === 'loading') {
+      <div class="state-center">
+        <mat-spinner diameter="38" />
+      </div>
+    } @else if (vm.status === 'error') {
+      <div class="state-center">
+        <mat-icon>error_outline</mat-icon>
+        <p>{{ t().blog.error }}</p>
+      </div>
+    } @else if (vm.posts.length === 0) {
+      <div class="state-center">
+        <mat-icon>article</mat-icon>
+        <p>{{ t().blog.empty }}</p>
+      </div>
+    } @else {
+      <div class="grid">
+        @for (post of vm.posts; track post.slug) {
+          <article>
+            <mat-card>
+              <mat-card-header>
+                <mat-card-title>{{ post.title }}</mat-card-title>
+                <mat-card-subtitle>{{ post.publishedAt | date: 'longDate' }}</mat-card-subtitle>
+              </mat-card-header>
+
+              <mat-card-content>
+                <p>{{ post.summary }}</p>
+                @if (post.tags.length > 0) {
+                  <mat-chip-set>
+                    @for (tag of post.tags; track tag) {
+                      <mat-chip>{{ tag }}</mat-chip>
+                    }
+                  </mat-chip-set>
+                }
+              </mat-card-content>
+
+              <mat-card-actions>
+                <a mat-button [routerLink]="['/blog', post.slug]">
+                  {{ t().blog.readMore }}
+                  <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+                </a>
+              </mat-card-actions>
+            </mat-card>
+          </article>
+        }
+      </div>
+    }
+  }
+</section>

@@ -1,4 +1,4 @@
-import { Component, inject, ElementRef, AfterViewInit, OnDestroy } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { I18nService } from '../../core/i18n.service';
@@ -16,6 +16,7 @@ interface ContactLink {
   imports: [MatButtonModule, MatIconModule],
   templateUrl: './contact.html',
   styleUrl: './contact.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Contact implements AfterViewInit, OnDestroy {
   readonly t = inject(I18nService).t;

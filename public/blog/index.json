@@ -1,0 +1,18 @@
+[
+  {
+    "slug": "building-this-portfolio",
+    "title": "Building this portfolio with Angular 21",
+    "summary": "How I structured this portfolio with standalone components, signals, and a lightweight content workflow.",
+    "publishedAt": "2026-04-20",
+    "tags": ["Angular", "Signals", "GSAP"],
+    "lang": "en"
+  },
+  {
+    "slug": "linux-y-desarrollo-web",
+    "title": "Linux y mi flujo para desarrollo web",
+    "summary": "Algunas decisiones prácticas que uso en Linux para trabajar más cómodo en frontend.",
+    "publishedAt": "2026-04-18",
+    "tags": ["Linux", "Workflow", "Frontend"],
+    "lang": "es"
+  }
+]
