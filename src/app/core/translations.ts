@@ -33,6 +33,9 @@ export interface Translations {
     title: string;
     lead: string;
   };
+  footer: {
+    builtWith: string;
+  };
 }
 
 export const translations: Record<'en' | 'es', Translations> = {
@@ -69,6 +72,9 @@ export const translations: Record<'en' | 'es', Translations> = {
       title: 'Contact',
       lead: "Feel free to reach out. I'm always open to new opportunities and conversations.",
     },
+    footer: {
+      builtWith: 'Built with Angular',
+    },
   },
   es: {
     nav: { home: 'Inicio' },
@@ -102,6 +108,9 @@ export const translations: Record<'en' | 'es', Translations> = {
     contact: {
       title: 'Contacto',
       lead: 'No dudes en escribirme. Siempre estoy abierto a nuevas oportunidades y conversaciones.',
+    },
+    footer: {
+      builtWith: 'Hecho con Angular',
     },
   },
 };

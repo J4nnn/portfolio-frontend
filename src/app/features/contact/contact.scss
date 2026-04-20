@@ -3,7 +3,7 @@ section {
   margin: 0 auto;
   padding: 6rem 2rem;
   scroll-snap-align: start;
-  min-height: calc(100dvh - 64px);
+  min-height: calc(100dvh - 64px - 4rem);
   display: flex;
   flex-direction: column;
   justify-content: center;

@@ -21,6 +21,7 @@ export class Hero implements OnInit, OnDestroy, AfterViewInit {
   private readonly namePause = 250;
   private timeoutId: ReturnType<typeof setTimeout> | null = null;
   private scrambleId: ReturnType<typeof setInterval> | null = null;
+  private gsapCtx: gsap.Context | null = null;
 
   displayedGreeting = signal('');
   displayedName = signal('');
@@ -32,42 +33,36 @@ export class Hero implements OnInit, OnDestroy, AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-    const root     = this.el.nativeElement;
-    const portrait = root.querySelector('.portrait') as HTMLElement;
-    const h1       = root.querySelector('h1') as HTMLElement;
-    const username = root.querySelector('.username') as HTMLElement;
-    const subtitle = root.querySelector('.subtitle') as HTMLElement;
-    const actions  = root.querySelector('.actions') as HTMLElement;
+    const root = this.el.nativeElement;
 
-    gsap.set(portrait, { opacity: 0, scale: 0.88, y: 24 });
-    gsap.set(h1,       { opacity: 0, y: 36 });
-    gsap.set(username, { opacity: 0, y: 16 });
-    gsap.set(subtitle, { opacity: 0, y: 20 });
-    gsap.set(actions,  { opacity: 0, y: 16 });
+    this.gsapCtx = gsap.context(() => {
+      const portrait = root.querySelector('.portrait') as HTMLElement;
+      const h1       = root.querySelector('h1') as HTMLElement;
+      const username = root.querySelector('.username') as HTMLElement;
+      const subtitle = root.querySelector('.subtitle') as HTMLElement;
+      const actions  = root.querySelector('.actions') as HTMLElement;
 
-    const tl = gsap.timeline({ delay: 0.15 });
+      gsap.set(portrait, { opacity: 0, scale: 0.88, y: 24 });
+      gsap.set(h1,       { opacity: 0, y: 36 });
+      gsap.set(username, { opacity: 0, y: 16 });
+      gsap.set(subtitle, { opacity: 0, y: 20 });
+      gsap.set(actions,  { opacity: 0, y: 16 });
 
-    tl.to(portrait, { opacity: 1, scale: 1, y: 0, duration: 1.5, ease: 'expo.out' }, 0)
-      .to(h1,       { opacity: 1, y: 0, duration: 1.1, ease: 'power3.out' }, 0.2)
-      .to(username, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 0.45)
-      .call(() => this.scramble(username, '@J4nn', 700), [], 0.45)
-      .to(subtitle, { opacity: 1, y: 0, duration: 0.9, ease: 'power2.out' }, 0.9)
-      .to(actions,  { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 1.1)
-      .then(() => {
-        gsap.to(portrait, {
-          y: -14,
-          duration: 3.8,
-          ease: 'sine.inOut',
-          repeat: -1,
-          yoyo: true,
-        });
-      });
+      gsap.timeline({ delay: 0.15 })
+        .to(portrait, { opacity: 1, scale: 1, y: 0, duration: 1.5, ease: 'expo.out' }, 0)
+        .to(h1,       { opacity: 1, y: 0, duration: 1.1, ease: 'power3.out' }, 0.2)
+        .to(username, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 0.45)
+        .call(() => this.scramble(username, '@J4nn', 700), [], 0.45)
+        .to(subtitle, { opacity: 1, y: 0, duration: 0.9, ease: 'power2.out' }, 0.9)
+        .to(actions,  { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 1.1)
+        .to(portrait, { y: -14, duration: 3.8, ease: 'sine.inOut', repeat: -1, yoyo: true });
+    }, root);
   }
 
   ngOnDestroy(): void {
     if (this.timeoutId)  clearTimeout(this.timeoutId);
     if (this.scrambleId) clearInterval(this.scrambleId);
-    gsap.killTweensOf(this.el.nativeElement.querySelector('.portrait'));
+    this.gsapCtx?.revert();
   }
 
   private typeGreeting(text: string, index: number): void {

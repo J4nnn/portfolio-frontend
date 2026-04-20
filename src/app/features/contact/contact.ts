@@ -1,8 +1,8 @@
-import { Component, inject, ElementRef, AfterViewInit } from '@angular/core';
+import { Component, inject, ElementRef, AfterViewInit, OnDestroy } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { I18nService } from '../../core/i18n.service';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { animateOnScroll } from '../../core/animations';
 import gsap from 'gsap';
 
 interface ContactLink {
@@ -17,9 +17,10 @@ interface ContactLink {
   templateUrl: './contact.html',
   styleUrl: './contact.scss',
 })
-export class Contact implements AfterViewInit {
+export class Contact implements AfterViewInit, OnDestroy {
   readonly t = inject(I18nService).t;
   private readonly el = inject(ElementRef<HTMLElement>);
+  private ctx: gsap.Context | null = null;
 
   links: ContactLink[] = [
     { label: 'GitHub',   icon: 'code',             href: 'https://github.com/J4nnn' },
@@ -36,15 +37,14 @@ export class Contact implements AfterViewInit {
     gsap.set([h2, lead], { opacity: 0, y: 28 });
     gsap.set(linkEls, { opacity: 0, scale: 0.82, y: 18 });
 
-    ScrollTrigger.create({
-      trigger: root,
-      start: 'top 78%',
-      once: true,
-      onEnter: () => {
-        gsap.timeline()
-          .to([h2, lead], { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.14 })
-          .to(linkEls, { opacity: 1, scale: 1, y: 0, duration: 0.55, ease: 'back.out(1.6)', stagger: 0.1 }, '-=0.25');
-      },
+    this.ctx = animateOnScroll(root, () => {
+      gsap.timeline()
+        .to([h2, lead], { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.14 })
+        .to(linkEls, { opacity: 1, scale: 1, y: 0, duration: 0.55, ease: 'back.out(1.6)', stagger: 0.1 }, '-=0.25');
     });
+  }
+
+  ngOnDestroy(): void {
+    this.ctx?.revert();
   }
 }

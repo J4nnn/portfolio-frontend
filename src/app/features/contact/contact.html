@@ -3,7 +3,7 @@
   <p class="lead">{{ t().contact.lead }}</p>
   <div class="links">
     @for (link of links; track link.label) {
-      <a mat-stroked-button [href]="link.href" target="_blank" rel="noopener">
+      <a mat-stroked-button [href]="link.href" target="_blank" rel="noopener noreferrer">
         <mat-icon>{{ link.icon }}</mat-icon>
         {{ link.label }}
       </a>

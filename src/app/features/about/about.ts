@@ -1,7 +1,7 @@
-import { Component, inject, ElementRef, AfterViewInit } from '@angular/core';
+import { Component, inject, ElementRef, AfterViewInit, OnDestroy } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { I18nService } from '../../core/i18n.service';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { animateOnScroll } from '../../core/animations';
 import gsap from 'gsap';
 
 @Component({
@@ -10,9 +10,10 @@ import gsap from 'gsap';
   templateUrl: './about.html',
   styleUrl: './about.scss',
 })
-export class About implements AfterViewInit {
+export class About implements AfterViewInit, OnDestroy {
   readonly t = inject(I18nService).t;
   private readonly el = inject(ElementRef<HTMLElement>);
+  private ctx: gsap.Context | null = null;
 
   ngAfterViewInit(): void {
     const root = this.el.nativeElement;
@@ -22,15 +23,14 @@ export class About implements AfterViewInit {
     gsap.set(h2, { opacity: 0, x: -44 });
     gsap.set(paragraphs, { opacity: 0, y: 28 });
 
-    ScrollTrigger.create({
-      trigger: root,
-      start: 'top 78%',
-      once: true,
-      onEnter: () => {
-        gsap.timeline()
-          .to(h2, { opacity: 1, x: 0, duration: 0.9, ease: 'power3.out' })
-          .to(paragraphs, { opacity: 1, y: 0, duration: 0.85, ease: 'power2.out', stagger: 0.2 }, '-=0.45');
-      },
+    this.ctx = animateOnScroll(root, () => {
+      gsap.timeline()
+        .to(h2, { opacity: 1, x: 0, duration: 0.9, ease: 'power3.out' })
+        .to(paragraphs, { opacity: 1, y: 0, duration: 0.85, ease: 'power2.out', stagger: 0.2 }, '-=0.45');
     });
+  }
+
+  ngOnDestroy(): void {
+    this.ctx?.revert();
   }
 }

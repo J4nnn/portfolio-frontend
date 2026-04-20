@@ -1,4 +1,4 @@
-import { Component, inject, signal, OnInit, ElementRef, AfterViewInit, effect } from '@angular/core';
+import { Component, inject, signal, OnInit, ElementRef, AfterViewInit, OnDestroy, effect } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatButtonModule } from '@angular/material/button';
@@ -7,7 +7,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { GithubService, GithubRepo } from '../../core/github.service';
 import { CodewarsService, CodewarsStats } from '../../core/codewars.service';
 import { I18nService } from '../../core/i18n.service';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { animateOnScroll } from '../../core/animations';
 import gsap from 'gsap';
 
 @Component({
@@ -16,7 +16,7 @@ import gsap from 'gsap';
   templateUrl: './projects.html',
   styleUrl: './projects.scss',
 })
-export class Projects implements OnInit, AfterViewInit {
+export class Projects implements OnInit, AfterViewInit, OnDestroy {
   private readonly github = inject(GithubService);
   private readonly codewars = inject(CodewarsService);
   private readonly el = inject(ElementRef<HTMLElement>);
@@ -30,10 +30,12 @@ export class Projects implements OnInit, AfterViewInit {
   cwLoading = signal(true);
   cwError = signal(false);
 
+  private ctx: gsap.Context | null = null;
+
   constructor() {
     effect(() => {
       if (this.repos().length > 0) {
-        setTimeout(() => {
+        queueMicrotask(() => {
           const cards = this.el.nativeElement.querySelectorAll('mat-card');
           gsap.from(cards, {
             opacity: 0,
@@ -43,16 +45,16 @@ export class Projects implements OnInit, AfterViewInit {
             ease: 'power3.out',
             stagger: 0.09,
           });
-        }, 0);
+        });
       }
     });
 
     effect(() => {
       if (this.cwStats()) {
-        setTimeout(() => {
+        queueMicrotask(() => {
           const card = this.el.nativeElement.querySelector('.cw-card');
           if (card) gsap.from(card, { opacity: 0, y: -24, duration: 0.7, ease: 'power3.out' });
-        }, 0);
+        });
       }
     });
   }
@@ -63,13 +65,8 @@ export class Projects implements OnInit, AfterViewInit {
 
     gsap.set(h2, { opacity: 0, x: -44 });
 
-    ScrollTrigger.create({
-      trigger: root,
-      start: 'top 78%',
-      once: true,
-      onEnter: () => {
-        gsap.to(h2, { opacity: 1, x: 0, duration: 0.9, ease: 'power3.out' });
-      },
+    this.ctx = animateOnScroll(root, () => {
+      gsap.to(h2, { opacity: 1, x: 0, duration: 0.9, ease: 'power3.out' });
     });
   }
 
@@ -83,5 +80,9 @@ export class Projects implements OnInit, AfterViewInit {
       next: data => { this.cwStats.set(data); this.cwLoading.set(false); },
       error: (err) => { console.error('Codewars error:', err); this.cwError.set(true); this.cwLoading.set(false); },
     });
+  }
+
+  ngOnDestroy(): void {
+    this.ctx?.revert();
   }
 }
