@@ -5,9 +5,9 @@
   </button>
   <span class="spacer"></span>
   <nav>
-    <button mat-button (click)="scrollTo('about')">{{ t().navbar.about }}</button>
-    <button mat-button (click)="scrollTo('projects')">{{ t().navbar.labs }}</button>
-    <button mat-button (click)="scrollTo('contact')">{{ t().navbar.contact }}</button>
+    <button class="nav-link" mat-button (click)="scrollTo('about')">{{ t().navbar.about }}</button>
+    <button class="nav-link" mat-button (click)="scrollTo('projects')">{{ t().navbar.labs }}</button>
+    <button class="nav-link" mat-button (click)="scrollTo('contact')">{{ t().navbar.contact }}</button>
     <button mat-icon-button (click)="theme.toggle()" [attr.aria-label]="theme.isDark() ? 'Switch to light mode' : 'Switch to dark mode'">
       <mat-icon>{{ theme.isDark() ? 'light_mode' : 'dark_mode' }}</mat-icon>
     </button>

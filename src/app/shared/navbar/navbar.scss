@@ -10,7 +10,7 @@ mat-toolbar {
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Crimson Pro', serif;
   font-size: var(--mat-sys-title-large-size);
   font-weight: 700;
   letter-spacing: var(--mat-sys-title-large-tracking);
@@ -30,4 +30,10 @@ mat-toolbar {
 nav {
   display: flex;
   gap: 0.25rem;
+
+  .nav-link {
+    @media (max-width: 768px) {
+      display: none;
+    }
+  }
 }

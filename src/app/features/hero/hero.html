@@ -1,8 +1,13 @@
 <section id="hero" fadeIn>
-  <h1>{{ t().hero.greeting }} <span class="highlight">{{ displayedName() }}<span class="cursor" [class.done]="displayedName() === 'Janer Vega'">|</span></span></h1>
-  <p class="subtitle">{{ t().hero.subtitle }}</p>
-  <div class="actions">
-    <button mat-flat-button (click)="scrollTo('projects')">{{ t().hero.viewWork }}<mat-icon iconPositionEnd>arrow_forward</mat-icon></button>
-    <button mat-stroked-button (click)="scrollTo('contact')">{{ t().hero.contactMe }}<mat-icon iconPositionEnd>alternate_email</mat-icon></button>
+  <div class="text">
+    <h1>{{ t().hero.greeting }} <span class="highlight">{{ displayedName() }}<span class="cursor" [class.done]="displayedName() === 'Janer Vega'">|</span></span></h1>
+    <p class="subtitle">{{ t().hero.subtitle }}</p>
+    <div class="actions">
+      <button mat-flat-button (click)="scrollTo('projects')">{{ t().hero.viewWork }}<mat-icon iconPositionEnd>arrow_forward</mat-icon></button>
+      <button mat-stroked-button (click)="scrollTo('contact')">{{ t().hero.contactMe }}<mat-icon iconPositionEnd>alternate_email</mat-icon></button>
+    </div>
+  </div>
+  <div class="portrait">
+    <img src="hero.png" alt="Janer Vega" />
   </div>
 </section>

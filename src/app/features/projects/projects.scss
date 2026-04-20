@@ -93,6 +93,11 @@ h2 {
 .cw-link {
   margin-left: auto;
   white-space: nowrap;
+
+  @media (max-width: 600px) {
+    margin-left: 0;
+    width: 100%;
+  }
 }
 
 .grid {
