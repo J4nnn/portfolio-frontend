@@ -36,4 +36,12 @@ nav {
       display: none;
     }
   }
+
+  .blog-mobile-link {
+    display: none;
+
+    @media (max-width: 768px) {
+      display: inline-flex;
+    }
+  }
 }
