@@ -1,9 +1,10 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ElementRef, AfterViewInit } from '@angular/core';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { I18nService } from '../../core/i18n.service';
 import { ThemeService } from '../../core/theme.service';
+import gsap from 'gsap';
 
 @Component({
   selector: 'app-navbar',
@@ -11,9 +12,20 @@ import { ThemeService } from '../../core/theme.service';
   templateUrl: './navbar.html',
   styleUrl: './navbar.scss',
 })
-export class Navbar {
+export class Navbar implements AfterViewInit {
   readonly t = inject(I18nService).t;
   readonly theme = inject(ThemeService);
+  private readonly el = inject(ElementRef<HTMLElement>);
+
+  ngAfterViewInit(): void {
+    gsap.from(this.el.nativeElement, {
+      y: -72,
+      opacity: 0,
+      duration: 0.8,
+      ease: 'power3.out',
+      delay: 0.05,
+    });
+  }
 
   scrollTo(id: string): void {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });

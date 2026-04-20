@@ -1,8 +1,9 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ElementRef, AfterViewInit } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { I18nService } from '../../core/i18n.service';
-import { FadeIn } from '../../shared/fade-in.directive';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import gsap from 'gsap';
 
 interface ContactLink {
   label: string;
@@ -12,16 +13,38 @@ interface ContactLink {
 
 @Component({
   selector: 'app-contact',
-  imports: [MatButtonModule, MatIconModule, FadeIn],
+  imports: [MatButtonModule, MatIconModule],
   templateUrl: './contact.html',
   styleUrl: './contact.scss',
 })
-export class Contact {
+export class Contact implements AfterViewInit {
   readonly t = inject(I18nService).t;
+  private readonly el = inject(ElementRef<HTMLElement>);
 
   links: ContactLink[] = [
-    { label: 'GitHub', icon: 'code', href: 'https://github.com/J4nnn' },
-    { label: 'Email', icon: 'alternate_email', href: 'mailto:j4nn.dev@gmail.com' },
-    { label: 'LinkedIn', icon: 'badge', href: 'https://www.linkedin.com/in/j4nn/' },
+    { label: 'GitHub',   icon: 'code',             href: 'https://github.com/J4nnn' },
+    { label: 'Email',    icon: 'alternate_email',   href: 'mailto:j4nn.dev@gmail.com' },
+    { label: 'LinkedIn', icon: 'badge',             href: 'https://www.linkedin.com/in/j4nn/' },
   ];
+
+  ngAfterViewInit(): void {
+    const root = this.el.nativeElement;
+    const h2   = root.querySelector('h2');
+    const lead = root.querySelector('.lead');
+    const linkEls = root.querySelectorAll('.links a');
+
+    gsap.set([h2, lead], { opacity: 0, y: 28 });
+    gsap.set(linkEls, { opacity: 0, scale: 0.82, y: 18 });
+
+    ScrollTrigger.create({
+      trigger: root,
+      start: 'top 78%',
+      once: true,
+      onEnter: () => {
+        gsap.timeline()
+          .to([h2, lead], { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.14 })
+          .to(linkEls, { opacity: 1, scale: 1, y: 0, duration: 0.55, ease: 'back.out(1.6)', stagger: 0.1 }, '-=0.25');
+      },
+    });
+  }
 }
