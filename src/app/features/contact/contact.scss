@@ -13,22 +13,23 @@ h2 {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: var(--mat-sys-headline-large-size);
-  font-weight: var(--mat-sys-headline-large-weight);
-  letter-spacing: var(--mat-sys-headline-large-tracking);
-  line-height: var(--mat-sys-headline-large-line-height);
+  font-family: 'Crimson Pro', serif;
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
   margin: 0 0 1rem;
 
   mat-icon {
     color: var(--mat-sys-primary);
-    font-size: var(--mat-sys-headline-large-size);
-    width: var(--mat-sys-headline-large-size);
-    height: var(--mat-sys-headline-large-size);
+    font-size: 1.75rem;
+    width: 1.75rem;
+    height: 1.75rem;
   }
 }
 
 .lead {
-  font-size: var(--mat-sys-body-large-size);
+  font-size: 1rem;
   color: var(--mat-sys-on-surface-variant);
   line-height: 1.6;
   margin: 0 0 2.5rem;

@@ -28,12 +28,13 @@
     border: none;
     cursor: pointer;
     padding: 6px 0;
+    font-family: 'Space Grotesk', sans-serif;
     color: var(--mat-sys-on-surface-variant);
     transition: color 0.2s ease;
 
     .label {
-      font-size: var(--mat-sys-label-medium-size);
-      letter-spacing: var(--mat-sys-label-medium-tracking);
+      font-size: 0.78rem;
+      letter-spacing: 0.02em;
       white-space: nowrap;
       opacity: 0.45;
       transition: opacity 0.2s ease, font-weight 0.2s ease;
