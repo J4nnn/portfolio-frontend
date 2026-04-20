@@ -9,6 +9,7 @@ export interface Translations {
   };
   hero: {
     greeting: string;
+    username: string;
     subtitle: string;
     viewWork: string;
     contactMe: string;
@@ -44,6 +45,7 @@ export const translations: Record<'en' | 'es', Translations> = {
     },
     hero: {
       greeting: "Hi, I'm",
+      username: '@J4nn',
       subtitle: 'Systems Engineering Student & Frontend Developer',
       viewWork: 'View my work',
       contactMe: 'Contact me',
@@ -77,6 +79,7 @@ export const translations: Record<'en' | 'es', Translations> = {
     },
     hero: {
       greeting: 'Hola, soy',
+      username: '@J4nn',
       subtitle: 'Estudiante de Ingeniería de Sistemas & Desarrollador Frontend',
       viewWork: 'Ver mi trabajo',
       contactMe: 'Contáctame',

@@ -4,6 +4,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { I18nService } from '../../core/i18n.service';
 import gsap from 'gsap';
 
+const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#&$%!?';
+
 @Component({
   selector: 'app-hero',
   imports: [MatButtonModule, MatIconModule],
@@ -15,33 +17,42 @@ export class Hero implements OnInit, OnDestroy, AfterViewInit {
   private readonly el = inject(ElementRef<HTMLElement>);
   private readonly fullName = 'Janer Vega';
   private readonly typingSpeed = 100;
-  private readonly startDelay = 800;
+  private readonly startDelay = 600;
+  private readonly namePause = 250;
   private timeoutId: ReturnType<typeof setTimeout> | null = null;
+  private scrambleId: ReturnType<typeof setInterval> | null = null;
 
+  displayedGreeting = signal('');
   displayedName = signal('');
+  namingStarted = signal(false);
 
   ngOnInit(): void {
-    this.timeoutId = setTimeout(() => this.type(0), this.startDelay);
+    const greeting = this.t().hero.greeting;
+    this.timeoutId = setTimeout(() => this.typeGreeting(greeting, 0), this.startDelay);
   }
 
   ngAfterViewInit(): void {
-    const root = this.el.nativeElement;
+    const root     = this.el.nativeElement;
     const portrait = root.querySelector('.portrait') as HTMLElement;
-    const h1 = root.querySelector('h1') as HTMLElement;
+    const h1       = root.querySelector('h1') as HTMLElement;
+    const username = root.querySelector('.username') as HTMLElement;
     const subtitle = root.querySelector('.subtitle') as HTMLElement;
-    const actions = root.querySelector('.actions') as HTMLElement;
+    const actions  = root.querySelector('.actions') as HTMLElement;
 
     gsap.set(portrait, { opacity: 0, scale: 0.88, y: 24 });
-    gsap.set(h1, { opacity: 0, y: 36 });
+    gsap.set(h1,       { opacity: 0, y: 36 });
+    gsap.set(username, { opacity: 0, y: 16 });
     gsap.set(subtitle, { opacity: 0, y: 20 });
-    gsap.set(actions, { opacity: 0, y: 16 });
+    gsap.set(actions,  { opacity: 0, y: 16 });
 
     const tl = gsap.timeline({ delay: 0.15 });
 
     tl.to(portrait, { opacity: 1, scale: 1, y: 0, duration: 1.5, ease: 'expo.out' }, 0)
       .to(h1,       { opacity: 1, y: 0, duration: 1.1, ease: 'power3.out' }, 0.2)
-      .to(subtitle, { opacity: 1, y: 0, duration: 0.9, ease: 'power2.out' }, 0.5)
-      .to(actions,  { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 0.7)
+      .to(username, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 0.45)
+      .call(() => this.scramble(username, '@J4nn', 700), [], 0.45)
+      .to(subtitle, { opacity: 1, y: 0, duration: 0.9, ease: 'power2.out' }, 0.9)
+      .to(actions,  { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 1.1)
       .then(() => {
         gsap.to(portrait, {
           y: -14,
@@ -54,15 +65,56 @@ export class Hero implements OnInit, OnDestroy, AfterViewInit {
   }
 
   ngOnDestroy(): void {
-    if (this.timeoutId) clearTimeout(this.timeoutId);
+    if (this.timeoutId)  clearTimeout(this.timeoutId);
+    if (this.scrambleId) clearInterval(this.scrambleId);
     gsap.killTweensOf(this.el.nativeElement.querySelector('.portrait'));
   }
 
-  private type(index: number): void {
+  private typeGreeting(text: string, index: number): void {
+    if (index <= text.length) {
+      this.displayedGreeting.set(text.slice(0, index));
+      this.timeoutId = setTimeout(() => this.typeGreeting(text, index + 1), this.typingSpeed);
+    } else {
+      this.timeoutId = setTimeout(() => {
+        this.namingStarted.set(true);
+        this.typeName(0);
+      }, this.namePause);
+    }
+  }
+
+  private typeName(index: number): void {
     if (index <= this.fullName.length) {
       this.displayedName.set(this.fullName.slice(0, index));
-      this.timeoutId = setTimeout(() => this.type(index + 1), this.typingSpeed);
+      this.timeoutId = setTimeout(() => this.typeName(index + 1), this.typingSpeed);
     }
+  }
+
+  private scramble(el: HTMLElement, finalText: string, duration: number): void {
+    const steps = 22;
+    const intervalMs = duration / steps;
+    let step = 0;
+
+    if (this.scrambleId) clearInterval(this.scrambleId);
+
+    this.scrambleId = setInterval(() => {
+      const progress = step / steps;
+      const revealed = Math.floor(progress * finalText.length);
+
+      el.textContent = finalText
+        .split('')
+        .map((char, i) => {
+          if (i < revealed) return char;
+          return SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)];
+        })
+        .join('');
+
+      step++;
+      if (step > steps) {
+        el.textContent = finalText;
+        clearInterval(this.scrambleId!);
+        this.scrambleId = null;
+      }
+    }, intervalMs);
   }
 
   scrollTo(id: string): void {
