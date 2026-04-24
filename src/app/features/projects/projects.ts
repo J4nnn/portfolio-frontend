@@ -1,6 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, effect, inject } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, afterRenderEffect, inject } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatButtonModule } from '@angular/material/button';
@@ -59,32 +59,36 @@ export class Projects implements AfterViewInit, OnDestroy {
   });
 
   private ctx: gsap.Context | null = null;
+  private reposAnimated = false;
+  private cwAnimated = false;
 
   constructor() {
-    effect(() => {
-      const reposState = this.reposState();
-      if (reposState.status === 'ready' && reposState.data.length > 0) {
-        queueMicrotask(() => {
-          const cards = this.el.nativeElement.querySelectorAll('mat-card');
-          gsap.from(cards, {
-            opacity: 0,
-            y: 48,
-            rotation: 2,
-            duration: 0.75,
-            ease: 'power3.out',
-            stagger: 0.09,
-          });
+    afterRenderEffect(() => {
+      const state = this.reposState();
+      if (this.reposAnimated) return;
+      if (state.status === 'ready' && state.data.length > 0) {
+        const cards = this.el.nativeElement.querySelectorAll('mat-card');
+        if (cards.length === 0) return;
+        gsap.from(cards, {
+          opacity: 0,
+          y: 48,
+          rotation: 2,
+          duration: 0.75,
+          ease: 'power3.out',
+          stagger: 0.09,
         });
+        this.reposAnimated = true;
       }
     });
 
-    effect(() => {
-      const cwState = this.cwState();
-      if (cwState.status === 'ready' && cwState.data) {
-        queueMicrotask(() => {
-          const card = this.el.nativeElement.querySelector('.cw-card');
-          if (card) gsap.from(card, { opacity: 0, y: -24, duration: 0.7, ease: 'power3.out' });
-        });
+    afterRenderEffect(() => {
+      const state = this.cwState();
+      if (this.cwAnimated) return;
+      if (state.status === 'ready' && state.data) {
+        const card = this.el.nativeElement.querySelector('.cw-card');
+        if (!card) return;
+        gsap.from(card, { opacity: 0, y: -24, duration: 0.7, ease: 'power3.out' });
+        this.cwAnimated = true;
       }
     });
   }

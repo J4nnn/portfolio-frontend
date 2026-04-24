@@ -1,8 +1,9 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, OnInit, inject, signal } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, OnInit, effect, inject, signal } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { I18nService } from '../../core/i18n.service';
+import { SectionId, SectionNavService } from '../../core/section-nav.service';
 import gsap from 'gsap';
 
 const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#&$%!?';
@@ -16,6 +17,7 @@ const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123
 })
 export class Hero implements OnInit, OnDestroy, AfterViewInit {
   readonly t = inject(I18nService).t;
+  private readonly sectionNav = inject(SectionNavService);
   private readonly el = inject(ElementRef<HTMLElement>);
   private readonly fullName = 'Janer Vega';
   private readonly typingSpeed = 100;
@@ -28,6 +30,15 @@ export class Hero implements OnInit, OnDestroy, AfterViewInit {
   displayedGreeting = signal('');
   displayedName = signal('');
   namingStarted = signal(false);
+
+  constructor() {
+    effect(() => {
+      const greeting = this.t().hero.greeting;
+      if (this.namingStarted()) {
+        this.displayedGreeting.set(greeting);
+      }
+    });
+  }
 
   ngOnInit(): void {
     const greeting = this.t().hero.greeting;
@@ -114,7 +125,7 @@ export class Hero implements OnInit, OnDestroy, AfterViewInit {
     }, intervalMs);
   }
 
-  scrollTo(id: string): void {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  scrollTo(id: SectionId): void {
+    this.sectionNav.scrollToId(id);
   }
 }

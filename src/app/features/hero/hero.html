@@ -1,6 +1,6 @@
 <section id="hero">
   <div class="text">
-    <h1>{{ displayedGreeting() }}@if (!namingStarted()) {<span class="cursor">|</span>}{{ ' ' }}<span class="highlight">{{ displayedName() }}@if (namingStarted()) {<span class="cursor">|</span>}</span></h1>
+    <h1>{{ displayedGreeting() }}@if (!namingStarted()) {<span class="cursor" aria-hidden="true">|</span>}{{ ' ' }}<span class="highlight">{{ displayedName() }}@if (namingStarted()) {<span class="cursor" aria-hidden="true">|</span>}</span></h1>
     <p class="username">{{ t().hero.username }}</p>
     <p class="subtitle">{{ t().hero.subtitle }}</p>
     <div class="actions">

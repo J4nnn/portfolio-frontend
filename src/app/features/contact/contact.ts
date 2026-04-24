@@ -23,7 +23,7 @@ export class Contact implements AfterViewInit, OnDestroy {
   private readonly el = inject(ElementRef<HTMLElement>);
   private ctx: gsap.Context | null = null;
 
-  links: ContactLink[] = [
+  readonly links: ReadonlyArray<ContactLink> = [
     { label: 'GitHub',   icon: 'code',             href: 'https://github.com/J4nnn' },
     { label: 'Email',    icon: 'alternate_email',   href: 'mailto:j4nn.dev@gmail.com' },
     { label: 'LinkedIn', icon: 'badge',             href: 'https://www.linkedin.com/in/j4nn/' },

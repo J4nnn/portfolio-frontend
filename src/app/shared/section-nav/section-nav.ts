@@ -19,6 +19,7 @@ export class SectionNav {
     return [
       { id: 'hero',     label: t.nav.home,      icon: 'home' },
       { id: 'about',    label: t.about.title,   icon: 'person' },
+      { id: 'skills',   label: t.skills.title,  icon: 'build' },
       { id: 'projects', label: t.labs.title,    icon: 'terminal' },
       { id: 'contact',  label: t.contact.title, icon: 'mail' },
     ];

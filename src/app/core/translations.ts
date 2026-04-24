@@ -4,9 +4,11 @@ export interface Translations {
   };
   navbar: {
     about: string;
+    skills: string;
     labs: string;
     blog: string;
     contact: string;
+    toggleLanguage: string;
   };
   hero: {
     greeting: string;
@@ -19,6 +21,15 @@ export interface Translations {
     title: string;
     p1: string;
     p2: string;
+  };
+  skills: {
+    title: string;
+    categories: {
+      languages: string;
+      frontend: string;
+      databases: string;
+      devops: string;
+    };
   };
   labs: {
     title: string;
@@ -59,21 +70,32 @@ export const translations: Record<AppLang, Translations> = {
     nav: { home: 'Home' },
     navbar: {
       about: 'About',
+      skills: 'Skills',
       labs: 'Labs',
       blog: 'Blog',
       contact: 'Contact',
+      toggleLanguage: 'Switch to Spanish',
     },
     hero: {
       greeting: "Hi, I'm",
       username: '@J4nn',
-      subtitle: 'Systems Engineering Student & Frontend Developer',
+      subtitle: 'Computer Science Student & Frontend Developer',
       viewWork: 'View my work',
       contactMe: 'Contact me',
     },
     about: {
       title: 'About',
-      p1: "I'm a Systems Engineering student who spends way too much time on Linux. I got into servers and Docker before I touched any frontend — so I guess I came from the infrastructure side.",
+      p1: "I'm a Computer Science student who spends way too much time on Linux. I got into servers and Docker before I touched any frontend — so I guess I came from the infrastructure side.",
       p2: "Lately I've been building interfaces with Angular and actually enjoying it. I like things that are simple and work well. This site is somewhere between a portfolio and an ongoing experiment.",
+    },
+    skills: {
+      title: 'Skills',
+      categories: {
+        languages: 'Backend & Languages',
+        frontend: 'Frontend',
+        databases: 'Databases',
+        devops: 'DevOps & Tools',
+      },
     },
     labs: {
       title: 'Labs',
@@ -110,9 +132,11 @@ export const translations: Record<AppLang, Translations> = {
     nav: { home: 'Inicio' },
     navbar: {
       about: 'Sobre mí',
+      skills: 'Skills',
       labs: 'Labs',
       blog: 'Blog',
       contact: 'Contacto',
+      toggleLanguage: 'Cambiar a inglés',
     },
     hero: {
       greeting: 'Hola, soy',
@@ -125,6 +149,15 @@ export const translations: Record<AppLang, Translations> = {
       title: 'Sobre mí',
       p1: 'Soy estudiante de Ingeniería de Sistemas y paso demasiado tiempo en Linux. Llegué al frontend desde el lado de servidores y Docker, así que no fue el camino más directo.',
       p2: 'Últimamente estoy haciendo interfaces con Angular y la verdad me está gustando. Me gustan las cosas simples que funcionan bien. Este sitio es algo entre portafolio y experimento.',
+    },
+    skills: {
+      title: 'Skills',
+      categories: {
+        languages: 'Backend y Lenguajes',
+        frontend: 'Frontend',
+        databases: 'Bases de Datos',
+        devops: 'DevOps y Herramientas',
+      },
     },
     labs: {
       title: 'Labs',

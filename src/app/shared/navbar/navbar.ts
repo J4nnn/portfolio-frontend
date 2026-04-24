@@ -15,7 +15,8 @@ import gsap from 'gsap';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Navbar implements AfterViewInit {
-  readonly t = inject(I18nService).t;
+  readonly i18n = inject(I18nService);
+  readonly t = this.i18n.t;
   readonly theme = inject(ThemeService);
   private readonly el = inject(ElementRef<HTMLElement>);
 
