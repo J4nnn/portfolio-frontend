@@ -1,9 +1,6 @@
 import { AsyncPipe, DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { MatButtonModule } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
-import { MatChipsModule } from '@angular/material/chips';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { Observable, of } from 'rxjs';
@@ -19,16 +16,7 @@ interface BlogListVm {
 
 @Component({
   selector: 'app-blog-list',
-  imports: [
-    AsyncPipe,
-    DatePipe,
-    RouterLink,
-    MatButtonModule,
-    MatCardModule,
-    MatChipsModule,
-    MatIconModule,
-    MatProgressSpinnerModule,
-  ],
+  imports: [AsyncPipe, DatePipe, RouterLink, MatIconModule, MatProgressSpinnerModule],
   templateUrl: './blog-list.html',
   styleUrl: './blog-list.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
