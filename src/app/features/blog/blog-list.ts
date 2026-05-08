@@ -29,11 +29,12 @@ export class BlogList {
   readonly vm$: Observable<BlogListVm> = toObservable(this.i18n.currentLang).pipe(
     switchMap((lang) =>
       this.blog.getPostsByLang(lang).pipe(
+        switchMap((posts) => (posts.length > 0 ? of(posts) : this.blog.getPosts())),
         map((posts) => ({ status: 'ready' as const, posts })),
-        startWith({ status: 'loading' as const, posts: [] }),
+        startWith({ status: 'loading' as const, posts: [] as BlogPostMeta[] }),
         catchError((err) => {
           console.error('Blog list error:', err);
-          return of({ status: 'error' as const, posts: [] });
+          return of({ status: 'error' as const, posts: [] as BlogPostMeta[] });
         }),
       ),
     ),
