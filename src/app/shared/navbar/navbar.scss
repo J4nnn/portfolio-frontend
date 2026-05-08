@@ -45,6 +45,10 @@ nav {
     }
   }
 
+  .active-link {
+    color: var(--mat-sys-primary);
+  }
+
   .lang-toggle {
     min-width: 0;
     padding: 0 0.6rem;
