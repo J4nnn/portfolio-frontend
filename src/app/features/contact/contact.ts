@@ -2,7 +2,8 @@ import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestro
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { I18nService } from '../../core/i18n.service';
-import { animateOnScroll } from '../../core/animations';
+import { animateOnScroll, prefersReducedMotion } from '../../core/animations';
+import { SITE_CONFIG } from '../../core/config';
 import gsap from 'gsap';
 
 interface ContactLink {
@@ -24,9 +25,9 @@ export class Contact implements AfterViewInit, OnDestroy {
   private ctx: gsap.Context | null = null;
 
   readonly links: ReadonlyArray<ContactLink> = [
-    { label: 'GitHub',   icon: 'code',             href: 'https://github.com/J4nnn' },
-    { label: 'Email',    icon: 'alternate_email',   href: 'mailto:j4nn.dev@gmail.com' },
-    { label: 'LinkedIn', icon: 'badge',             href: 'https://www.linkedin.com/in/j4nn/' },
+    { label: 'GitHub',   icon: 'code',             href: SITE_CONFIG.githubUrl },
+    { label: 'Email',    icon: 'alternate_email',   href: `mailto:${SITE_CONFIG.email}` },
+    { label: 'LinkedIn', icon: 'badge',             href: SITE_CONFIG.linkedinUrl },
   ];
 
   ngAfterViewInit(): void {
@@ -34,6 +35,8 @@ export class Contact implements AfterViewInit, OnDestroy {
     const h2   = root.querySelector('h2');
     const lead = root.querySelector('.lead');
     const linkEls = root.querySelectorAll('.links a');
+
+    if (prefersReducedMotion()) return;
 
     gsap.set([h2, lead], { opacity: 0, y: 28 });
     gsap.set(linkEls, { opacity: 0, scale: 0.82, y: 18 });

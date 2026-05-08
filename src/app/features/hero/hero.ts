@@ -1,9 +1,10 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, OnInit, effect, inject, signal } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, effect, inject, signal } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { I18nService } from '../../core/i18n.service';
 import { SectionId, SectionNavService } from '../../core/section-nav.service';
+import { prefersReducedMotion } from '../../core/animations';
 import gsap from 'gsap';
 
 const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#&$%!?';
@@ -15,7 +16,7 @@ const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123
   styleUrl: './hero.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Hero implements OnInit, OnDestroy, AfterViewInit {
+export class Hero implements AfterViewInit, OnDestroy {
   readonly t = inject(I18nService).t;
   private readonly sectionNav = inject(SectionNavService);
   private readonly el = inject(ElementRef<HTMLElement>);
@@ -34,21 +35,24 @@ export class Hero implements OnInit, OnDestroy, AfterViewInit {
   constructor() {
     effect(() => {
       const greeting = this.t().hero.greeting;
-      if (this.namingStarted()) {
-        this.displayedGreeting.set(greeting);
-      }
+      // Cancel any running animation on language change
+      if (this.timeoutId) { clearTimeout(this.timeoutId); this.timeoutId = null; }
+      if (this.scrambleId) { clearInterval(this.scrambleId); this.scrambleId = null; }
+      // Reset display state
+      this.displayedGreeting.set('');
+      this.displayedName.set('');
+      this.namingStarted.set(false);
+      // Restart typing sequence
+      this.timeoutId = setTimeout(() => this.typeGreeting(greeting, 0), this.startDelay);
     });
-  }
-
-  ngOnInit(): void {
-    const greeting = this.t().hero.greeting;
-    this.timeoutId = setTimeout(() => this.typeGreeting(greeting, 0), this.startDelay);
   }
 
   ngAfterViewInit(): void {
     const root = this.el.nativeElement;
 
     this.gsapCtx = gsap.context(() => {
+      if (prefersReducedMotion()) return;
+
       const portrait = root.querySelector('.portrait') as HTMLElement;
       const h1       = root.querySelector('h1') as HTMLElement;
       const username = root.querySelector('.username') as HTMLElement;

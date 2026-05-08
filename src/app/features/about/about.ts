@@ -1,7 +1,7 @@
 import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, inject } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { I18nService } from '../../core/i18n.service';
-import { animateOnScroll } from '../../core/animations';
+import { animateOnScroll, prefersReducedMotion } from '../../core/animations';
 import gsap from 'gsap';
 
 @Component({
@@ -20,6 +20,8 @@ export class About implements AfterViewInit, OnDestroy {
     const root = this.el.nativeElement;
     const h2 = root.querySelector('h2');
     const paragraphs = root.querySelectorAll('p');
+
+    if (prefersReducedMotion()) return;
 
     gsap.set(h2, { opacity: 0, x: -44 });
     gsap.set(paragraphs, { opacity: 0, y: 28 });
