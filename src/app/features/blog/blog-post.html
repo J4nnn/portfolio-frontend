@@ -6,8 +6,9 @@
 
   @if (vm$ | async; as vm) {
     @if (vm.status === 'loading') {
-      <div class="state-center">
-        <mat-spinner diameter="38" />
+      <div class="state-center" role="status" aria-live="polite">
+        <mat-spinner diameter="38" [attr.aria-label]="t().blog.loading" />
+        <span class="sr-only">{{ t().blog.loading }}</span>
       </div>
     } @else if (vm.status === 'error') {
       <div class="state-center">
@@ -20,7 +21,7 @@
         <p>{{ t().blog.notFound }}</p>
       </div>
     } @else if (vm.post; as post) {
-      <article>
+      <article tabindex="-1">
         <header>
           <h1>{{ post.title }}</h1>
           <p class="meta">
@@ -40,6 +41,27 @@
 
         <div class="content" [innerHTML]="post.contentHtml"></div>
       </article>
+
+      @if (vm.prev || vm.next) {
+        <nav class="post-nav" aria-label="Post navigation">
+          <div>
+            @if (vm.prev) {
+              <a mat-button [routerLink]="['/blog', vm.prev.slug]">
+                <mat-icon iconPositionStart>arrow_back</mat-icon>
+                {{ vm.prev.title }}
+              </a>
+            }
+          </div>
+          <div>
+            @if (vm.next) {
+              <a mat-button [routerLink]="['/blog', vm.next.slug]">
+                {{ vm.next.title }}
+                <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+              </a>
+            }
+          </div>
+        </nav>
+      }
     }
   }
 </section>

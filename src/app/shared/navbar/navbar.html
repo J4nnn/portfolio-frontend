@@ -8,9 +8,9 @@
     <a class="nav-link" mat-button routerLink="/" fragment="about">{{ t().navbar.about }}</a>
     <a class="nav-link" mat-button routerLink="/" fragment="skills">{{ t().navbar.skills }}</a>
     <a class="nav-link" mat-button routerLink="/" fragment="projects">{{ t().navbar.labs }}</a>
-    <a class="nav-link" mat-button routerLink="/blog">{{ t().navbar.blog }}</a>
+    <a class="nav-link" mat-button routerLink="/blog" routerLinkActive="active-link">{{ t().navbar.blog }}</a>
     <a class="nav-link" mat-button routerLink="/" fragment="contact">{{ t().navbar.contact }}</a>
-    <a class="blog-mobile-link" mat-icon-button routerLink="/blog" [attr.aria-label]="t().navbar.blog">
+    <a class="blog-mobile-link" mat-icon-button routerLink="/blog" routerLinkActive="active-link" [attr.aria-label]="t().navbar.blog">
       <mat-icon>article</mat-icon>
     </a>
     <button class="lang-toggle" mat-button (click)="i18n.toggle()" [attr.aria-label]="t().navbar.toggleLanguage">

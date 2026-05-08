@@ -1,96 +1,94 @@
 <section id="projects">
   <h2><mat-icon aria-hidden="true">terminal</mat-icon>{{ t().labs.title }}</h2>
 
-  @if (cwState$ | async; as cwState) {
-    @if (cwState.status === 'loading') {
-      <div class="cw-card" role="status" aria-live="polite">
-        <mat-spinner diameter="24" [attr.aria-label]="t().labs.loading" />
-        <span class="sr-only">{{ t().labs.loading }}</span>
-      </div>
-    } @else if (cwState.status === 'error') {
-      <div class="cw-card" role="status" aria-live="polite">
-        <span class="cw-state-text">{{ t().labs.codewarsError }}</span>
-      </div>
-    } @else if (cwState.data; as cw) {
-      <div class="cw-card">
-        <div class="cw-left">
-          <span class="cw-rank" [style.color]="cw.rankColor" [style.border-color]="cw.rankColor">
-            {{ cw.rank }}
-          </span>
-          <div class="cw-identity">
-            <span class="cw-name">{{ cw.username }}</span>
-            <span class="cw-platform">Codewars</span>
-          </div>
+  @let cw = cwState();
+  @if (cw.status === 'loading') {
+    <div class="cw-card" role="status" aria-live="polite">
+      <mat-spinner diameter="24" [attr.aria-label]="t().labs.loading" />
+      <span class="sr-only">{{ t().labs.loading }}</span>
+    </div>
+  } @else if (cw.status === 'error') {
+    <div class="cw-card" role="status" aria-live="polite">
+      <span class="cw-state-text">{{ t().labs.codewarsError }}</span>
+    </div>
+  } @else if (cw.data; as cwData) {
+    <div class="cw-card">
+      <div class="cw-left">
+        <span class="cw-rank" [style.color]="cwData.rankColor" [style.border-color]="cwData.rankColor">
+          {{ cwData.rank }}
+        </span>
+        <div class="cw-identity">
+          <span class="cw-name">{{ cwData.username }}</span>
+          <span class="cw-platform">Codewars</span>
         </div>
-        <div class="cw-stats">
-          <div class="cw-stat">
-            <span class="cw-stat-value">{{ cw.completed }}</span>
-            <span class="cw-stat-label">{{ t().labs.codewarsCompleted }}</span>
-          </div>
-          <div class="cw-stat">
-            <span class="cw-stat-value">{{ cw.attempted }}</span>
-            <span class="cw-stat-label">{{ t().labs.codewarsAttempted }}</span>
-          </div>
-          @if (cw.languages.length > 0) {
-            <div class="cw-stat">
-              <span class="cw-stat-value">{{ cw.languages.join(', ') }}</span>
-              <span class="cw-stat-label">{{ t().labs.codewarsLanguages }}</span>
-            </div>
-          }
+      </div>
+      <div class="cw-stats">
+        <div class="cw-stat">
+          <span class="cw-stat-value">{{ cwData.completed }}</span>
+          <span class="cw-stat-label">{{ t().labs.codewarsCompleted }}</span>
         </div>
-        <a mat-stroked-button [href]="cw.profileUrl" target="_blank" rel="noopener noreferrer" class="cw-link">
-          {{ t().labs.codewarsProfile }} <mat-icon iconPositionEnd aria-hidden="true">open_in_new</mat-icon>
-        </a>
-      </div>
-    }
-  }
-
-  @if (reposState$ | async; as reposState) {
-    @if (reposState.status === 'loading') {
-      <div class="state-center" role="status" aria-live="polite">
-        <mat-spinner diameter="40" [attr.aria-label]="t().labs.loading" />
-        <span class="sr-only">{{ t().labs.loading }}</span>
-      </div>
-    } @else if (reposState.status === 'error') {
-      <div class="state-center" role="status" aria-live="polite">
-        <mat-icon aria-hidden="true">error_outline</mat-icon>
-        <p>{{ t().labs.error }}</p>
-      </div>
-    } @else if (reposState.data.length === 0) {
-      <div class="state-center" role="status" aria-live="polite">
-        <mat-icon aria-hidden="true">folder_open</mat-icon>
-        <p>{{ t().labs.empty }}</p>
-      </div>
-    } @else {
-      <div class="grid">
-        @for (repo of reposState.data; track repo.url) {
-          <mat-card>
-            <mat-card-header>
-              <mat-card-title>{{ repo.title }}</mat-card-title>
-              @if (repo.stars > 0) {
-                <span class="stars">
-                  <mat-icon aria-hidden="true">star</mat-icon>{{ repo.stars }}
-                </span>
-              }
-            </mat-card-header>
-            <mat-card-content>
-              <p>{{ repo.description }}</p>
-              @if (repo.tags.length > 0) {
-                <mat-chip-set>
-                  @for (tag of repo.tags; track tag) {
-                    <mat-chip>{{ tag }}</mat-chip>
-                  }
-                </mat-chip-set>
-              }
-            </mat-card-content>
-            <mat-card-actions>
-              <a mat-button [href]="repo.url" target="_blank" rel="noopener noreferrer">
-                {{ t().labs.viewOnGithub }} <mat-icon iconPositionEnd aria-hidden="true">open_in_new</mat-icon>
-              </a>
-            </mat-card-actions>
-          </mat-card>
+        <div class="cw-stat">
+          <span class="cw-stat-value">{{ cwData.attempted }}</span>
+          <span class="cw-stat-label">{{ t().labs.codewarsAttempted }}</span>
+        </div>
+        @if (cwData.languages.length > 0) {
+          <div class="cw-stat">
+            <span class="cw-stat-value">{{ cwData.languages.join(', ') }}</span>
+            <span class="cw-stat-label">{{ t().labs.codewarsLanguages }}</span>
+          </div>
         }
       </div>
-    }
+      <a mat-stroked-button [href]="cwData.profileUrl" target="_blank" rel="noopener noreferrer" class="cw-link">
+        {{ t().labs.codewarsProfile }} <mat-icon iconPositionEnd aria-hidden="true">open_in_new</mat-icon>
+      </a>
+    </div>
+  }
+
+  @let repos = reposState();
+  @if (repos.status === 'loading') {
+    <div class="state-center" role="status" aria-live="polite">
+      <mat-spinner diameter="40" [attr.aria-label]="t().labs.loading" />
+      <span class="sr-only">{{ t().labs.loading }}</span>
+    </div>
+  } @else if (repos.status === 'error') {
+    <div class="state-center" role="status" aria-live="polite">
+      <mat-icon aria-hidden="true">error_outline</mat-icon>
+      <p>{{ t().labs.error }}</p>
+    </div>
+  } @else if (repos.data.length === 0) {
+    <div class="state-center" role="status" aria-live="polite">
+      <mat-icon aria-hidden="true">folder_open</mat-icon>
+      <p>{{ t().labs.empty }}</p>
+    </div>
+  } @else {
+    <div class="grid">
+      @for (repo of repos.data; track repo.url) {
+        <mat-card>
+          <mat-card-header>
+            <mat-card-title>{{ repo.title }}</mat-card-title>
+            @if (repo.stars > 0) {
+              <span class="stars">
+                <mat-icon aria-hidden="true">star</mat-icon>{{ repo.stars }}
+              </span>
+            }
+          </mat-card-header>
+          <mat-card-content>
+            <p>{{ repo.description }}</p>
+            @if (repo.tags.length > 0) {
+              <mat-chip-set>
+                @for (tag of repo.tags; track tag) {
+                  <mat-chip>{{ tag }}</mat-chip>
+                }
+              </mat-chip-set>
+            }
+          </mat-card-content>
+          <mat-card-actions>
+            <a mat-button [href]="repo.url" target="_blank" rel="noopener noreferrer">
+              {{ t().labs.viewOnGithub }} <mat-icon iconPositionEnd aria-hidden="true">open_in_new</mat-icon>
+            </a>
+          </mat-card-actions>
+        </mat-card>
+      }
+    </div>
   }
 </section>

@@ -51,6 +51,7 @@ export interface Translations {
     title: string;
     subtitle: string;
     readMore: string;
+    loading: string;
     empty: string;
     error: string;
     backToBlog: string;
@@ -117,6 +118,7 @@ export const translations: Record<AppLang, Translations> = {
       title: 'Blog',
       subtitle: 'Notes on frontend, Linux, and what I am learning while building.',
       readMore: 'Read post',
+      loading: 'Loading post...',
       empty: 'No posts yet for this language.',
       error: 'Could not load blog posts. Try again later.',
       backToBlog: 'Back to blog',
@@ -179,6 +181,7 @@ export const translations: Record<AppLang, Translations> = {
       title: 'Blog',
       subtitle: 'Notas sobre frontend, Linux y lo que voy aprendiendo mientras construyo.',
       readMore: 'Leer artículo',
+      loading: 'Cargando artículo...',
       empty: 'Aún no hay artículos en este idioma.',
       error: 'No se pudieron cargar los artículos. Intenta más tarde.',
       backToBlog: 'Volver al blog',

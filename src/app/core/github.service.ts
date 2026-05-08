@@ -1,7 +1,8 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { map } from 'rxjs/operators';
 import { Observable } from 'rxjs';
+import { map, retry, shareReplay } from 'rxjs/operators';
+import { SITE_CONFIG } from './config';
 
 export interface GithubRepo {
   title: string;
@@ -24,22 +25,28 @@ interface RawRepo {
 @Injectable({ providedIn: 'root' })
 export class GithubService {
   private readonly http = inject(HttpClient);
-  private readonly username = 'J4nnn';
 
-  getRepos(): Observable<GithubRepo[]> {
-    const url = `https://api.github.com/users/${this.username}/repos?sort=updated&per_page=20&type=owner`;
-    return this.http.get<RawRepo[]>(url).pipe(
-      map(repos =>
+  private readonly repos$ = this.http
+    .get<RawRepo[]>(
+      `https://api.github.com/users/${SITE_CONFIG.githubUsername}/repos?sort=updated&per_page=20&type=owner`,
+    )
+    .pipe(
+      map((repos) =>
         repos
-          .filter(r => !r.fork)
-          .map(r => ({
+          .filter((r) => !r.fork)
+          .map((r) => ({
             title: r.name.replace(/-/g, ' '),
             description: r.description ?? 'No description provided.',
             tags: [...(r.language ? [r.language] : []), ...r.topics],
             url: r.html_url,
             stars: r.stargazers_count,
-          }))
-      )
+          })),
+      ),
+      retry(1),
+      shareReplay(1),
     );
+
+  getRepos(): Observable<GithubRepo[]> {
+    return this.repos$;
   }
 }

@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { I18nService } from '../../core/i18n.service';
-import { animateOnScroll } from '../../core/animations';
+import { animateOnScroll, prefersReducedMotion } from '../../core/animations';
 import { BRAND_ICONS } from './icons';
 import gsap from 'gsap';
 
@@ -78,6 +78,8 @@ export class Skills implements AfterViewInit, OnDestroy {
     const root = this.el.nativeElement;
     const h2 = root.querySelector('h2');
     const groups = root.querySelectorAll('.category');
+
+    if (prefersReducedMotion()) return;
 
     gsap.set(h2, { opacity: 0, x: -44 });
     gsap.set(groups, { opacity: 0, y: 28 });
