@@ -1,4 +1,3 @@
-import { AsyncPipe } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, afterRenderEffect, inject } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
@@ -9,7 +8,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { GithubService, GithubRepo } from '../../core/github.service';
 import { CodewarsService, CodewarsStats } from '../../core/codewars.service';
 import { I18nService } from '../../core/i18n.service';
-import { animateOnScroll } from '../../core/animations';
+import { animateOnScroll, prefersReducedMotion } from '../../core/animations';
 import gsap from 'gsap';
 import { catchError, map, of, startWith } from 'rxjs';
 
@@ -25,7 +24,7 @@ interface CodewarsState {
 
 @Component({
   selector: 'app-projects',
-  imports: [MatCardModule, MatChipsModule, MatButtonModule, MatIconModule, MatProgressSpinnerModule, AsyncPipe],
+  imports: [MatCardModule, MatChipsModule, MatButtonModule, MatIconModule, MatProgressSpinnerModule],
   templateUrl: './projects.html',
   styleUrl: './projects.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -36,27 +35,26 @@ export class Projects implements AfterViewInit, OnDestroy {
   private readonly el = inject(ElementRef<HTMLElement>);
   readonly t = inject(I18nService).t;
 
-  readonly reposState$ = this.github.getRepos().pipe(
-    map((data): ReposState => ({ status: 'ready', data })),
-    startWith({ status: 'loading', data: [] } as ReposState),
-    catchError(() => of({ status: 'error', data: [] } as ReposState)),
+  protected readonly reposState = toSignal(
+    this.github.getRepos().pipe(
+      map((data): ReposState => ({ status: 'ready', data })),
+      startWith({ status: 'loading', data: [] } as ReposState),
+      catchError(() => of({ status: 'error', data: [] } as ReposState)),
+    ),
+    { initialValue: { status: 'loading', data: [] } as ReposState },
   );
 
-  readonly cwState$ = this.codewars.getStats().pipe(
-    map((data): CodewarsState => ({ status: 'ready', data })),
-    startWith({ status: 'loading', data: null } as CodewarsState),
-    catchError((err) => {
-      console.error('Codewars error:', err);
-      return of({ status: 'error', data: null } as CodewarsState);
-    }),
+  protected readonly cwState = toSignal(
+    this.codewars.getStats().pipe(
+      map((data): CodewarsState => ({ status: 'ready', data })),
+      startWith({ status: 'loading', data: null } as CodewarsState),
+      catchError((err) => {
+        console.error('Codewars error:', err);
+        return of({ status: 'error', data: null } as CodewarsState);
+      }),
+    ),
+    { initialValue: { status: 'loading', data: null } as CodewarsState },
   );
-
-  private readonly reposState = toSignal(this.reposState$, {
-    initialValue: { status: 'loading', data: [] } as ReposState,
-  });
-  private readonly cwState = toSignal(this.cwState$, {
-    initialValue: { status: 'loading', data: null } as CodewarsState,
-  });
 
   private ctx: gsap.Context | null = null;
   private reposAnimated = false;
@@ -69,14 +67,16 @@ export class Projects implements AfterViewInit, OnDestroy {
       if (state.status === 'ready' && state.data.length > 0) {
         const cards = this.el.nativeElement.querySelectorAll('mat-card');
         if (cards.length === 0) return;
-        gsap.from(cards, {
-          opacity: 0,
-          y: 48,
-          rotation: 2,
-          duration: 0.75,
-          ease: 'power3.out',
-          stagger: 0.09,
-        });
+        if (!prefersReducedMotion()) {
+          gsap.from(cards, {
+            opacity: 0,
+            y: 48,
+            rotation: 2,
+            duration: 0.75,
+            ease: 'power3.out',
+            stagger: 0.09,
+          });
+        }
         this.reposAnimated = true;
       }
     });
@@ -87,7 +87,9 @@ export class Projects implements AfterViewInit, OnDestroy {
       if (state.status === 'ready' && state.data) {
         const card = this.el.nativeElement.querySelector('.cw-card');
         if (!card) return;
-        gsap.from(card, { opacity: 0, y: -24, duration: 0.7, ease: 'power3.out' });
+        if (!prefersReducedMotion()) {
+          gsap.from(card, { opacity: 0, y: -24, duration: 0.7, ease: 'power3.out' });
+        }
         this.cwAnimated = true;
       }
     });
@@ -96,6 +98,8 @@ export class Projects implements AfterViewInit, OnDestroy {
   ngAfterViewInit(): void {
     const root = this.el.nativeElement;
     const h2 = root.querySelector('h2');
+
+    if (prefersReducedMotion()) return;
 
     gsap.set(h2, { opacity: 0, x: -44 });
 
