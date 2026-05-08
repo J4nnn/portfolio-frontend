@@ -3,7 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { marked } from 'marked';
 import DOMPurify from 'dompurify';
 import { Observable, of } from 'rxjs';
-import { map, switchMap } from 'rxjs/operators';
+import { map, shareReplay, switchMap } from 'rxjs/operators';
 import { AppLang } from './translations';
 
 export interface BlogPostMeta {
@@ -25,14 +25,17 @@ export class BlogService {
   private readonly http = inject(HttpClient);
   private readonly indexUrl = '/blog/index.json';
 
-  getPosts(): Observable<BlogPostMeta[]> {
-    return this.http.get<BlogPostMeta[]>(this.indexUrl).pipe(
-      map((posts) =>
-        [...posts].sort(
-          (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
-        ),
+  private readonly posts$ = this.http.get<BlogPostMeta[]>(this.indexUrl).pipe(
+    map((posts) =>
+      [...posts].sort(
+        (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
       ),
-    );
+    ),
+    shareReplay(1),
+  );
+
+  getPosts(): Observable<BlogPostMeta[]> {
+    return this.posts$;
   }
 
   getPostsByLang(lang: AppLang): Observable<BlogPostMeta[]> {
@@ -50,9 +53,9 @@ export class BlogService {
             map((markdown) => {
               const contentMarkdown = this.stripLeadingH1(markdown);
               return {
-              ...meta,
-              contentHtml: this.renderMarkdown(contentMarkdown),
-              readingTimeMinutes: this.estimateReadingTime(contentMarkdown),
+                ...meta,
+                contentHtml: this.renderMarkdown(contentMarkdown),
+                readingTimeMinutes: this.estimateReadingTime(contentMarkdown),
               };
             }),
           );
@@ -61,7 +64,7 @@ export class BlogService {
   }
 
   private renderMarkdown(markdown: string): string {
-    const rendered = marked.parse(markdown, { async: false });
+    const rendered = marked.parse(markdown, { async: false }) as string;
     return DOMPurify.sanitize(rendered);
   }
 

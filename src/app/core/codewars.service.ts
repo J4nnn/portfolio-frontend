@@ -1,7 +1,8 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { map } from 'rxjs/operators';
 import { Observable } from 'rxjs';
+import { map, retry, shareReplay } from 'rxjs/operators';
+import { SITE_CONFIG } from './config';
 
 export interface CodewarsStats {
   username: string;
@@ -36,12 +37,13 @@ const RANK_COLORS: Record<string, string> = {
 @Injectable({ providedIn: 'root' })
 export class CodewarsService {
   private readonly http = inject(HttpClient);
-  private readonly username = 'J4nn';
 
-  getStats(): Observable<CodewarsStats> {
-    const url = `https://www.codewars.com/api/v1/users/${this.username}`;
-    return this.http.get<RawCodewarsUser>(url).pipe(
-      map(user => ({
+  private readonly stats$ = this.http
+    .get<RawCodewarsUser>(
+      `https://www.codewars.com/api/v1/users/${SITE_CONFIG.codewarsUsername}`,
+    )
+    .pipe(
+      map((user) => ({
         username: user.username,
         honor: user.honor,
         rank: user.ranks.overall.name,
@@ -49,8 +51,13 @@ export class CodewarsService {
         completed: user.codeChallenges.totalCompleted,
         attempted: user.codeChallenges.totalAttempted,
         languages: Object.keys(user.ranks.languages).slice(0, 4),
-        profileUrl: `https://www.codewars.com/users/${this.username}`,
-      }))
+        profileUrl: `https://www.codewars.com/users/${SITE_CONFIG.codewarsUsername}`,
+      })),
+      retry(1),
+      shareReplay(1),
     );
+
+  getStats(): Observable<CodewarsStats> {
+    return this.stats$;
   }
 }
