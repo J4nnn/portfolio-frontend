@@ -44,6 +44,9 @@
         var saved = localStorage.getItem('theme-preference');
         var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
         document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        var savedLang = localStorage.getItem('lang-preference');
+        var lang = savedLang || (navigator.language.toLowerCase().startsWith('es') ? 'es' : 'en');
+        document.documentElement.lang = lang;
       })();
     </script>
   </head>
