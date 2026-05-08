@@ -1,0 +1,570 @@
+# Improvements
+
+Identified issues and improvements for the portfolio-frontend project.
+Ordered by severity within each category.
+
+---
+
+## 🔴 Bugs
+
+### 1. Double scroll in `SectionNavService.scrollToId`
+
+**File:** `src/app/core/section-nav.service.ts`
+
+`scrollToId` calls both `router.navigateByUrl(path#id)` and `element.scrollIntoView()`.
+The router already handles anchor scrolling via `withInMemoryScrolling({ anchorScrolling: 'enabled' })` configured in `app.config.ts`.
+Two competing scroll operations fire simultaneously, causing visual jank and unpredictable behaviour.
+
+**Fix:** Pick one mechanism. Either:
+- Remove `scrollIntoView` and let the router handle it, or
+- Disable `anchorScrolling: 'enabled'` and rely solely on `scrollIntoView`.
+
+The manual `scrollIntoView` path gives more control (smooth behavior is explicit) and avoids router URL pollution with fragment params.
+
+```ts
+// Recommended: remove router.navigateByUrl, keep only:
+document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+```
+
+---
+
+### 2. `marked.parse` type unsafety — potential `[object Promise]` render
+
+**File:** `src/app/core/blog.service.ts` — `renderMarkdown()`
+
+`marked.parse(markdown, { async: false })` returns `string | Promise<string>` in TypeScript's type system even though `async: false` forces synchronous execution at runtime.
+`DOMPurify.sanitize(rendered)` accepts `string`; if the type ever widens (e.g., marked API change, `async` flag removed), the rendered HTML would become the string `"[object Promise]"`.
+
+**Fix:** Explicit cast to narrow the type and document the intent:
+
+```ts
+private renderMarkdown(markdown: string): string {
+  const rendered = marked.parse(markdown, { async: false }) as string;
+  return DOMPurify.sanitize(rendered);
+}
+```
+
+---
+
+### 3. Hero typing animation ignores language change mid-sequence
+
+**File:** `src/app/features/hero/hero.ts`
+
+`ngOnInit` captures `this.t().hero.greeting` once and starts the typing animation.
+If the user toggles language before `namingStarted` becomes `true`, the `effect` in the constructor won't fire (guarded by `namingStarted()`).
+After `namingStarted` becomes `true`, the `effect` immediately snaps `displayedGreeting` to the new language text — so the user sees the greeting typed in the old language, then it suddenly replaces with full text in the new language.
+
+**Fix:** Cancel and restart the typing sequence on language change:
+
+```ts
+constructor() {
+  effect(() => {
+    const greeting = this.t().hero.greeting;
+    // restart typing whenever language changes
+    if (this.timeoutId) clearTimeout(this.timeoutId);
+    this.displayedGreeting.set('');
+    this.namingStarted.set(false);
+    this.timeoutId = setTimeout(() => this.typeGreeting(greeting, 0), this.startDelay);
+  });
+}
+```
+
+Remove the `ngOnInit` typing start — the effect handles it.
+
+---
+
+### 4. All blog post cards share the same cover image
+
+**File:** `src/app/features/blog/blog-list.html`
+
+Every post card renders `<img src="/hero.webp" alt="" loading="lazy" />` — the portfolio hero photo — as its cover. This is a placeholder that was never replaced. Every post looks identical and the image is semantically meaningless (empty `alt`).
+
+**Fix options:**
+- Add an optional `coverImage` field to `BlogPostMeta` in `blog.service.ts` and `index.json`, fallback to a generated gradient or no image.
+- Or remove the cover `<div class="cover">` entirely until per-post images exist.
+
+---
+
+## 🟠 Performance
+
+### 5. `BlogService.getPosts()` re-fetches on every call — no cache
+
+**File:** `src/app/core/blog.service.ts`
+
+`getPostsByLang(lang)` and `getPostBySlug(slug)` both call `getPosts()` independently.
+Switching language on the blog list = 1 HTTP request.
+Opening a blog post = 2 HTTP requests (one for the list to find the meta, one for the markdown).
+Navigating back and forth = requests repeat every time.
+
+**Fix:** Memoize `getPosts()` with `shareReplay(1)`:
+
+```ts
+private readonly posts$ = this.http
+  .get<BlogPostMeta[]>(this.indexUrl)
+  .pipe(
+    map(posts =>
+      [...posts].sort((a, b) =>
+        new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
+      )
+    ),
+    shareReplay(1),
+  );
+
+getPosts(): Observable<BlogPostMeta[]> {
+  return this.posts$;
+}
+```
+
+The service is `providedIn: 'root'` so the cache lives for the session — appropriate for a static blog.
+
+---
+
+### 6. GitHub and CodeWars APIs fetched on every `Projects` render — no cache, no retry
+
+**Files:** `src/app/core/github.service.ts`, `src/app/core/codewars.service.ts`
+
+Both services create a new HTTP request on every subscription.
+Navigating away from home and back re-fetches both APIs.
+GitHub anonymous API is rate-limited to **60 requests/hour**. No retry logic; a transient network failure shows the error state permanently.
+
+**Fix:** Add `shareReplay(1)` to both observables, and optionally `retry(1)`:
+
+```ts
+// github.service.ts
+private readonly repos$ = this.http.get<RawRepo[]>(url).pipe(
+  map(repos => repos.filter(r => !r.fork).map(r => ({ ... }))),
+  retry(1),
+  shareReplay(1),
+);
+
+getRepos(): Observable<GithubRepo[]> {
+  return this.repos$;
+}
+```
+
+Same pattern for `CodewarsService.getStats()`.
+
+---
+
+### 7. `Projects` component subscribes to the same observable twice
+
+**File:** `src/app/features/projects/projects.ts`
+
+`reposState$` and `cwState$` are defined as class-level Observables and subscribed via `AsyncPipe` in the template. They are also converted to signals via `toSignal()` for use in `afterRenderEffect`.
+This creates two independent subscriptions per observable — two HTTP requests per observable without `shareReplay`.
+With the fix from #6 (`shareReplay`), this becomes two subscriptions to a cached observable (benign but wasteful).
+
+**Fix:** Use only `toSignal` and reference the signals in the template, eliminating `AsyncPipe`:
+
+```ts
+readonly reposState = toSignal(this.reposState$, { initialValue: { status: 'loading', data: [] } as ReposState });
+readonly cwState = toSignal(this.cwState$, { initialValue: { status: 'loading', data: null } as CodewarsState });
+```
+
+Template uses `reposState()` and `cwState()` instead of `reposState$ | async`. Remove `AsyncPipe` from `imports`.
+
+---
+
+### 8. Google Fonts loaded from external network at startup
+
+**File:** `src/index.html`
+
+Three Google Fonts families (Crimson Pro, Space Grotesk, JetBrains Mono) plus Material Symbols are loaded via `<link>` from `fonts.googleapis.com` and `fonts.gstatic.com`.
+This adds external DNS resolution + download latency to FCP.
+If Google Fonts is slow or blocked (corporate proxies, some regions), the UI degrades noticeably.
+
+**Fix:** Self-host fonts. Download the font files, serve from `/assets/fonts/`, and declare them in `styles.scss` with `@font-face`. Also add `font-display: swap` to each declaration to prevent invisible text during load.
+
+---
+
+## 🟡 Accessibility
+
+### 9. No `prefers-reduced-motion` support — GSAP animations always run
+
+**Files:** `src/app/features/hero/hero.ts`, `src/app/features/about/about.ts`, `src/app/features/skills/skills.ts`, `src/app/features/projects/projects.ts`, `src/app/features/contact/contact.ts`, `src/app/shared/navbar/navbar.ts`
+
+All GSAP animations fire unconditionally. Users with vestibular disorders who have set `prefers-reduced-motion: reduce` in their OS get the full animated experience, which can cause nausea or disorientation.
+
+**Fix:** Create a utility or check in `animations.ts`, skip animation logic when reduced motion is preferred:
+
+```ts
+// animations.ts — add helper:
+export function prefersReducedMotion(): boolean {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+```
+
+```ts
+// In each ngAfterViewInit / constructor:
+if (!prefersReducedMotion()) {
+  // run gsap animations
+} else {
+  // immediately set final visible state (no gsap.set hidden states)
+}
+```
+
+For elements that start hidden via `gsap.set(el, { opacity: 0 })`, skip the `gsap.set` entirely when reduced motion is preferred so content is visible without animation.
+
+---
+
+### 10. Blog post `<mat-spinner>` missing `aria-label` in `blog-post.html`
+
+**File:** `src/app/features/blog/blog-post.html`
+
+The loading spinner in `blog-post.html` renders:
+```html
+<mat-spinner diameter="38" />
+```
+No `aria-label`, no `role="status"`, no `aria-live` region, no `.sr-only` text.
+The blog-list equivalent does this correctly. Blog post is inconsistent.
+
+**Fix:**
+```html
+<div class="state-center" role="status" aria-live="polite">
+  <mat-spinner diameter="38" [attr.aria-label]="t().blog.loading" />
+  <span class="sr-only">{{ t().blog.loading }}</span>
+</div>
+```
+
+Add `loading` key to `blog` translations in `translations.ts` (it already exists in `labs.loading` — add a blog-specific one or reuse).
+
+---
+
+### 11. Blog rendered `[innerHTML]` has no focus management on navigation
+
+**File:** `src/app/features/blog/blog-post.html`
+
+When navigating from `/blog` to `/blog/:slug`, the page content swaps but browser focus remains wherever it was (usually on the clicked link, which is now gone). Screen readers don't announce the new page.
+
+**Fix:** In `BlogPost`, after the post loads (`vm.status === 'ready'`), move focus to the `<article>` or `<h1>`. Set `tabindex="-1"` on the article, call `.focus()` in a `tap` side-effect after `status === 'ready'`:
+
+```ts
+tap(vm => {
+  if (vm.status === 'ready') {
+    this.applySeo(vm.post!);
+    setTimeout(() => {
+      this.el.nativeElement.querySelector('article')?.focus();
+    }, 0);
+  }
+})
+```
+
+---
+
+## 🔵 SEO
+
+### 12. `og:url` and `og:type` never updated for blog post pages
+
+**File:** `src/app/features/blog/blog-post.ts` — `applySeo()`
+
+`applySeo()` updates `og:title`, `og:description`, and `og:type` but does not update `og:url`.
+The `og:url` in `index.html` is hardcoded as `https://www.j4nn.dev/` and never changes.
+Social shares of blog posts show the homepage URL instead of the post URL.
+
+**Fix:** Add `og:url` and canonical link update in `applySeo()`:
+
+```ts
+private applySeo(post: BlogPostModel): void {
+  const slug = this.route.snapshot.paramMap.get('slug');
+  const pageUrl = `https://www.j4nn.dev/blog/${slug}`;
+  const pageTitle = `${post.title} | J4nn`;
+
+  this.title.setTitle(pageTitle);
+  this.meta.updateTag({ name: 'description', content: post.summary });
+  this.meta.updateTag({ property: 'og:title', content: pageTitle });
+  this.meta.updateTag({ property: 'og:description', content: post.summary });
+  this.meta.updateTag({ property: 'og:type', content: 'article' });
+  this.meta.updateTag({ property: 'og:url', content: pageUrl });
+  // also update canonical:
+  document.querySelector('link[rel="canonical"]')?.setAttribute('href', pageUrl);
+}
+```
+
+---
+
+### 13. `<html lang>` attribute mismatch on initial load for ES users
+
+**File:** `src/index.html`, `src/app/core/i18n.service.ts`
+
+`index.html` sets `<html lang="en">` statically.
+`I18nService` resolves the initial language and sets `document.documentElement.lang` reactively — but only after Angular bootstraps (after JS executes).
+For users with `lang-preference = 'es'` in localStorage, crawlers and screen readers see `lang="en"` on the initial HTML parse.
+
+**Fix:** Apply the same inline script pattern used for the theme, but for language:
+
+```html
+<script>
+  (function () {
+    var saved = localStorage.getItem('lang-preference');
+    var lang = saved || (navigator.language.toLowerCase().startsWith('es') ? 'es' : 'en');
+    document.documentElement.lang = lang;
+  })();
+</script>
+```
+
+---
+
+### 14. `sitemap.xml` is static — requires manual update per blog post
+
+**File:** `public/sitemap.xml`
+
+The sitemap hardcodes 4 URLs. Adding a new blog post requires manually editing the XML file, updating the `lastmod` date, and remembering to run a build. Easy to forget.
+
+**Fix:** Add a Node/Bun build script that reads `public/blog/index.json` and generates `public/sitemap.xml` automatically. Add it as a `prebuild` script in `package.json`:
+
+```json
+"scripts": {
+  "generate:sitemap": "bun scripts/generate-sitemap.ts",
+  "prebuild": "bun run generate:sitemap",
+  ...
+}
+```
+
+The script reads `index.json`, builds one `<url>` per post using `publishedAt` as `lastmod`, and writes the file.
+
+---
+
+## ⚙️ Code Quality & Maintainability
+
+### 15. Usernames hardcoded and duplicated across multiple files
+
+**Files:**
+- `src/app/core/github.service.ts` — `'J4nnn'`
+- `src/app/core/codewars.service.ts` — `'J4nn'`
+- `src/app/features/contact/contact.ts` — `'https://github.com/J4nnn'` (hardcoded URL)
+- `src/index.html` — `"https://github.com/J4nnn"` in JSON-LD
+
+Four places contain the same identity data. A username change requires hunting down all occurrences. Note the subtle inconsistency: `'J4nnn'` (3 n's) in GitHub service vs `'J4nn'` (2 n's) in CodeWars.
+
+**Fix:** Create `src/app/core/config.ts` (or `environment.ts`) with a single source of truth:
+
+```ts
+export const SITE_CONFIG = {
+  githubUsername: 'J4nnn',
+  codewarsUsername: 'J4nn',
+  linkedinUrl: 'https://www.linkedin.com/in/j4nn/',
+  siteUrl: 'https://www.j4nn.dev',
+  email: 'j4nn.dev@gmail.com',
+} as const;
+```
+
+Import in services and components.
+
+---
+
+### 16. No `environment.ts` — no dev/prod configuration separation
+
+**Files:** All services
+
+API base URLs, usernames, and site URLs are scattered as string literals in service files.
+There is no mechanism to switch between a dev mock/proxy and production API, or to enable verbose logging only in development.
+
+**Fix:** Create `src/environments/environment.ts` and `src/environments/environment.prod.ts`. Reference them in `angular.json` under `fileReplacements` for the production build. Move `SITE_CONFIG` and any API base URLs there.
+
+---
+
+### 17. Hero component uses `querySelector` instead of `@ViewChild`
+
+**File:** `src/app/features/hero/hero.ts`
+
+`ngAfterViewInit` queries 5 DOM elements with `querySelector` using CSS class selectors:
+```ts
+const portrait = root.querySelector('.portrait') as HTMLElement;
+const h1       = root.querySelector('h1') as HTMLElement;
+// ...
+```
+These casts are unsafe — if the template changes a class name or element type, it silently returns `null` and GSAP receives `null` targets (no error, no animation).
+
+**Fix:** Use `@ViewChild` with template reference variables:
+
+```ts
+@ViewChild('portrait') portraitRef!: ElementRef<HTMLElement>;
+@ViewChild('heroH1')   h1Ref!: ElementRef<HTMLElement>;
+```
+
+```html
+<div class="portrait" #portrait>
+<h1 #heroH1>
+```
+
+Gives compile-time type safety and refactoring support.
+
+---
+
+### 18. `animateOnScroll` utility couples `main.ts` global registration
+
+**File:** `src/app/core/animations.ts`
+
+`animateOnScroll` uses `ScrollTrigger` but does not register the plugin itself. It relies on `gsap.registerPlugin(ScrollTrigger)` being called in `src/main.ts`. If `animations.ts` is ever moved to another project or the `main.ts` registration is removed, it silently produces no animations without any error.
+
+**Fix:** Register inside the utility, or guard with a check:
+
+```ts
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger); // idempotent — safe to call multiple times
+
+export function animateOnScroll(...) { ... }
+```
+
+GSAP's `registerPlugin` is idempotent — calling it multiple times causes no issues.
+
+---
+
+### 19. Contact links duplicated from service data
+
+**File:** `src/app/features/contact/contact.ts`
+
+```ts
+readonly links: ReadonlyArray<ContactLink> = [
+  { label: 'GitHub', icon: 'code', href: 'https://github.com/J4nnn' },
+  ...
+];
+```
+
+The GitHub URL `https://github.com/J4nnn` is also constructed in `github.service.ts` via `html_url` from the API, and appears in `index.html` JSON-LD. Three separate string literals for the same URL.
+
+**Fix:** Source from `SITE_CONFIG` (see #15).
+
+---
+
+### 20. Test coverage is minimal — only 1 smoke test exists
+
+**File:** `src/app/app.spec.ts`
+
+The entire test suite consists of one test: checking that `App` component instantiates. No service logic, no component behavior, no routing, no i18n, no animation cleanup is tested.
+
+**Priority areas to add tests:**
+- `BlogService` — `stripLeadingH1`, `estimateReadingTime`, `renderMarkdown`, `getPostsByLang` filter logic
+- `I18nService` — `resolveInitialLang` (localStorage priority, browser language fallback), `toggle`
+- `ThemeService` — signal updates, localStorage persistence
+- `RouteTransitionService` — fragment-only navigation is ignored, minimum visible time logic
+- `SectionNavService` — `scrollTo` / `scrollToId` boundary conditions
+
+---
+
+## 🟢 UX / Features
+
+### 21. No 404 page — wildcard redirects silently to home
+
+**File:** `src/app/app.routes.ts`
+
+```ts
+{ path: '**', redirectTo: '' }
+```
+
+Any invalid URL silently redirects to `/` with no feedback. The user has no indication their URL was wrong. HTTP status is 200 (client-side routing), which also impacts SEO for broken links.
+
+**Fix:** Create a dedicated `NotFound` component, use it as the wildcard route:
+
+```ts
+{ path: '**', loadComponent: () => import('./features/not-found/not-found').then(m => m.NotFound) }
+```
+
+The component should render a clear message, a back-to-home link, and optionally set `<title>404 | J4nn`.
+
+---
+
+### 22. No prev/next post navigation in `BlogPost`
+
+**File:** `src/app/features/blog/blog-post.ts`
+
+After reading a post, there is no way to navigate to the next or previous post without going back to the list. `BlogService.getPosts()` already returns a sorted array — prev/next indices are trivial to derive.
+
+**Fix:** In `vm$` pipeline, after the post is found, also compute neighbours:
+
+```ts
+switchMap(slug => this.blog.getPosts().pipe(
+  map(posts => {
+    const i = posts.findIndex(p => p.slug === slug);
+    return {
+      post: posts[i],
+      prev: posts[i + 1] ?? null,
+      next: posts[i - 1] ?? null,
+    };
+  })
+))
+```
+
+Render prev/next links in the template below the article content.
+
+---
+
+### 23. Blog posts language-siloed — no fallback for empty language
+
+**Files:** `src/app/core/blog.service.ts`, `public/blog/index.json`
+
+Posts have a hard `lang` field. If a user switches to Spanish and there are no Spanish posts (or vice versa), they see the empty state. There is no fallback to show posts from the other language.
+
+**Fix options (pick one):**
+1. **Fallback:** If `getPostsByLang('es')` returns empty, fall back to `getPosts()` with a notice.
+2. **Mark posts as multilingual:** Add `lang: 'both'` as a valid value.
+3. **Separate `translations` per post:** Allow a post to have `[{ lang: 'en', slug: 'foo-en' }, { lang: 'es', slug: 'foo-es' }]` to cross-link translations.
+
+---
+
+### 24. Navbar has no active state for `/blog` route
+
+**File:** `src/app/shared/navbar/navbar.ts` / `navbar.html`
+
+The navbar shows blog as a regular link with no active visual indicator when the user is on `/blog` or `/blog/:slug`. All other sections (About, Skills, etc.) are home-page anchors tracked by `SectionNavService`, but the blog route has no equivalent.
+
+**Fix:** Use Angular's `routerLinkActive` directive on the blog nav link:
+
+```html
+<a mat-button routerLink="/blog" routerLinkActive="active-link">Blog</a>
+```
+
+Define `.active-link` style in `navbar.scss`.
+
+---
+
+### 25. No pre-commit formatting enforcement
+
+**Files:** `.prettierrc`, `package.json`
+
+Prettier is installed and configured (`.prettierrc` exists) but no pre-commit hook runs it. Developers can commit unformatted code. No `lint` or `format:check` script in `package.json`.
+
+**Fix:**
+```json
+"scripts": {
+  "format": "prettier --write \"src/**/*.{ts,html,scss}\"",
+  "format:check": "prettier --check \"src/**/*.{ts,html,scss}\"",
+  ...
+}
+```
+
+Optionally add `lint-staged` + `husky` for a pre-commit hook, or rely on CI.
+
+---
+
+## Summary Table
+
+| # | Area | Severity | File(s) |
+|---|------|----------|---------|
+| 1 | Double scroll in `scrollToId` | 🔴 Bug | `section-nav.service.ts` |
+| 2 | `marked.parse` type unsafe | 🔴 Bug | `blog.service.ts` |
+| 3 | Hero typing ignores lang change | 🔴 Bug | `hero.ts` |
+| 4 | All blog cards use same cover image | 🔴 Bug | `blog-list.html` |
+| 5 | `BlogService.getPosts()` no cache | 🟠 Perf | `blog.service.ts` |
+| 6 | GitHub / CodeWars no cache, no retry | 🟠 Perf | `github.service.ts`, `codewars.service.ts` |
+| 7 | `Projects` double subscription | 🟠 Perf | `projects.ts` |
+| 8 | Google Fonts from external network | 🟠 Perf | `index.html` |
+| 9 | No `prefers-reduced-motion` support | 🟡 A11y | All animated components |
+| 10 | Blog post spinner missing `aria-label` | 🟡 A11y | `blog-post.html` |
+| 11 | No focus management on post navigation | 🟡 A11y | `blog-post.ts` |
+| 12 | `og:url` never updated on blog posts | 🔵 SEO | `blog-post.ts` |
+| 13 | `<html lang>` mismatch on initial load | 🔵 SEO | `index.html` |
+| 14 | Static `sitemap.xml` — manual per post | 🔵 SEO | `public/sitemap.xml` |
+| 15 | Usernames hardcoded + duplicated | ⚙️ Quality | `github.service.ts`, `codewars.service.ts`, `contact.ts`, `index.html` |
+| 16 | No `environment.ts` | ⚙️ Quality | All services |
+| 17 | `querySelector` instead of `@ViewChild` | ⚙️ Quality | `hero.ts` |
+| 18 | `animateOnScroll` depends on global plugin registration | ⚙️ Quality | `animations.ts` |
+| 19 | Contact links duplicated from services | ⚙️ Quality | `contact.ts` |
+| 20 | 1 smoke test — no real coverage | ⚙️ Quality | `app.spec.ts` |
+| 21 | No 404 page | 🟢 UX | `app.routes.ts` |
+| 22 | No prev/next post navigation | 🟢 UX | `blog-post.ts` |
+| 23 | Blog posts language-siloed, no fallback | 🟢 UX | `blog.service.ts` |
+| 24 | No active state on blog nav link | 🟢 UX | `navbar.ts` |
+| 25 | No pre-commit formatting enforcement | 🟢 DX | `package.json` |
