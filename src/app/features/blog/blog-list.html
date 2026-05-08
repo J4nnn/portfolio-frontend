@@ -27,9 +27,6 @@
             [class.featured]="vm.posts.length > 1 && i === 0"
             [routerLink]="['/blog', post.slug]"
           >
-            <div class="cover">
-              <img src="/hero.webp" alt="" loading="lazy" />
-            </div>
             <div class="body">
               <span class="meta">{{ post.publishedAt | date: 'longDate' }}</span>
               <h2>{{ post.title }}</h2>
