@@ -5,11 +5,10 @@ import { Hero } from '../hero/hero';
 import { Projects } from '../projects/projects';
 import { Skills } from '../skills/skills';
 import { SectionNavService } from '../../core/section-nav.service';
-import { SectionNav } from '../../shared/section-nav/section-nav';
 
 @Component({
   selector: 'app-home',
-  imports: [Hero, About, Skills, Projects, Contact, SectionNav],
+  imports: [Hero, About, Skills, Projects, Contact],
   templateUrl: './home.html',
   styleUrl: './home.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

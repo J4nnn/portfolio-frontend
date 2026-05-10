@@ -1,14 +1,14 @@
 <section id="hero">
   <div class="text">
-    <h1>{{ displayedGreeting() }}@if (!namingStarted()) {<span class="cursor" aria-hidden="true">|</span>}{{ ' ' }}<span class="highlight">{{ displayedName() }}@if (namingStarted()) {<span class="cursor" aria-hidden="true">|</span>}</span></h1>
-    <p class="username">{{ t().hero.username }}</p>
-    <p class="subtitle">{{ t().hero.subtitle }}</p>
-    <div class="actions">
+    <h1 #heroH1>{{ displayedGreeting() }}@if (!namingStarted()) {<span class="cursor" aria-hidden="true">|</span>}{{ ' ' }}<span class="highlight">{{ displayedName() }}@if (namingStarted()) {<span class="cursor" aria-hidden="true">|</span>}</span></h1>
+    <p class="username" #username>{{ t().hero.username }}</p>
+    <p class="subtitle" #subtitle>{{ t().hero.subtitle }}</p>
+    <div class="actions" #actions>
       <button mat-flat-button (click)="scrollTo('projects')">{{ t().hero.viewWork }}<mat-icon iconPositionEnd>arrow_forward</mat-icon></button>
       <button mat-stroked-button (click)="scrollTo('contact')">{{ t().hero.contactMe }}<mat-icon iconPositionEnd>alternate_email</mat-icon></button>
     </div>
   </div>
-  <div class="portrait">
+  <div class="portrait" #portrait>
     <img ngSrc="hero.webp" alt="Janer Vega" width="380" height="380" priority decoding="async" />
   </div>
 </section>

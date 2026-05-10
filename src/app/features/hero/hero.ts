@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, effect, inject, signal } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, ViewChild, effect, inject, signal } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -20,6 +20,12 @@ export class Hero implements AfterViewInit, OnDestroy {
   readonly t = inject(I18nService).t;
   private readonly sectionNav = inject(SectionNavService);
   private readonly el = inject(ElementRef<HTMLElement>);
+
+  @ViewChild('portrait') private portraitRef!: ElementRef<HTMLElement>;
+  @ViewChild('heroH1')   private heroH1Ref!: ElementRef<HTMLElement>;
+  @ViewChild('username') private usernameRef!: ElementRef<HTMLElement>;
+  @ViewChild('subtitle') private subtitleRef!: ElementRef<HTMLElement>;
+  @ViewChild('actions')  private actionsRef!: ElementRef<HTMLElement>;
   private readonly fullName = 'Janer Vega';
   private readonly typingSpeed = 100;
   private readonly startDelay = 600;
@@ -50,14 +56,14 @@ export class Hero implements AfterViewInit, OnDestroy {
   ngAfterViewInit(): void {
     const root = this.el.nativeElement;
 
+    const portrait = this.portraitRef.nativeElement;
+    const h1       = this.heroH1Ref.nativeElement;
+    const username = this.usernameRef.nativeElement;
+    const subtitle = this.subtitleRef.nativeElement;
+    const actions  = this.actionsRef.nativeElement;
+
     this.gsapCtx = gsap.context(() => {
       if (prefersReducedMotion()) return;
-
-      const portrait = root.querySelector('.portrait') as HTMLElement;
-      const h1       = root.querySelector('h1') as HTMLElement;
-      const username = root.querySelector('.username') as HTMLElement;
-      const subtitle = root.querySelector('.subtitle') as HTMLElement;
-      const actions  = root.querySelector('.actions') as HTMLElement;
 
       gsap.set(portrait, { opacity: 0, scale: 0.88, y: 24 });
       gsap.set(h1,       { opacity: 0, y: 36 });
