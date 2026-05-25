@@ -1,5 +1,14 @@
 @use '@angular/material' as mat;
 
+// Self-hosted text fonts (latin subset). Material Symbols still from Google (subset via icon_names) — full font is 3.8MB.
+@import '@fontsource/crimson-pro/latin-700.css';
+@import '@fontsource/crimson-pro/latin-800.css';
+@import '@fontsource/space-grotesk/latin-300.css';
+@import '@fontsource/space-grotesk/latin-400.css';
+@import '@fontsource/space-grotesk/latin-500.css';
+@import '@fontsource/space-grotesk/latin-600.css';
+@import '@fontsource/jetbrains-mono/latin-400.css';
+
 @include mat.core();
 
 $typography: (

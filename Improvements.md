@@ -3,8 +3,8 @@
 Identified issues and improvements for the portfolio-frontend project.
 Ordered by severity within each category.
 
-> **Status (2026-05-24):** 22/25 done, 1 partial, 2 deferred. See per-item ✅/⚠️/❌ tags.
-> Done: 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 21, 22, 23, 24. Partial: 25. Deferred: 8, 16, 20.
+> **Status (2026-05-24):** 23/25 done, 1 partial, 2 deferred. See per-item ✅/⚠️/❌ tags.
+> Done: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 21, 22, 23, 24. Partial: 25. Deferred: 16, 20.
 
 ---
 
@@ -182,9 +182,9 @@ Template uses `reposState()` and `cwState()` instead of `reposState$ | async`. R
 
 ---
 
-### 8. ❌ Google Fonts loaded from external network at startup
+### 8. ✅ Google Fonts loaded from external network at startup
 
-**Deferred:** `src/index.html:38-41` still loads from `fonts.googleapis.com` / `fonts.gstatic.com`. Self-hosting requires downloading 4 families, `@font-face` declarations in `styles.scss`, and `font-display: swap`. Scope decision pending.
+**Done (hybrid):** Text fonts (Crimson Pro, Space Grotesk, JetBrains Mono) self-hosted via `@fontsource/*` packages with latin subsets, imported in `src/styles.scss`. Material Symbols still served from Google but subset via `icon_names=` query param (18 used icons) — full self-host woff2 is 3.8 MB, unacceptable bundle cost. Removed `fonts.googleapis.com` preconnect; kept `fonts.gstatic.com` preconnect for the symbols woff2.
 
 **File:** `src/index.html`
 
@@ -603,7 +603,7 @@ Optionally add `lint-staged` + `husky` for a pre-commit hook, or rely on CI.
 | 5 | ✅ | 🟠 Perf | `BlogService.getPosts()` no cache |
 | 6 | ✅ | 🟠 Perf | GitHub / CodeWars no cache, no retry |
 | 7 | ✅ | 🟠 Perf | `Projects` double subscription |
-| 8 | ❌ | 🟠 Perf | Google Fonts from external network |
+| 8 | ✅ | 🟠 Perf | Google Fonts from external network (hybrid: text self-host, symbols subset) |
 | 9 | ✅ | 🟡 A11y | No `prefers-reduced-motion` support |
 | 10 | ✅ | 🟡 A11y | Blog post spinner missing `aria-label` |
 | 11 | ✅ | 🟡 A11y | No focus management on post navigation |
