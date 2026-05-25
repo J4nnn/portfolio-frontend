@@ -1,4 +1,11 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, inject } from '@angular/core';
+import {
+  AfterViewInit,
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  OnDestroy,
+  inject,
+} from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { I18nService } from '../../core/i18n.service';
 import { animateOnScroll, prefersReducedMotion } from '../../core/animations';
@@ -27,9 +34,14 @@ export class About implements AfterViewInit, OnDestroy {
     gsap.set(paragraphs, { opacity: 0, y: 28 });
 
     this.ctx = animateOnScroll(root, () => {
-      gsap.timeline()
+      gsap
+        .timeline()
         .to(h2, { opacity: 1, x: 0, duration: 0.9, ease: 'power3.out' })
-        .to(paragraphs, { opacity: 1, y: 0, duration: 0.85, ease: 'power2.out', stagger: 0.2 }, '-=0.45');
+        .to(
+          paragraphs,
+          { opacity: 1, y: 0, duration: 0.85, ease: 'power2.out', stagger: 0.2 },
+          '-=0.45',
+        );
     });
   }
 

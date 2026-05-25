@@ -47,10 +47,7 @@ export class BlogPost {
     map((params) => params.get('slug')),
     switchMap((slug) => {
       if (!slug) return of({ status: 'not_found' as const, post: null, prev: null, next: null });
-      return combineLatest([
-        this.blog.getPostBySlug(slug),
-        this.blog.getPosts(),
-      ]).pipe(
+      return combineLatest([this.blog.getPostBySlug(slug), this.blog.getPosts()]).pipe(
         map(([post, posts]) => {
           if (!post) return { status: 'not_found' as const, post: null, prev: null, next: null };
           const i = posts.findIndex((p) => p.slug === slug);
@@ -71,7 +68,10 @@ export class BlogPost {
     tap((vm) => {
       if (vm.status === 'ready' && vm.post) {
         this.applySeo(vm.post);
-        setTimeout(() => (this.el.nativeElement.querySelector('article') as HTMLElement | null)?.focus(), 50);
+        setTimeout(
+          () => (this.el.nativeElement.querySelector('article') as HTMLElement | null)?.focus(),
+          50,
+        );
       }
       if (vm.status === 'not_found') this.title.setTitle(`${this.t().blog.title} | J4nn`);
     }),

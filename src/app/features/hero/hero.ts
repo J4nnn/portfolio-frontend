@@ -1,4 +1,14 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, ViewChild, effect, inject, signal } from '@angular/core';
+import {
+  AfterViewInit,
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  OnDestroy,
+  ViewChild,
+  effect,
+  inject,
+  signal,
+} from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -22,10 +32,10 @@ export class Hero implements AfterViewInit, OnDestroy {
   private readonly el = inject(ElementRef<HTMLElement>);
 
   @ViewChild('portrait') private portraitRef!: ElementRef<HTMLElement>;
-  @ViewChild('heroH1')   private heroH1Ref!: ElementRef<HTMLElement>;
+  @ViewChild('heroH1') private heroH1Ref!: ElementRef<HTMLElement>;
   @ViewChild('username') private usernameRef!: ElementRef<HTMLElement>;
   @ViewChild('subtitle') private subtitleRef!: ElementRef<HTMLElement>;
-  @ViewChild('actions')  private actionsRef!: ElementRef<HTMLElement>;
+  @ViewChild('actions') private actionsRef!: ElementRef<HTMLElement>;
   private readonly fullName = 'Janer Vega';
   private readonly typingSpeed = 100;
   private readonly startDelay = 600;
@@ -42,8 +52,14 @@ export class Hero implements AfterViewInit, OnDestroy {
     effect(() => {
       const greeting = this.t().hero.greeting;
       // Cancel any running animation on language change
-      if (this.timeoutId) { clearTimeout(this.timeoutId); this.timeoutId = null; }
-      if (this.scrambleId) { clearInterval(this.scrambleId); this.scrambleId = null; }
+      if (this.timeoutId) {
+        clearTimeout(this.timeoutId);
+        this.timeoutId = null;
+      }
+      if (this.scrambleId) {
+        clearInterval(this.scrambleId);
+        this.scrambleId = null;
+      }
       // Reset display state
       this.displayedGreeting.set('');
       this.displayedName.set('');
@@ -57,33 +73,34 @@ export class Hero implements AfterViewInit, OnDestroy {
     const root = this.el.nativeElement;
 
     const portrait = this.portraitRef.nativeElement;
-    const h1       = this.heroH1Ref.nativeElement;
+    const h1 = this.heroH1Ref.nativeElement;
     const username = this.usernameRef.nativeElement;
     const subtitle = this.subtitleRef.nativeElement;
-    const actions  = this.actionsRef.nativeElement;
+    const actions = this.actionsRef.nativeElement;
 
     this.gsapCtx = gsap.context(() => {
       if (prefersReducedMotion()) return;
 
       gsap.set(portrait, { opacity: 0, scale: 0.88, y: 24 });
-      gsap.set(h1,       { opacity: 0, y: 36 });
+      gsap.set(h1, { opacity: 0, y: 36 });
       gsap.set(username, { opacity: 0, y: 16 });
       gsap.set(subtitle, { opacity: 0, y: 20 });
-      gsap.set(actions,  { opacity: 0, y: 16 });
+      gsap.set(actions, { opacity: 0, y: 16 });
 
-      gsap.timeline({ delay: 0.15 })
+      gsap
+        .timeline({ delay: 0.15 })
         .to(portrait, { opacity: 1, scale: 1, y: 0, duration: 1.5, ease: 'expo.out' }, 0)
-        .to(h1,       { opacity: 1, y: 0, duration: 1.1, ease: 'power3.out' }, 0.2)
+        .to(h1, { opacity: 1, y: 0, duration: 1.1, ease: 'power3.out' }, 0.2)
         .to(username, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 0.45)
         .call(() => this.scramble(username, '@J4nn', 700), [], 0.45)
         .to(subtitle, { opacity: 1, y: 0, duration: 0.9, ease: 'power2.out' }, 0.9)
-        .to(actions,  { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 1.1)
+        .to(actions, { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' }, 1.1)
         .to(portrait, { y: -14, duration: 3.8, ease: 'sine.inOut', repeat: -1, yoyo: true });
     }, root);
   }
 
   ngOnDestroy(): void {
-    if (this.timeoutId)  clearTimeout(this.timeoutId);
+    if (this.timeoutId) clearTimeout(this.timeoutId);
     if (this.scrambleId) clearInterval(this.scrambleId);
     this.gsapCtx?.revert();
   }

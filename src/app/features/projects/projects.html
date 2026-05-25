@@ -14,7 +14,11 @@
   } @else if (cw.data; as cwData) {
     <div class="cw-card">
       <div class="cw-left">
-        <span class="cw-rank" [style.color]="cwData.rankColor" [style.border-color]="cwData.rankColor">
+        <span
+          class="cw-rank"
+          [style.color]="cwData.rankColor"
+          [style.border-color]="cwData.rankColor"
+        >
           {{ cwData.rank }}
         </span>
         <div class="cw-identity">
@@ -38,8 +42,15 @@
           </div>
         }
       </div>
-      <a mat-stroked-button [href]="cwData.profileUrl" target="_blank" rel="noopener noreferrer" class="cw-link">
-        {{ t().labs.codewarsProfile }} <mat-icon iconPositionEnd aria-hidden="true">open_in_new</mat-icon>
+      <a
+        mat-stroked-button
+        [href]="cwData.profileUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="cw-link"
+      >
+        {{ t().labs.codewarsProfile }}
+        <mat-icon iconPositionEnd aria-hidden="true">open_in_new</mat-icon>
       </a>
     </div>
   }
@@ -84,7 +95,8 @@
           </mat-card-content>
           <mat-card-actions>
             <a mat-button [href]="repo.url" target="_blank" rel="noopener noreferrer">
-              {{ t().labs.viewOnGithub }} <mat-icon iconPositionEnd aria-hidden="true">open_in_new</mat-icon>
+              {{ t().labs.viewOnGithub }}
+              <mat-icon iconPositionEnd aria-hidden="true">open_in_new</mat-icon>
             </a>
           </mat-card-actions>
         </mat-card>
