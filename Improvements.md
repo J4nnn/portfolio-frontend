@@ -3,8 +3,8 @@
 Identified issues and improvements for the portfolio-frontend project.
 Ordered by severity within each category.
 
-> **Status (2026-05-24):** 23/25 done, 1 partial, 2 deferred. See per-item ✅/⚠️/❌ tags.
-> Done: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 21, 22, 23, 24. Partial: 25. Deferred: 16, 20.
+> **Status (2026-05-24):** 23/25 done, 2 deferred. See per-item ✅/❌ tags.
+> Done: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 21, 22, 23, 24, 25. Deferred: 16, 20.
 
 ---
 
@@ -571,9 +571,9 @@ Define `.active-link` style in `navbar.scss`.
 
 ---
 
-### 25. ⚠️ No pre-commit formatting enforcement
+### 25. ✅ No pre-commit formatting enforcement
 
-**Partial:** `format` and `format:check` scripts exist in `package.json:12-13`. No `husky` / `lint-staged` pre-commit hook installed — formatting still depends on developer discipline or CI.
+**Done:** `husky` + `lint-staged` installed; `.husky/pre-commit` runs `bunx lint-staged`; `lint-staged` config in `package.json` runs `prettier --write` on staged `src/**/*.{ts,html,scss}` files. Repo baseline reformatted in separate commit so future commits stay clean.
 
 **Files:** `.prettierrc`, `package.json`
 
@@ -620,4 +620,4 @@ Optionally add `lint-staged` + `husky` for a pre-commit hook, or rely on CI.
 | 22 | ✅ | 🟢 UX | No prev/next post navigation |
 | 23 | ✅ | 🟢 UX | Blog posts language-siloed, no fallback |
 | 24 | ✅ | 🟢 UX | No active state on blog nav link |
-| 25 | ⚠️ | 🟢 DX | No pre-commit formatting enforcement (scripts only, no hook) |
+| 25 | ✅ | 🟢 DX | No pre-commit formatting enforcement |
