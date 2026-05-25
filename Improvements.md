@@ -3,11 +3,16 @@
 Identified issues and improvements for the portfolio-frontend project.
 Ordered by severity within each category.
 
+> **Status (2026-05-24):** 24/25 done, 1 deferred. See per-item ✅/❌ tags.
+> Done: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25. Deferred: 16.
+
 ---
 
 ## 🔴 Bugs
 
-### 1. Double scroll in `SectionNavService.scrollToId`
+### 1. ✅ Double scroll in `SectionNavService.scrollToId`
+
+**Done:** `src/app/core/section-nav.service.ts:39-41` — only `scrollIntoView`, router call removed.
 
 **File:** `src/app/core/section-nav.service.ts`
 
@@ -28,7 +33,9 @@ document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
 ---
 
-### 2. `marked.parse` type unsafety — potential `[object Promise]` render
+### 2. ✅ `marked.parse` type unsafety — potential `[object Promise]` render
+
+**Done:** `src/app/core/blog.service.ts:67` — `as string` cast applied.
 
 **File:** `src/app/core/blog.service.ts` — `renderMarkdown()`
 
@@ -46,7 +53,9 @@ private renderMarkdown(markdown: string): string {
 
 ---
 
-### 3. Hero typing animation ignores language change mid-sequence
+### 3. ✅ Hero typing animation ignores language change mid-sequence
+
+**Done:** `src/app/features/hero/hero.ts:42-53` — `effect()` clears timers and restarts on lang change. `ngOnInit` typing start removed.
 
 **File:** `src/app/features/hero/hero.ts`
 
@@ -73,7 +82,9 @@ Remove the `ngOnInit` typing start — the effect handles it.
 
 ---
 
-### 4. All blog post cards share the same cover image
+### 4. ✅ All blog post cards share the same cover image
+
+**Done:** `src/app/features/blog/blog-list.html` — placeholder `<img>` removed; no cover until per-post images exist.
 
 **File:** `src/app/features/blog/blog-list.html`
 
@@ -87,7 +98,9 @@ Every post card renders `<img src="/hero.webp" alt="" loading="lazy" />` — the
 
 ## 🟠 Performance
 
-### 5. `BlogService.getPosts()` re-fetches on every call — no cache
+### 5. ✅ `BlogService.getPosts()` re-fetches on every call — no cache
+
+**Done:** `src/app/core/blog.service.ts:28-35` — `posts$` field with `shareReplay(1)`.
 
 **File:** `src/app/core/blog.service.ts`
 
@@ -119,7 +132,9 @@ The service is `providedIn: 'root'` so the cache lives for the session — appro
 
 ---
 
-### 6. GitHub and CodeWars APIs fetched on every `Projects` render — no cache, no retry
+### 6. ✅ GitHub and CodeWars APIs fetched on every `Projects` render — no cache, no retry
+
+**Done:** `github.service.ts:45-46`, `codewars.service.ts:56-57` — `retry(1)` + `shareReplay(1)` applied.
 
 **Files:** `src/app/core/github.service.ts`, `src/app/core/codewars.service.ts`
 
@@ -146,7 +161,9 @@ Same pattern for `CodewarsService.getStats()`.
 
 ---
 
-### 7. `Projects` component subscribes to the same observable twice
+### 7. ✅ `Projects` component subscribes to the same observable twice
+
+**Done:** `src/app/features/projects/projects.ts:38-57` — `toSignal` only; `AsyncPipe` removed from imports.
 
 **File:** `src/app/features/projects/projects.ts`
 
@@ -165,7 +182,9 @@ Template uses `reposState()` and `cwState()` instead of `reposState$ | async`. R
 
 ---
 
-### 8. Google Fonts loaded from external network at startup
+### 8. ✅ Google Fonts loaded from external network at startup
+
+**Done (hybrid):** Text fonts (Crimson Pro, Space Grotesk, JetBrains Mono) self-hosted via `@fontsource/*` packages with latin subsets, imported in `src/styles.scss`. Material Symbols still served from Google but subset via `icon_names=` query param (18 used icons) — full self-host woff2 is 3.8 MB, unacceptable bundle cost. Removed `fonts.googleapis.com` preconnect; kept `fonts.gstatic.com` preconnect for the symbols woff2.
 
 **File:** `src/index.html`
 
@@ -179,7 +198,9 @@ If Google Fonts is slow or blocked (corporate proxies, some regions), the UI deg
 
 ## 🟡 Accessibility
 
-### 9. No `prefers-reduced-motion` support — GSAP animations always run
+### 9. ✅ No `prefers-reduced-motion` support — GSAP animations always run
+
+**Done:** `hero.ts:66`, `about.ts:24`, `skills.ts:82`, `projects.ts:70,90,102`, `contact.ts:39`, `navbar.ts:25` all guard with `prefersReducedMotion()` helper from `animations.ts`.
 
 **Files:** `src/app/features/hero/hero.ts`, `src/app/features/about/about.ts`, `src/app/features/skills/skills.ts`, `src/app/features/projects/projects.ts`, `src/app/features/contact/contact.ts`, `src/app/shared/navbar/navbar.ts`
 
@@ -207,7 +228,9 @@ For elements that start hidden via `gsap.set(el, { opacity: 0 })`, skip the `gsa
 
 ---
 
-### 10. Blog post `<mat-spinner>` missing `aria-label` in `blog-post.html`
+### 10. ✅ Blog post `<mat-spinner>` missing `aria-label` in `blog-post.html`
+
+**Done:** `blog-post.html:9-12` has `role="status"`, `aria-live="polite"`, `aria-label`, and `.sr-only` text.
 
 **File:** `src/app/features/blog/blog-post.html`
 
@@ -230,7 +253,9 @@ Add `loading` key to `blog` translations in `translations.ts` (it already exists
 
 ---
 
-### 11. Blog rendered `[innerHTML]` has no focus management on navigation
+### 11. ✅ Blog rendered `[innerHTML]` has no focus management on navigation
+
+**Done:** `blog-post.ts:74` calls `article.focus()` via `setTimeout`; `blog-post.html:24` adds `tabindex="-1"`.
 
 **File:** `src/app/features/blog/blog-post.html`
 
@@ -253,7 +278,9 @@ tap(vm => {
 
 ## 🔵 SEO
 
-### 12. `og:url` and `og:type` never updated for blog post pages
+### 12. ✅ `og:url` and `og:type` never updated for blog post pages
+
+**Done:** `blog-post.ts:80-91` `applySeo()` updates `og:url`, `og:type`, canonical link.
 
 **File:** `src/app/features/blog/blog-post.ts` — `applySeo()`
 
@@ -282,7 +309,9 @@ private applySeo(post: BlogPostModel): void {
 
 ---
 
-### 13. `<html lang>` attribute mismatch on initial load for ES users
+### 13. ✅ `<html lang>` attribute mismatch on initial load for ES users
+
+**Done:** `src/index.html:47-49` — inline script resolves `lang-preference` synchronously pre-bootstrap.
 
 **File:** `src/index.html`, `src/app/core/i18n.service.ts`
 
@@ -304,7 +333,9 @@ For users with `lang-preference = 'es'` in localStorage, crawlers and screen rea
 
 ---
 
-### 14. `sitemap.xml` is static — requires manual update per blog post
+### 14. ✅ `sitemap.xml` is static — requires manual update per blog post
+
+**Done:** `scripts/generate-sitemap.ts` + `prebuild` script in `package.json:8,11` auto-generate from `public/blog/index.json`.
 
 **File:** `public/sitemap.xml`
 
@@ -326,7 +357,9 @@ The script reads `index.json`, builds one `<url>` per post using `publishedAt` a
 
 ## ⚙️ Code Quality & Maintainability
 
-### 15. Usernames hardcoded and duplicated across multiple files
+### 15. ✅ Usernames hardcoded and duplicated across multiple files
+
+**Done:** `src/app/core/config.ts` exposes `SITE_CONFIG` (github/codewars usernames, urls, email). Consumed by `github.service.ts`, `codewars.service.ts`, `contact.ts`, `blog-post.ts`. Note: `index.html` JSON-LD still hardcodes `https://github.com/J4nnn` — static HTML can't import TS; acceptable.
 
 **Files:**
 - `src/app/core/github.service.ts` — `'J4nnn'`
@@ -352,7 +385,9 @@ Import in services and components.
 
 ---
 
-### 16. No `environment.ts` — no dev/prod configuration separation
+### 16. ❌ No `environment.ts` — no dev/prod configuration separation
+
+**Deferred:** no `src/environments/` directory. For a static portfolio with public APIs, dev/prod separation has limited benefit. `SITE_CONFIG` (#15) already centralizes constants. Revisit if a backend/proxy is introduced.
 
 **Files:** All services
 
@@ -363,7 +398,9 @@ There is no mechanism to switch between a dev mock/proxy and production API, or 
 
 ---
 
-### 17. Hero component uses `querySelector` instead of `@ViewChild`
+### 17. ✅ Hero component uses `querySelector` instead of `@ViewChild`
+
+**Done:** `hero.ts:24-28` declares `@ViewChild` refs for portrait/h1/username/subtitle/actions.
 
 **File:** `src/app/features/hero/hero.ts`
 
@@ -391,7 +428,9 @@ Gives compile-time type safety and refactoring support.
 
 ---
 
-### 18. `animateOnScroll` utility couples `main.ts` global registration
+### 18. ✅ `animateOnScroll` utility couples `main.ts` global registration
+
+**Done:** `animations.ts:4` self-registers `ScrollTrigger`.
 
 **File:** `src/app/core/animations.ts`
 
@@ -412,7 +451,9 @@ GSAP's `registerPlugin` is idempotent — calling it multiple times causes no is
 
 ---
 
-### 19. Contact links duplicated from service data
+### 19. ✅ Contact links duplicated from service data
+
+**Done:** `contact.ts:28-30` sources URLs from `SITE_CONFIG`.
 
 **File:** `src/app/features/contact/contact.ts`
 
@@ -429,7 +470,14 @@ The GitHub URL `https://github.com/J4nnn` is also constructed in `github.service
 
 ---
 
-### 20. Test coverage is minimal — only 1 smoke test exists
+### 20. ✅ Test coverage is minimal — only 1 smoke test exists
+
+**Done (focused):** Added unit specs for the highest-value pure logic:
+- `blog.service.spec.ts` — `stripLeadingH1`, `estimateReadingTime`, `renderMarkdown` (HTML output + DOMPurify XSS strip).
+- `i18n.service.spec.ts` — `resolveInitialLang` localStorage priority, navigator-language fallback, invalid-value rejection, `toggle`.
+- `theme.service.spec.ts` — initial signal from `data-theme`, `toggle`, effect persists to localStorage + DOM attribute.
+
+Also added `src/test-setup.ts` (jsdom polyfills for `window.matchMedia` and `IntersectionObserver` — required so `animations.ts` and `SectionNavService` don't crash at module load) and wired it via `architect.test.options.setupFiles` in `angular.json`. 17/17 tests pass. RouteTransitionService, SectionNavService, and component templates are intentionally not covered — they require heavier DOM/timer/router fixtures and offer lower value for a portfolio.
 
 **File:** `src/app/app.spec.ts`
 
@@ -446,7 +494,9 @@ The entire test suite consists of one test: checking that `App` component instan
 
 ## 🟢 UX / Features
 
-### 21. No 404 page — wildcard redirects silently to home
+### 21. ✅ No 404 page — wildcard redirects silently to home
+
+**Done:** `app.routes.ts:16-19` — `**` lazy-loads `NotFound` from `src/app/features/not-found/`.
 
 **File:** `src/app/app.routes.ts`
 
@@ -466,7 +516,9 @@ The component should render a clear message, a back-to-home link, and optionally
 
 ---
 
-### 22. No prev/next post navigation in `BlogPost`
+### 22. ✅ No prev/next post navigation in `BlogPost`
+
+**Done:** `blog-post.ts:56-62` computes `prev`/`next` from sorted list; `blog-post.html:45-64` renders nav links.
 
 **File:** `src/app/features/blog/blog-post.ts`
 
@@ -491,7 +543,9 @@ Render prev/next links in the template below the article content.
 
 ---
 
-### 23. Blog posts language-siloed — no fallback for empty language
+### 23. ✅ Blog posts language-siloed — no fallback for empty language
+
+**Done:** `blog-list.ts:31-32` — `getPostsByLang(lang)` falls back to `getPosts()` when empty.
 
 **Files:** `src/app/core/blog.service.ts`, `public/blog/index.json`
 
@@ -504,7 +558,9 @@ Posts have a hard `lang` field. If a user switches to Spanish and there are no S
 
 ---
 
-### 24. Navbar has no active state for `/blog` route
+### 24. ✅ Navbar has no active state for `/blog` route
+
+**Done:** `navbar.html:11,13` use `routerLinkActive="active-link"` on both desktop and mobile blog links.
 
 **File:** `src/app/shared/navbar/navbar.ts` / `navbar.html`
 
@@ -520,7 +576,9 @@ Define `.active-link` style in `navbar.scss`.
 
 ---
 
-### 25. No pre-commit formatting enforcement
+### 25. ✅ No pre-commit formatting enforcement
+
+**Done:** `husky` + `lint-staged` installed; `.husky/pre-commit` runs `bunx lint-staged`; `lint-staged` config in `package.json` runs `prettier --write` on staged `src/**/*.{ts,html,scss}` files. Repo baseline reformatted in separate commit so future commits stay clean.
 
 **Files:** `.prettierrc`, `package.json`
 
@@ -541,30 +599,30 @@ Optionally add `lint-staged` + `husky` for a pre-commit hook, or rely on CI.
 
 ## Summary Table
 
-| # | Area | Severity | File(s) |
-|---|------|----------|---------|
-| 1 | Double scroll in `scrollToId` | 🔴 Bug | `section-nav.service.ts` |
-| 2 | `marked.parse` type unsafe | 🔴 Bug | `blog.service.ts` |
-| 3 | Hero typing ignores lang change | 🔴 Bug | `hero.ts` |
-| 4 | All blog cards use same cover image | 🔴 Bug | `blog-list.html` |
-| 5 | `BlogService.getPosts()` no cache | 🟠 Perf | `blog.service.ts` |
-| 6 | GitHub / CodeWars no cache, no retry | 🟠 Perf | `github.service.ts`, `codewars.service.ts` |
-| 7 | `Projects` double subscription | 🟠 Perf | `projects.ts` |
-| 8 | Google Fonts from external network | 🟠 Perf | `index.html` |
-| 9 | No `prefers-reduced-motion` support | 🟡 A11y | All animated components |
-| 10 | Blog post spinner missing `aria-label` | 🟡 A11y | `blog-post.html` |
-| 11 | No focus management on post navigation | 🟡 A11y | `blog-post.ts` |
-| 12 | `og:url` never updated on blog posts | 🔵 SEO | `blog-post.ts` |
-| 13 | `<html lang>` mismatch on initial load | 🔵 SEO | `index.html` |
-| 14 | Static `sitemap.xml` — manual per post | 🔵 SEO | `public/sitemap.xml` |
-| 15 | Usernames hardcoded + duplicated | ⚙️ Quality | `github.service.ts`, `codewars.service.ts`, `contact.ts`, `index.html` |
-| 16 | No `environment.ts` | ⚙️ Quality | All services |
-| 17 | `querySelector` instead of `@ViewChild` | ⚙️ Quality | `hero.ts` |
-| 18 | `animateOnScroll` depends on global plugin registration | ⚙️ Quality | `animations.ts` |
-| 19 | Contact links duplicated from services | ⚙️ Quality | `contact.ts` |
-| 20 | 1 smoke test — no real coverage | ⚙️ Quality | `app.spec.ts` |
-| 21 | No 404 page | 🟢 UX | `app.routes.ts` |
-| 22 | No prev/next post navigation | 🟢 UX | `blog-post.ts` |
-| 23 | Blog posts language-siloed, no fallback | 🟢 UX | `blog.service.ts` |
-| 24 | No active state on blog nav link | 🟢 UX | `navbar.ts` |
-| 25 | No pre-commit formatting enforcement | 🟢 DX | `package.json` |
+| # | Status | Area | Item |
+|---|--------|------|------|
+| 1 | ✅ | 🔴 Bug | Double scroll in `scrollToId` |
+| 2 | ✅ | 🔴 Bug | `marked.parse` type unsafe |
+| 3 | ✅ | 🔴 Bug | Hero typing ignores lang change |
+| 4 | ✅ | 🔴 Bug | All blog cards use same cover image |
+| 5 | ✅ | 🟠 Perf | `BlogService.getPosts()` no cache |
+| 6 | ✅ | 🟠 Perf | GitHub / CodeWars no cache, no retry |
+| 7 | ✅ | 🟠 Perf | `Projects` double subscription |
+| 8 | ✅ | 🟠 Perf | Google Fonts from external network (hybrid: text self-host, symbols subset) |
+| 9 | ✅ | 🟡 A11y | No `prefers-reduced-motion` support |
+| 10 | ✅ | 🟡 A11y | Blog post spinner missing `aria-label` |
+| 11 | ✅ | 🟡 A11y | No focus management on post navigation |
+| 12 | ✅ | 🔵 SEO | `og:url` never updated on blog posts |
+| 13 | ✅ | 🔵 SEO | `<html lang>` mismatch on initial load |
+| 14 | ✅ | 🔵 SEO | Static `sitemap.xml` — manual per post |
+| 15 | ✅ | ⚙️ Quality | Usernames hardcoded + duplicated (JSON-LD still inline) |
+| 16 | ❌ | ⚙️ Quality | No `environment.ts` |
+| 17 | ✅ | ⚙️ Quality | `querySelector` instead of `@ViewChild` |
+| 18 | ✅ | ⚙️ Quality | `animateOnScroll` depends on global plugin registration |
+| 19 | ✅ | ⚙️ Quality | Contact links duplicated from services |
+| 20 | ✅ | ⚙️ Quality | 1 smoke test — no real coverage (now 17 tests: blog/i18n/theme services) |
+| 21 | ✅ | 🟢 UX | No 404 page |
+| 22 | ✅ | 🟢 UX | No prev/next post navigation |
+| 23 | ✅ | 🟢 UX | Blog posts language-siloed, no fallback |
+| 24 | ✅ | 🟢 UX | No active state on blog nav link |
+| 25 | ✅ | 🟢 DX | No pre-commit formatting enforcement |

@@ -27,9 +27,9 @@ export class GithubService {
   private readonly http = inject(HttpClient);
 
   private readonly repos$ = this.http
-    .get<RawRepo[]>(
-      `https://api.github.com/users/${SITE_CONFIG.githubUsername}/repos?sort=updated&per_page=20&type=owner`,
-    )
+    .get<
+      RawRepo[]
+    >(`https://api.github.com/users/${SITE_CONFIG.githubUsername}/repos?sort=updated&per_page=20&type=owner`)
     .pipe(
       map((repos) =>
         repos

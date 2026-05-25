@@ -47,18 +47,16 @@ export class BlogService {
       map((posts) => posts.find((post) => post.slug === slug) ?? null),
       switchMap((meta) => {
         if (!meta) return of(null);
-        return this.http
-          .get(`/blog/posts/${meta.slug}.md`, { responseType: 'text' })
-          .pipe(
-            map((markdown) => {
-              const contentMarkdown = this.stripLeadingH1(markdown);
-              return {
-                ...meta,
-                contentHtml: this.renderMarkdown(contentMarkdown),
-                readingTimeMinutes: this.estimateReadingTime(contentMarkdown),
-              };
-            }),
-          );
+        return this.http.get(`/blog/posts/${meta.slug}.md`, { responseType: 'text' }).pipe(
+          map((markdown) => {
+            const contentMarkdown = this.stripLeadingH1(markdown);
+            return {
+              ...meta,
+              contentHtml: this.renderMarkdown(contentMarkdown),
+              readingTimeMinutes: this.estimateReadingTime(contentMarkdown),
+            };
+          }),
+        );
       }),
     );
   }

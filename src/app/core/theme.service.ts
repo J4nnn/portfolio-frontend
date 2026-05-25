@@ -4,9 +4,7 @@ import { Injectable, signal, effect } from '@angular/core';
 export class ThemeService {
   private readonly storageKey = 'theme-preference';
 
-  readonly isDark = signal(
-    document.documentElement.getAttribute('data-theme') === 'dark'
-  );
+  readonly isDark = signal(document.documentElement.getAttribute('data-theme') === 'dark');
 
   constructor() {
     effect(() => {
@@ -17,6 +15,6 @@ export class ThemeService {
   }
 
   toggle(): void {
-    this.isDark.update(v => !v);
+    this.isDark.update((v) => !v);
   }
 }

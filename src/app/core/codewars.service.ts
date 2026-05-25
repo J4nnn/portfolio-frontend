@@ -26,12 +26,12 @@ interface RawCodewarsUser {
 }
 
 const RANK_COLORS: Record<string, string> = {
-  white:  '#9ca3af',
+  white: '#9ca3af',
   yellow: '#fbbf24',
-  blue:   '#60a5fa',
+  blue: '#60a5fa',
   purple: '#a78bfa',
-  black:  '#e5e7eb',
-  red:    '#f87171',
+  black: '#e5e7eb',
+  red: '#f87171',
 };
 
 @Injectable({ providedIn: 'root' })
@@ -39,9 +39,7 @@ export class CodewarsService {
   private readonly http = inject(HttpClient);
 
   private readonly stats$ = this.http
-    .get<RawCodewarsUser>(
-      `https://www.codewars.com/api/v1/users/${SITE_CONFIG.codewarsUsername}`,
-    )
+    .get<RawCodewarsUser>(`https://www.codewars.com/api/v1/users/${SITE_CONFIG.codewarsUsername}`)
     .pipe(
       map((user) => ({
         username: user.username,
