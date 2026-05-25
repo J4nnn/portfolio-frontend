@@ -3,8 +3,8 @@
 Identified issues and improvements for the portfolio-frontend project.
 Ordered by severity within each category.
 
-> **Status (2026-05-24):** 23/25 done, 2 deferred. See per-item ✅/❌ tags.
-> Done: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 21, 22, 23, 24, 25. Deferred: 16, 20.
+> **Status (2026-05-24):** 24/25 done, 1 deferred. See per-item ✅/❌ tags.
+> Done: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25. Deferred: 16.
 
 ---
 
@@ -470,9 +470,14 @@ The GitHub URL `https://github.com/J4nnn` is also constructed in `github.service
 
 ---
 
-### 20. ❌ Test coverage is minimal — only 1 smoke test exists
+### 20. ✅ Test coverage is minimal — only 1 smoke test exists
 
-**Deferred:** still only `src/app/app.spec.ts` smoke test. Scope decision pending — pure utility functions (`stripLeadingH1`, `estimateReadingTime`, `I18nService.resolveInitialLang`) are the highest-value targets.
+**Done (focused):** Added unit specs for the highest-value pure logic:
+- `blog.service.spec.ts` — `stripLeadingH1`, `estimateReadingTime`, `renderMarkdown` (HTML output + DOMPurify XSS strip).
+- `i18n.service.spec.ts` — `resolveInitialLang` localStorage priority, navigator-language fallback, invalid-value rejection, `toggle`.
+- `theme.service.spec.ts` — initial signal from `data-theme`, `toggle`, effect persists to localStorage + DOM attribute.
+
+Also added `src/test-setup.ts` (jsdom polyfills for `window.matchMedia` and `IntersectionObserver` — required so `animations.ts` and `SectionNavService` don't crash at module load) and wired it via `architect.test.options.setupFiles` in `angular.json`. 17/17 tests pass. RouteTransitionService, SectionNavService, and component templates are intentionally not covered — they require heavier DOM/timer/router fixtures and offer lower value for a portfolio.
 
 **File:** `src/app/app.spec.ts`
 
@@ -615,7 +620,7 @@ Optionally add `lint-staged` + `husky` for a pre-commit hook, or rely on CI.
 | 17 | ✅ | ⚙️ Quality | `querySelector` instead of `@ViewChild` |
 | 18 | ✅ | ⚙️ Quality | `animateOnScroll` depends on global plugin registration |
 | 19 | ✅ | ⚙️ Quality | Contact links duplicated from services |
-| 20 | ❌ | ⚙️ Quality | 1 smoke test — no real coverage |
+| 20 | ✅ | ⚙️ Quality | 1 smoke test — no real coverage (now 17 tests: blog/i18n/theme services) |
 | 21 | ✅ | 🟢 UX | No 404 page |
 | 22 | ✅ | 🟢 UX | No prev/next post navigation |
 | 23 | ✅ | 🟢 UX | Blog posts language-siloed, no fallback |
