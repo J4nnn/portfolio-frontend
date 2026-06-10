@@ -1,7 +1,8 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
+import { I18nService } from '../../core/i18n.service';
 
 @Component({
   selector: 'app-not-found',
@@ -9,10 +10,10 @@ import { MatIconModule } from '@angular/material/icon';
   template: `
     <div class="not-found">
       <p class="code">404</p>
-      <h1>Page not found</h1>
+      <h1>{{ t().notFound.title }}</h1>
       <a mat-flat-button routerLink="/">
         <mat-icon iconPositionStart>home</mat-icon>
-        Back home
+        {{ t().notFound.backHome }}
       </a>
     </div>
   `,
@@ -45,4 +46,6 @@ import { MatIconModule } from '@angular/material/icon';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class NotFound {}
+export class NotFound {
+  readonly t = inject(I18nService).t;
+}

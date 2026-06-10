@@ -59,6 +59,10 @@ export interface Translations {
     publishedOn: string;
     minutesToRead: string;
   };
+  notFound: {
+    title: string;
+    backHome: string;
+  };
   footer: {
     builtWith: string;
   };
@@ -126,6 +130,10 @@ export const translations: Record<AppLang, Translations> = {
       publishedOn: 'Published on',
       minutesToRead: 'min read',
     },
+    notFound: {
+      title: 'Page not found',
+      backHome: 'Back home',
+    },
     footer: {
       builtWith: 'Built with Angular',
     },
@@ -188,6 +196,10 @@ export const translations: Record<AppLang, Translations> = {
       notFound: 'No se encontró el artículo.',
       publishedOn: 'Publicado el',
       minutesToRead: 'min de lectura',
+    },
+    notFound: {
+      title: 'Página no encontrada',
+      backHome: 'Volver al inicio',
     },
     footer: {
       builtWith: 'Hecho con Angular',
