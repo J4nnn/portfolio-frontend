@@ -80,14 +80,14 @@ export const translations: Record<AppLang, Translations> = {
     hero: {
       greeting: "Hi, I'm",
       username: '@J4nn',
-      subtitle: 'Computer Science Student & Frontend Developer',
+      subtitle: 'Computer Science Student',
       viewWork: 'View my work',
-      contactMe: 'Contact me',
+      contactMe: 'Get in touch',
     },
     about: {
       title: 'About',
-      p1: "I'm a Computer Science student who spends way too much time on Linux. I got into servers and Docker before I touched any frontend — so I guess I came from the infrastructure side.",
-      p2: "Lately I've been building interfaces with Angular and actually enjoying it. I like things that are simple and work well. This site is somewhere between a portfolio and an ongoing experiment.",
+      p1: "I'm a Computer Science student, mainly focused on system administration, but lately I've been exploring frontend development with Angular and actually enjoying it.",
+      p2: 'I like things that are simple and work well. This site is somewhere between a portfolio, a playground, and an ongoing experiment.',
     },
     skills: {
       title: 'Skills',
@@ -143,14 +143,14 @@ export const translations: Record<AppLang, Translations> = {
     hero: {
       greeting: 'Hola, soy',
       username: '@J4nn',
-      subtitle: 'Estudiante de Ingeniería de Sistemas & Desarrollador Frontend',
+      subtitle: 'Estudiante de Ingeniería de Sistemas',
       viewWork: 'Ver mi trabajo',
       contactMe: 'Contáctame',
     },
     about: {
       title: 'Sobre mí',
-      p1: 'Soy estudiante de Ingeniería de Sistemas y paso demasiado tiempo en Linux. Llegué al frontend desde el lado de servidores y Docker, así que no fue el camino más directo.',
-      p2: 'Últimamente estoy haciendo interfaces con Angular y la verdad me está gustando. Me gustan las cosas simples que funcionan bien. Este sitio es algo entre portafolio y experimento.',
+      p1: 'Soy estudiante de Ingeniería de Sistemas, principalmente enfocado en administración de sistemas, pero últimamente he estado explorando el desarrollo frontend con Angular y la verdad me está gustando.',
+      p2: 'Me gustan las cosas simples que funcionan bien. Este sitio es algo entre portafolio, laboratorio y experimento en curso.',
     },
     skills: {
       title: 'Skills',
