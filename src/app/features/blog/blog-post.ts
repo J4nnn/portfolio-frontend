@@ -99,6 +99,9 @@ export class BlogPost {
     this.meta.updateTag({ property: 'og:description', content: post.summary });
     this.meta.updateTag({ property: 'og:type', content: 'article' });
     this.meta.updateTag({ property: 'og:url', content: pageUrl });
+    const image = `${SITE_CONFIG.siteUrl}${post.coverImage ?? '/hero.webp'}`;
+    this.meta.updateTag({ property: 'og:image', content: image });
+    this.meta.updateTag({ name: 'twitter:image', content: image });
     this.document.querySelector('link[rel="canonical"]')?.setAttribute('href', pageUrl);
   }
 }

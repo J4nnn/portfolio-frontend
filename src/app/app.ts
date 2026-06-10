@@ -35,6 +35,9 @@ export class App {
         meta.updateTag({ property: 'og:description', content: SITE_CONFIG.defaultDescription });
         meta.updateTag({ property: 'og:type', content: 'website' });
         meta.updateTag({ property: 'og:url', content: pageUrl });
+        const image = `${SITE_CONFIG.siteUrl}/hero.webp`;
+        meta.updateTag({ property: 'og:image', content: image });
+        meta.updateTag({ name: 'twitter:image', content: image });
         document.querySelector('link[rel="canonical"]')?.setAttribute('href', pageUrl);
       });
   }

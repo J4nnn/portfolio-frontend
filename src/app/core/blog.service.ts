@@ -13,6 +13,8 @@ export interface BlogPostMeta {
   publishedAt: string;
   tags: string[];
   lang: AppLang;
+  /** Site-relative path, e.g. "/blog/covers/my-post.webp". Falls back to the hero image. */
+  coverImage?: string;
 }
 
 export interface BlogPost extends BlogPostMeta {
