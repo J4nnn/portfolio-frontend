@@ -37,6 +37,16 @@
               }
             </mat-chip-set>
           }
+
+          @if (vm.translation; as translation) {
+            <a
+              class="translation-link"
+              [routerLink]="['/blog', translation.slug]"
+              [lang]="translation.lang"
+            >
+              {{ translationLabel(translation.lang) }}
+            </a>
+          }
         </header>
 
         <div class="content" [innerHTML]="post.contentHtml"></div>

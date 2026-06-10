@@ -24,7 +24,14 @@ interface BlogPostVm {
   post: BlogPostModel | null;
   prev: BlogPostMeta | null;
   next: BlogPostMeta | null;
+  translation: BlogPostMeta | null;
 }
+
+// Self-referential on purpose: each label is written in its target language.
+const TRANSLATION_LINK_LABEL: Record<string, string> = {
+  en: 'Read this post in English',
+  es: 'Leer este artículo en español',
+};
 
 @Component({
   selector: 'app-blog-post',
@@ -52,13 +59,18 @@ export class BlogPost {
   private readonly i18n = inject(I18nService);
   readonly t = this.i18n.t;
 
+  translationLabel(lang: string): string {
+    return TRANSLATION_LINK_LABEL[lang] ?? '';
+  }
+
   readonly vm$: Observable<BlogPostVm> = this.route.paramMap.pipe(
     map((params) => params.get('slug')),
     switchMap((slug) => {
-      if (!slug) return of({ status: 'not_found' as const, post: null, prev: null, next: null });
+      const empty = { post: null, prev: null, next: null, translation: null };
+      if (!slug) return of({ status: 'not_found' as const, ...empty });
       return combineLatest([this.blog.getPostBySlug(slug), this.blog.getPosts()]).pipe(
         map(([post, posts]) => {
-          if (!post) return { status: 'not_found' as const, post: null, prev: null, next: null };
+          if (!post) return { status: 'not_found' as const, ...empty };
           const sameLang = posts.filter((p) => p.lang === post.lang);
           const i = sameLang.findIndex((p) => p.slug === slug);
           return {
@@ -66,12 +78,15 @@ export class BlogPost {
             post,
             prev: i < sameLang.length - 1 ? sameLang[i + 1] : null,
             next: i > 0 ? sameLang[i - 1] : null,
+            translation: post.translationSlug
+              ? (posts.find((p) => p.slug === post.translationSlug) ?? null)
+              : null,
           };
         }),
-        startWith({ status: 'loading' as const, post: null, prev: null, next: null }),
+        startWith({ status: 'loading' as const, ...empty }),
         catchError((err) => {
           console.error('Blog post error:', err);
-          return of({ status: 'error' as const, post: null, prev: null, next: null });
+          return of({ status: 'error' as const, ...empty });
         }),
       );
     }),

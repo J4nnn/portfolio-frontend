@@ -15,6 +15,8 @@ export interface BlogPostMeta {
   lang: AppLang;
   /** Site-relative path, e.g. "/blog/covers/my-post.webp". Falls back to the hero image. */
   coverImage?: string;
+  /** Slug of the same article in the other language. */
+  translationSlug?: string;
 }
 
 export interface BlogPost extends BlogPostMeta {
