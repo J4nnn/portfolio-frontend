@@ -626,3 +626,34 @@ Optionally add `lint-staged` + `husky` for a pre-commit hook, or rely on CI.
 | 23 | ✅ | 🟢 UX | Blog posts language-siloed, no fallback |
 | 24 | ✅ | 🟢 UX | No active state on blog nav link |
 | 25 | ✅ | 🟢 DX | No pre-commit formatting enforcement |
+
+---
+
+## Round 2 (2026-06-09)
+
+### 26. ✅ Broken/incomplete translations from in-progress rewording
+
+**Done:** `src/app/core/translations.ts`
+
+The working-tree edit rebranding the hero/about copy (dropping "Frontend Developer") was left half-finished:
+- ES `about.p1` was truncated mid-sentence: `'Soy estudiante de Ingeniería de Sistemas en'`.
+- EN `hero.contactMe` was `'Reach me out'` (ungrammatical) — now `'Get in touch'`.
+- ES `hero.subtitle` still said `'… & Desarrollador Frontend'` while EN had dropped it — now mirrored.
+- EN `about.p1`/`p2` repeated Angular and "this site" twice — deduplicated; ES mirrors EN.
+
+### 27. ✅ Stale SEO meta after leaving a blog post
+
+**Done:** `src/app/app.ts`, `src/app/app.routes.ts`, `src/app/features/not-found/not-found.ts`, `src/app/core/config.ts`
+
+`BlogPost.applySeo()` rewrites `<title>`, `description`, `og:*`, and the canonical link — but nothing ever restored them. After reading a post, the homepage kept the post's title, description, and a canonical URL pointing at the post.
+
+- Routes now declare `title` (`/`, `/blog`, 404) via Angular's built-in `TitleStrategy`; `NotFound`'s manual `Title` injection removed.
+- `App` subscribes to `NavigationEnd` and restores default `description`/`og:*`/canonical on every non-post route. Blog posts keep owning their own tags.
+- `SITE_CONFIG` gained `siteName` and `defaultDescription` as the single source for the defaults.
+
+### 28. ✅ `index.html` branding out of sync + missing preconnect
+
+**Done:** `src/index.html`
+
+- Meta/OG/Twitter descriptions and JSON-LD `jobTitle` still said "Frontend Developer" after the copy rebrand — aligned with the new positioning.
+- Material Symbols CSS loads from `fonts.googleapis.com` but only `fonts.gstatic.com` had a preconnect — added the missing one.
