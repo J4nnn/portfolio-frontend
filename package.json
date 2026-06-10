@@ -5,10 +5,10 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
-    "prebuild": "bun run generate:sitemap",
+    "prebuild": "bun run generate:seo",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "generate:sitemap": "bun scripts/generate-sitemap.ts",
+    "generate:seo": "bun scripts/generate-seo-files.ts",
     "format": "prettier --write \"src/**/*.{ts,html,scss}\"",
     "format:check": "prettier --check \"src/**/*.{ts,html,scss}\"",
     "prepare": "husky"
