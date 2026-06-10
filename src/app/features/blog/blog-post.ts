@@ -50,12 +50,13 @@ export class BlogPost {
       return combineLatest([this.blog.getPostBySlug(slug), this.blog.getPosts()]).pipe(
         map(([post, posts]) => {
           if (!post) return { status: 'not_found' as const, post: null, prev: null, next: null };
-          const i = posts.findIndex((p) => p.slug === slug);
+          const sameLang = posts.filter((p) => p.lang === post.lang);
+          const i = sameLang.findIndex((p) => p.slug === slug);
           return {
             status: 'ready' as const,
             post,
-            prev: i < posts.length - 1 ? posts[i + 1] : null,
-            next: i > 0 ? posts[i - 1] : null,
+            prev: i < sameLang.length - 1 ? sameLang[i + 1] : null,
+            next: i > 0 ? sameLang[i - 1] : null,
           };
         }),
         startWith({ status: 'loading' as const, post: null, prev: null, next: null }),
