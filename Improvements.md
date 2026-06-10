@@ -657,3 +657,40 @@ The working-tree edit rebranding the hero/about copy (dropping "Frontend Develop
 
 - Meta/OG/Twitter descriptions and JSON-LD `jobTitle` still said "Frontend Developer" after the copy rebrand — aligned with the new positioning.
 - Material Symbols CSS loads from `fonts.googleapis.com` but only `fonts.gstatic.com` had a preconnect — added the missing one.
+
+---
+
+## Round 3 (2026-06-09) — feature batch on `dev`
+
+### 29. ✅ Prev/next post navigation crossed languages
+
+**Done:** `blog-post.ts` — neighbors filtered to `post.lang` before indexing.
+Reported by Janer: the only English post linked to the Spanish one as "previous".
+
+### 30. ✅ Prerendering (SSG) for all routes
+
+**Done:** `outputMode: static` + `@angular/ssr`; `/`, `/blog`, and every post (slugs from `index.json` via `getPrerenderParams`) emit real HTML at build time, so social crawlers finally see post-specific og/canonical tags. No client hydration on purpose — the browser re-bootstraps with the visitor's language and animations, avoiding i18n hydration-mismatch noise. Server-safety guards added across services/components (localStorage, IntersectionObserver, GSAP, timers, DOMPurify, external API fetches). Unknown URLs fall back to `index.csr.html` via `vercel.json` rewrite.
+
+### 31. ✅ CI workflow
+
+**Done:** `.github/workflows/ci.yml` — bun install, `format:check`, `test`, `build` on push to main/dev and PRs.
+
+### 32. ✅ 404 page translated
+
+**Done:** `notFound` keys in `translations.ts`; `NotFound` uses `t()`.
+
+### 33. ✅ Per-post OG image
+
+**Done:** optional `coverImage` in `index.json` metadata → `og:image`/`twitter:image` per post, hero.webp fallback, default restored on non-post routes.
+
+### 34. ✅ RSS feed
+
+**Done:** `scripts/generate-seo-files.ts` (renamed from `generate-sitemap.ts`) emits `public/feed.xml` (RSS 2.0) alongside the sitemap at prebuild; advertised via `<link rel="alternate">`.
+
+### 35. ✅ Material Symbols self-hosted
+
+**Done:** 15 kB woff2 subset of the 18 used icons (variable axes kept) at `public/fonts/`, replacing the Google Fonts request entirely. The font uses `rlig`/`rclt` (not `liga`) and naive subsetting balloons via layout closure — `scripts/subset-icons.py` resolves each icon's ligature glyph and subsets with `--no-layout-closure`. Re-run it when adding icons.
+
+### 36. ✅ Cross-linked post translations
+
+**Done:** optional `translationSlug` in `index.json`; post header links to the same article in the other language, labelled in the target language.
