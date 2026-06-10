@@ -1,10 +1,16 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-gsap.registerPlugin(ScrollTrigger);
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 export function prefersReducedMotion(): boolean {
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Also true during prerendering: the server must never start animations,
+  // and every animation entry point already early-returns on this check.
+  return (
+    typeof window === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
 }
 
 export function animateOnScroll(

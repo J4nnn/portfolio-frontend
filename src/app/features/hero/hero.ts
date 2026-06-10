@@ -4,12 +4,13 @@ import {
   Component,
   ElementRef,
   OnDestroy,
+  PLATFORM_ID,
   ViewChild,
   effect,
   inject,
   signal,
 } from '@angular/core';
-import { NgOptimizedImage } from '@angular/common';
+import { NgOptimizedImage, isPlatformBrowser } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { I18nService } from '../../core/i18n.service';
@@ -30,6 +31,7 @@ export class Hero implements AfterViewInit, OnDestroy {
   readonly t = inject(I18nService).t;
   private readonly sectionNav = inject(SectionNavService);
   private readonly el = inject(ElementRef<HTMLElement>);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   @ViewChild('portrait') private portraitRef!: ElementRef<HTMLElement>;
   @ViewChild('heroH1') private heroH1Ref!: ElementRef<HTMLElement>;
@@ -51,6 +53,13 @@ export class Hero implements AfterViewInit, OnDestroy {
   constructor() {
     effect(() => {
       const greeting = this.t().hero.greeting;
+      // Prerender: full text immediately so crawlers see a real <h1>.
+      if (!this.isBrowser) {
+        this.displayedGreeting.set(greeting);
+        this.displayedName.set(this.fullName);
+        this.namingStarted.set(true);
+        return;
+      }
       // Cancel any running animation on language change
       if (this.timeoutId) {
         clearTimeout(this.timeoutId);
@@ -70,6 +79,7 @@ export class Hero implements AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit(): void {
+    if (!this.isBrowser) return;
     const root = this.el.nativeElement;
 
     const portrait = this.portraitRef.nativeElement;

@@ -1,4 +1,5 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable, PLATFORM_ID, inject, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 
 export const SECTION_IDS = ['hero', 'about', 'skills', 'projects', 'contact'] as const;
 export type SectionId = (typeof SECTION_IDS)[number];
@@ -6,9 +7,11 @@ export type SectionId = (typeof SECTION_IDS)[number];
 @Injectable({ providedIn: 'root' })
 export class SectionNavService {
   readonly activeIndex = signal(0);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private observer: IntersectionObserver | null = null;
 
   init(): void {
+    if (!this.isBrowser) return;
     this.observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {

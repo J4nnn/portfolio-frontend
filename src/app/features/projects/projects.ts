@@ -5,9 +5,11 @@ import {
   Component,
   ElementRef,
   OnDestroy,
+  PLATFORM_ID,
   afterRenderEffect,
   inject,
 } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatButtonModule } from '@angular/material/button';
@@ -48,25 +50,32 @@ export class Projects implements AfterViewInit, OnDestroy {
   private readonly codewars = inject(CodewarsService);
   private readonly el = inject(ElementRef<HTMLElement>);
   readonly t = inject(I18nService).t;
+  // External APIs are fetched in the browser only — prerendering must not
+  // depend on GitHub/Codewars availability at build time.
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   protected readonly reposState = toSignal(
-    this.github.getRepos().pipe(
-      map((data): ReposState => ({ status: 'ready', data })),
-      startWith({ status: 'loading', data: [] } as ReposState),
-      catchError(() => of({ status: 'error', data: [] } as ReposState)),
-    ),
+    this.isBrowser
+      ? this.github.getRepos().pipe(
+          map((data): ReposState => ({ status: 'ready', data })),
+          startWith({ status: 'loading', data: [] } as ReposState),
+          catchError(() => of({ status: 'error', data: [] } as ReposState)),
+        )
+      : of({ status: 'loading', data: [] } as ReposState),
     { initialValue: { status: 'loading', data: [] } as ReposState },
   );
 
   protected readonly cwState = toSignal(
-    this.codewars.getStats().pipe(
-      map((data): CodewarsState => ({ status: 'ready', data })),
-      startWith({ status: 'loading', data: null } as CodewarsState),
-      catchError((err) => {
-        console.error('Codewars error:', err);
-        return of({ status: 'error', data: null } as CodewarsState);
-      }),
-    ),
+    this.isBrowser
+      ? this.codewars.getStats().pipe(
+          map((data): CodewarsState => ({ status: 'ready', data })),
+          startWith({ status: 'loading', data: null } as CodewarsState),
+          catchError((err) => {
+            console.error('Codewars error:', err);
+            return of({ status: 'error', data: null } as CodewarsState);
+          }),
+        )
+      : of({ status: 'loading', data: null } as CodewarsState),
     { initialValue: { status: 'loading', data: null } as CodewarsState },
   );
 

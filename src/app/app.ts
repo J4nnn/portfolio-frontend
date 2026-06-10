@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DOCUMENT, inject } from '@angular/core';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { Meta } from '@angular/platform-browser';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -18,6 +18,7 @@ import { SITE_CONFIG } from './core/config';
 export class App {
   constructor() {
     const meta = inject(Meta);
+    const document = inject(DOCUMENT);
     inject(Router)
       .events.pipe(
         takeUntilDestroyed(),

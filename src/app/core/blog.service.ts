@@ -63,7 +63,10 @@ export class BlogService {
 
   private renderMarkdown(markdown: string): string {
     const rendered = marked.parse(markdown, { async: false }) as string;
-    return DOMPurify.sanitize(rendered);
+    // DOMPurify needs a real DOM. During prerendering it is unsupported;
+    // content is trusted (own repo) and Angular's [innerHTML] sanitizer
+    // still applies as the safety net.
+    return DOMPurify.isSupported ? DOMPurify.sanitize(rendered) : rendered;
   }
 
   private estimateReadingTime(markdown: string): number {

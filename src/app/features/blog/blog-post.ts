@@ -1,5 +1,12 @@
-import { AsyncPipe, DatePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, ElementRef, inject } from '@angular/core';
+import { AsyncPipe, DatePipe, isPlatformBrowser } from '@angular/common';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DOCUMENT,
+  ElementRef,
+  PLATFORM_ID,
+  inject,
+} from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatChipsModule } from '@angular/material/chips';
@@ -40,6 +47,8 @@ export class BlogPost {
   private readonly title = inject(Title);
   private readonly meta = inject(Meta);
   private readonly el = inject(ElementRef<HTMLElement>);
+  private readonly document = inject(DOCUMENT);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly i18n = inject(I18nService);
   readonly t = this.i18n.t;
 
@@ -69,10 +78,12 @@ export class BlogPost {
     tap((vm) => {
       if (vm.status === 'ready' && vm.post) {
         this.applySeo(vm.post);
-        setTimeout(
-          () => (this.el.nativeElement.querySelector('article') as HTMLElement | null)?.focus(),
-          50,
-        );
+        if (this.isBrowser) {
+          setTimeout(
+            () => (this.el.nativeElement.querySelector('article') as HTMLElement | null)?.focus(),
+            50,
+          );
+        }
       }
       if (vm.status === 'not_found') this.title.setTitle(`${this.t().blog.title} | J4nn`);
     }),
@@ -88,6 +99,6 @@ export class BlogPost {
     this.meta.updateTag({ property: 'og:description', content: post.summary });
     this.meta.updateTag({ property: 'og:type', content: 'article' });
     this.meta.updateTag({ property: 'og:url', content: pageUrl });
-    document.querySelector('link[rel="canonical"]')?.setAttribute('href', pageUrl);
+    this.document.querySelector('link[rel="canonical"]')?.setAttribute('href', pageUrl);
   }
 }

@@ -1,4 +1,5 @@
-import { Injectable, OnDestroy, inject, signal } from '@angular/core';
+import { Injectable, OnDestroy, PLATFORM_ID, inject, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import {
   NavigationCancel,
   NavigationEnd,
@@ -11,7 +12,7 @@ import { Subscription } from 'rxjs';
 @Injectable({ providedIn: 'root' })
 export class RouteTransitionService implements OnDestroy {
   private readonly router = inject(Router);
-  private readonly subscription: Subscription;
+  private readonly subscription: Subscription | null = null;
   private readonly minimumVisibleMs = 320;
 
   private activeNavId: number | null = null;
@@ -22,6 +23,9 @@ export class RouteTransitionService implements OnDestroy {
   readonly active = this._active.asReadonly();
 
   constructor() {
+    // Skip on the server: the overlay's hide timer would otherwise leave
+    // `active` baked as true in prerendered HTML.
+    if (!isPlatformBrowser(inject(PLATFORM_ID))) return;
     this.subscription = this.router.events.subscribe((event) => {
       if (event instanceof NavigationStart) {
         this.handleNavigationStart(event);
@@ -39,7 +43,7 @@ export class RouteTransitionService implements OnDestroy {
   }
 
   ngOnDestroy(): void {
-    this.subscription.unsubscribe();
+    this.subscription?.unsubscribe();
     this.clearHideTimer();
   }
 
