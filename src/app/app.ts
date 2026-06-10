@@ -1,8 +1,12 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { Meta } from '@angular/platform-browser';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { filter } from 'rxjs/operators';
 import { Navbar } from './shared/navbar/navbar';
 import { Footer } from './shared/footer/footer';
 import { RouteTransition } from './shared/route-transition/route-transition';
+import { SITE_CONFIG } from './core/config';
 
 @Component({
   selector: 'app-root',
@@ -11,4 +15,26 @@ import { RouteTransition } from './shared/route-transition/route-transition';
   styleUrl: './app.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class App {}
+export class App {
+  constructor() {
+    const meta = inject(Meta);
+    inject(Router)
+      .events.pipe(
+        takeUntilDestroyed(),
+        filter((e): e is NavigationEnd => e instanceof NavigationEnd),
+      )
+      .subscribe((e) => {
+        const path = e.urlAfterRedirects.split('#')[0].split('?')[0];
+        // Blog posts own their meta tags (see BlogPost.applySeo); everything
+        // else gets the site defaults restored after leaving a post.
+        if (path.startsWith('/blog/')) return;
+        const pageUrl = `${SITE_CONFIG.siteUrl}${path}`;
+        meta.updateTag({ name: 'description', content: SITE_CONFIG.defaultDescription });
+        meta.updateTag({ property: 'og:title', content: SITE_CONFIG.siteName });
+        meta.updateTag({ property: 'og:description', content: SITE_CONFIG.defaultDescription });
+        meta.updateTag({ property: 'og:type', content: 'website' });
+        meta.updateTag({ property: 'og:url', content: pageUrl });
+        document.querySelector('link[rel="canonical"]')?.setAttribute('href', pageUrl);
+      });
+  }
+}

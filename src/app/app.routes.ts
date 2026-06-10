@@ -3,10 +3,12 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
   {
     path: '',
+    title: 'Janer Vega',
     loadComponent: () => import('./features/home/home').then((m) => m.Home),
   },
   {
     path: 'blog',
+    title: 'Blog | J4nn',
     loadComponent: () => import('./features/blog/blog-list').then((m) => m.BlogList),
   },
   {
@@ -15,6 +17,7 @@ export const routes: Routes = [
   },
   {
     path: '**',
+    title: '404 | J4nn',
     loadComponent: () => import('./features/not-found/not-found').then((m) => m.NotFound),
   },
 ];

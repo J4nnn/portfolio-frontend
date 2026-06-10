@@ -1,8 +1,7 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
-import { Title } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-not-found',
@@ -46,8 +45,4 @@ import { Title } from '@angular/platform-browser';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class NotFound {
-  constructor() {
-    inject(Title).setTitle('404 | J4nn');
-  }
-}
+export class NotFound {}
