@@ -26,9 +26,11 @@ const CATEGORIES: ReadonlyArray<{ key: CategoryKey; skills: ReadonlyArray<Skill>
     skills: [
       { name: 'Python', icon: BRAND_ICONS['python'] },
       { name: 'TypeScript', icon: BRAND_ICONS['typescript'] },
+      { name: 'C++', icon: BRAND_ICONS['cplusplus'] },
       { name: 'Node.js', icon: BRAND_ICONS['nodedotjs'] },
       { name: 'Django', icon: BRAND_ICONS['django'] },
       { name: 'Express', icon: BRAND_ICONS['express'] },
+      { name: 'Spring Boot', icon: BRAND_ICONS['springboot'] },
     ],
   },
   {
@@ -36,6 +38,7 @@ const CATEGORIES: ReadonlyArray<{ key: CategoryKey; skills: ReadonlyArray<Skill>
     skills: [
       { name: 'Angular', icon: BRAND_ICONS['angular'] },
       { name: 'Angular Material', icon: BRAND_ICONS['materialdesign'] },
+      { name: 'React', icon: BRAND_ICONS['react'] },
     ],
   },
   {

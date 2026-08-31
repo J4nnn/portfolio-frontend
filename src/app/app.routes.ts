@@ -3,7 +3,7 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
   {
     path: '',
-    title: 'Janer Vega',
+    title: 'Janer Vega — CS student at UIS',
     loadComponent: () => import('./features/home/home').then((m) => m.Home),
   },
   {

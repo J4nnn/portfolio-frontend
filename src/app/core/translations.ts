@@ -84,14 +84,15 @@ export const translations: Record<AppLang, Translations> = {
     hero: {
       greeting: "Hi, I'm",
       username: '@J4nn',
-      subtitle: 'Computer Science Student',
+      subtitle:
+        'Computer Science student at UIS, working close to the seam between systems and the web.',
       viewWork: 'View my work',
       contactMe: 'Get in touch',
     },
     about: {
       title: 'About',
-      p1: "I'm a Computer Science student, mainly focused on system administration, but lately I've been exploring frontend development with Angular and actually enjoying it.",
-      p2: 'I like things that are simple and work well. This site is somewhere between a portfolio, a playground, and an ongoing experiment.',
+      p1: "I'm a Computer Science student at UIS in Bucaramanga, graduating in 2027. I'm doing my thesis with the CALUMET research group: designing the Drive module for COMA, their academic community platform. It's the consumer-facing layer over an existing file-storage module — uploads, browsing, roles and permissions — one piece of a larger rebuild replacing a legacy JSP system with a modular monolith. It is in the design phase: problem statement and architecture, not implementation yet.",
+      p2: 'Alongside the degree I work part-time as a frontend developer and QA assistant. I like understanding the layers I build on — my C++ always spells out std:: because I want to know where every name comes from. Daily driver: Fedora.',
     },
     skills: {
       title: 'Skills',
@@ -116,7 +117,7 @@ export const translations: Record<AppLang, Translations> = {
     },
     contact: {
       title: 'Contact',
-      lead: "Feel free to reach out. I'm always open to new opportunities and conversations.",
+      lead: 'Open to internships and new opportunities. No forms, no funnels — an email works fine.',
     },
     blog: {
       title: 'Blog',
@@ -151,14 +152,17 @@ export const translations: Record<AppLang, Translations> = {
     hero: {
       greeting: 'Hola, soy',
       username: '@J4nn',
-      subtitle: 'Estudiante de Ingeniería de Sistemas',
+      // TODO(es): pending Spanish — English placeholder.
+      subtitle:
+        'Computer Science student at UIS, working close to the seam between systems and the web.',
       viewWork: 'Ver mi trabajo',
       contactMe: 'Contáctame',
     },
     about: {
       title: 'Sobre mí',
-      p1: 'Soy estudiante de Ingeniería de Sistemas, principalmente enfocado en administración de sistemas, pero últimamente he estado explorando el desarrollo frontend con Angular y la verdad me está gustando.',
-      p2: 'Me gustan las cosas simples que funcionan bien. Este sitio es algo entre portafolio, laboratorio y experimento en curso.',
+      // TODO(es): pending Spanish — English placeholders.
+      p1: "I'm a Computer Science student at UIS in Bucaramanga, graduating in 2027. I'm doing my thesis with the CALUMET research group: designing the Drive module for COMA, their academic community platform. It's the consumer-facing layer over an existing file-storage module — uploads, browsing, roles and permissions — one piece of a larger rebuild replacing a legacy JSP system with a modular monolith. It is in the design phase: problem statement and architecture, not implementation yet.",
+      p2: 'Alongside the degree I work part-time as a frontend developer and QA assistant. I like understanding the layers I build on — my C++ always spells out std:: because I want to know where every name comes from. Daily driver: Fedora.',
     },
     skills: {
       title: 'Skills',
@@ -183,7 +187,8 @@ export const translations: Record<AppLang, Translations> = {
     },
     contact: {
       title: 'Contacto',
-      lead: 'No dudes en escribirme. Siempre estoy abierto a nuevas oportunidades y conversaciones.',
+      // TODO(es): pending Spanish — English placeholder.
+      lead: 'Open to internships and new opportunities. No forms, no funnels — an email works fine.',
     },
     blog: {
       title: 'Blog',
