@@ -17,7 +17,7 @@ import { Observable, combineLatest, of } from 'rxjs';
 import { catchError, map, startWith, switchMap, tap } from 'rxjs/operators';
 import { BlogPost as BlogPostModel, BlogPostMeta, BlogService } from '../../core/blog.service';
 import { I18nService } from '../../core/i18n.service';
-import { SITE_CONFIG } from '../../core/config';
+import { ARTICLE_JSONLD_ID, SITE_CONFIG, toCanonicalUrl } from '../../core/config';
 
 interface BlogPostVm {
   status: 'loading' | 'ready' | 'not_found' | 'error';
@@ -106,7 +106,7 @@ export class BlogPost {
 
   private applySeo(post: BlogPostModel): void {
     const slug = this.route.snapshot.paramMap.get('slug') ?? '';
-    const pageUrl = `${SITE_CONFIG.siteUrl}/blog/${slug}`;
+    const pageUrl = toCanonicalUrl(`/blog/${slug}`);
     const pageTitle = `${post.title} | J4nn`;
     this.title.setTitle(pageTitle);
     this.meta.updateTag({ name: 'description', content: post.summary });
@@ -118,5 +118,33 @@ export class BlogPost {
     this.meta.updateTag({ property: 'og:image', content: image });
     this.meta.updateTag({ name: 'twitter:image', content: image });
     this.document.querySelector('link[rel="canonical"]')?.setAttribute('href', pageUrl);
+    this.applyJsonLd(post, pageUrl, image);
+  }
+
+  /** Injects or updates the article's TechArticle JSON-LD (same node id across posts). */
+  private applyJsonLd(post: BlogPostModel, pageUrl: string, image: string): void {
+    const jsonLd = {
+      '@context': 'https://schema.org',
+      '@type': 'TechArticle',
+      headline: post.title,
+      description: post.summary,
+      datePublished: post.publishedAt,
+      author: {
+        '@type': 'Person',
+        name: SITE_CONFIG.authorName,
+        url: SITE_CONFIG.siteUrl,
+      },
+      url: pageUrl,
+      image,
+      inLanguage: post.lang,
+    };
+    let script = this.document.getElementById(ARTICLE_JSONLD_ID) as HTMLScriptElement | null;
+    if (!script) {
+      script = this.document.createElement('script');
+      script.id = ARTICLE_JSONLD_ID;
+      script.type = 'application/ld+json';
+      this.document.head.appendChild(script);
+    }
+    script.textContent = JSON.stringify(jsonLd);
   }
 }

@@ -1,25 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
     <title>J4nn — Blog</title>
     <link>https://www.j4nn.dev/blog</link>
     <description>Notes on frontend, Linux, and what I am learning while building.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 31 Aug 2026 16:41:31 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 03 Sep 2026 14:37:02 GMT</lastBuildDate>
     <atom:link href="https://www.j4nn.dev/feed.xml" rel="self" type="application/rss+xml" />
-    <item>
+    <item xml:lang="en">
       <title>Building this portfolio with Angular 21</title>
       <link>https://www.j4nn.dev/blog/building-this-portfolio</link>
       <guid>https://www.j4nn.dev/blog/building-this-portfolio</guid>
       <pubDate>Mon, 20 Apr 2026 00:00:00 GMT</pubDate>
       <description>How I structured this portfolio with standalone components, signals, and a lightweight content workflow.</description>
+      <dc:creator>Janer Vega</dc:creator>
+      <category>Angular</category>
+      <category>Signals</category>
+      <category>GSAP</category>
     </item>
-    <item>
+    <item xml:lang="es">
       <title>Linux y mi flujo para desarrollo web</title>
       <link>https://www.j4nn.dev/blog/linux-y-desarrollo-web</link>
       <guid>https://www.j4nn.dev/blog/linux-y-desarrollo-web</guid>
       <pubDate>Sat, 18 Apr 2026 00:00:00 GMT</pubDate>
       <description>Algunas decisiones prácticas que uso en Linux para trabajar más cómodo en frontend.</description>
+      <dc:creator>Janer Vega</dc:creator>
+      <category>Linux</category>
+      <category>Workflow</category>
+      <category>Frontend</category>
     </item>
   </channel>
 </rss>

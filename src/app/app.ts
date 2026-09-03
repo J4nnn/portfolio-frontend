@@ -6,7 +6,7 @@ import { filter } from 'rxjs/operators';
 import { Navbar } from './shared/navbar/navbar';
 import { Footer } from './shared/footer/footer';
 import { RouteTransition } from './shared/route-transition/route-transition';
-import { SITE_CONFIG } from './core/config';
+import { ARTICLE_JSONLD_ID, SITE_CONFIG, toCanonicalUrl } from './core/config';
 
 @Component({
   selector: 'app-root',
@@ -29,7 +29,7 @@ export class App {
         // Blog posts own their meta tags (see BlogPost.applySeo); everything
         // else gets the site defaults restored after leaving a post.
         if (path.startsWith('/blog/')) return;
-        const pageUrl = `${SITE_CONFIG.siteUrl}${path}`;
+        const pageUrl = toCanonicalUrl(path);
         meta.updateTag({ name: 'description', content: SITE_CONFIG.defaultDescription });
         meta.updateTag({ property: 'og:title', content: SITE_CONFIG.siteName });
         meta.updateTag({ property: 'og:description', content: SITE_CONFIG.defaultDescription });
@@ -39,6 +39,9 @@ export class App {
         meta.updateTag({ property: 'og:image', content: image });
         meta.updateTag({ name: 'twitter:image', content: image });
         document.querySelector('link[rel="canonical"]')?.setAttribute('href', pageUrl);
+        // A blog post may have left its article structured-data script behind;
+        // it doesn't apply outside /blog/ pages.
+        document.getElementById(ARTICLE_JSONLD_ID)?.remove();
       });
   }
 }
