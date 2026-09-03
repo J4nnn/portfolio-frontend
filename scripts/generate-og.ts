@@ -30,12 +30,12 @@ const MARGIN = 84;
 // a dark card reads better as a link preview thumbnail than the light theme,
 // and it's the same palette the site itself uses at night.
 const COLOR = {
-  surface: 'rgb(23, 18, 22)',
-  surfaceContainerHigh: 'rgb(47, 40, 45)',
-  onSurface: 'rgb(236, 223, 229)',
-  onSurfaceVariant: 'rgb(209, 194, 203)',
-  primary: 'rgb(243, 179, 228)',
-  primaryContainer: 'rgb(102, 53, 95)',
+  surface: 'rgb(18, 18, 18)',
+  surfaceContainerHigh: 'rgb(40, 40, 40)',
+  onSurface: 'rgb(228, 228, 228)',
+  onSurfaceVariant: 'rgb(196, 196, 196)',
+  primary: 'rgb(255, 140, 130)',
+  primaryContainer: 'rgb(115, 15, 15)',
 } as const;
 
 // Self-hosted fonts, same @fontsource files src/styles.scss imports for the
