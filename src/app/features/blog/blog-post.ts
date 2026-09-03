@@ -111,9 +111,26 @@ export class BlogPost {
     this.meta.updateTag({ property: 'og:description', content: post.summary });
     this.meta.updateTag({ property: 'og:type', content: 'article' });
     this.meta.updateTag({ property: 'og:url', content: pageUrl });
-    const image = `${SITE_CONFIG.siteUrl}${post.coverImage ?? '/hero.webp'}`;
+    const image = `${SITE_CONFIG.siteUrl}${post.coverImage ?? SITE_CONFIG.defaultOgImage}`;
     this.meta.updateTag({ property: 'og:image', content: image });
     this.meta.updateTag({ name: 'twitter:image', content: image });
+    if (post.coverImage) {
+      this.meta.updateTag({ property: 'og:image:alt', content: post.title });
+    } else {
+      // Only the generated fallback's dimensions are actually known.
+      this.meta.updateTag({
+        property: 'og:image:width',
+        content: String(SITE_CONFIG.defaultOgImageWidth),
+      });
+      this.meta.updateTag({
+        property: 'og:image:height',
+        content: String(SITE_CONFIG.defaultOgImageHeight),
+      });
+      this.meta.updateTag({
+        property: 'og:image:alt',
+        content: `${SITE_CONFIG.siteName}'s site banner`,
+      });
+    }
     this.document.querySelector('link[rel="canonical"]')?.setAttribute('href', pageUrl);
     this.applyJsonLd(post, pageUrl, image);
   }

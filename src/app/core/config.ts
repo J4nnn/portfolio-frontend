@@ -13,6 +13,16 @@ export const SITE_CONFIG = {
   defaultLanguage: 'en',
   feedTitle: 'J4nn — Blog',
   feedDescription: 'Notes on frontend, Linux, and what I am learning while building.',
+  /**
+   * Branded social-share banner used as the site default and as a blog
+   * post's og:image when it has no `coverImage` of its own — see
+   * scripts/generate-og.ts. src/index.html hardcodes this same path for the
+   * prerendered shell's tags (per the SEO invariant in CLAUDE.md); keep both
+   * in sync if it ever changes.
+   */
+  defaultOgImage: '/og-default.png',
+  defaultOgImageWidth: 1200,
+  defaultOgImageHeight: 630,
 } as const;
 
 /** Id shared by app.ts and BlogPost so the article JSON-LD script can be found and removed. */
