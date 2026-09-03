@@ -10,6 +10,7 @@
     "test": "ng test",
     "generate:seo": "bun scripts/generate-seo-files.ts",
     "check:icons": "bun scripts/check-icons.ts",
+    "lint": "eslint .",
     "format": "prettier --write \"src/**/*.{ts,html,scss}\"",
     "format:check": "prettier --check \"src/**/*.{ts,html,scss}\"",
     "prepare": "husky"
@@ -47,12 +48,17 @@
     "@angular/build": "^21.2.7",
     "@angular/cli": "^21.2.7",
     "@angular/compiler-cli": "^21.2.0",
+    "@eslint/js": "^10.0.1",
     "@types/node": "^25.9.2",
+    "angular-eslint": "^22.2.0",
+    "eslint": "^10.9.1",
+    "eslint-config-prettier": "^10.1.8",
     "husky": "^9.1.7",
     "jsdom": "^28.0.0",
     "lint-staged": "^17.0.5",
     "prettier": "^3.8.1",
     "typescript": "~5.9.2",
+    "typescript-eslint": "^8.69.0",
     "vitest": "^4.0.8"
   }
 }

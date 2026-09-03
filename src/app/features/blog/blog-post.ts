@@ -53,7 +53,7 @@ export class BlogPost {
   private readonly blog = inject(BlogService);
   private readonly title = inject(Title);
   private readonly meta = inject(Meta);
-  private readonly el = inject(ElementRef<HTMLElement>);
+  private readonly el = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly document = inject(DOCUMENT);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly i18n = inject(I18nService);
@@ -94,10 +94,7 @@ export class BlogPost {
       if (vm.status === 'ready' && vm.post) {
         this.applySeo(vm.post);
         if (this.isBrowser) {
-          setTimeout(
-            () => (this.el.nativeElement.querySelector('article') as HTMLElement | null)?.focus(),
-            50,
-          );
+          setTimeout(() => this.el.nativeElement.querySelector('article')?.focus(), 50);
         }
       }
       if (vm.status === 'not_found') this.title.setTitle(`${this.t().blog.title} | J4nn`);

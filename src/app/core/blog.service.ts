@@ -113,7 +113,7 @@ export class BlogService {
   }
 
   private renderMarkdown(markdown: string): string {
-    const rendered = marked.parse(markdown, { async: false }) as string;
+    const rendered = marked.parse(markdown, { async: false });
     // DOMPurify needs a real DOM. During prerendering it is unsupported;
     // content is trusted (own repo) and Angular's [innerHTML] sanitizer
     // still applies as the safety net.

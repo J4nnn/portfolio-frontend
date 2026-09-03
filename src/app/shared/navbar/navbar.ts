@@ -34,7 +34,7 @@ export class Navbar implements AfterViewInit {
   readonly theme = inject(ThemeService);
   readonly sectionNav = inject(SectionNavService);
   private readonly router = inject(Router);
-  private readonly el = inject(ElementRef<HTMLElement>);
+  private readonly el = inject<ElementRef<HTMLElement>>(ElementRef);
 
   // Home is a single-page layout addressed by fragment (routerLink="/" with
   // different `fragment`s), so this must come from Router events, not

@@ -22,7 +22,7 @@ import gsap from 'gsap';
 })
 export class About implements AfterViewInit, OnDestroy {
   readonly t = inject(I18nService).t;
-  private readonly el = inject(ElementRef<HTMLElement>);
+  private readonly el = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly h2Ref = viewChild<ElementRef<HTMLElement>>('titleHeading');
   private readonly paragraphsRef = viewChildren<ElementRef<HTMLElement>>('para');
   private ctx: gsap.Context | null = null;

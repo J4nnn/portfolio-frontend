@@ -77,7 +77,7 @@ function createComponent(slug: string): BlogPost {
 
 // vm$ is built from synchronous (of()) sources, so a single subscription
 // synchronously emits `loading` then the final status — take the last one.
-async function readyVm(slug: string) {
+function readyVm(slug: string) {
   const component = createComponent(slug);
   const emissions: Array<{ status: string; prev: BlogPostMeta | null; next: BlogPostMeta | null }> =
     [];
@@ -86,42 +86,42 @@ async function readyVm(slug: string) {
 }
 
 describe('BlogPost neighbouring-post logic', () => {
-  it('only considers posts in the same language, never a mixed-language neighbour', async () => {
+  it('only considers posts in the same language, never a mixed-language neighbour', () => {
     // es-only sits between en-newest and en-middle by publish date, but must
     // never appear as either EN post's prev/next.
-    const vm = await readyVm('en-newest');
+    const vm = readyVm('en-newest');
     expect(vm.status).toBe('ready');
     expect(vm.prev?.slug).toBe('en-middle');
     expect(vm.next).toBeNull();
   });
 
-  it('picks prev/next from the middle of the same-language list', async () => {
-    const vm = await readyVm('en-middle');
+  it('picks prev/next from the middle of the same-language list', () => {
+    const vm = readyVm('en-middle');
     expect(vm.status).toBe('ready');
     expect(vm.prev?.slug).toBe('en-oldest');
     expect(vm.next?.slug).toBe('en-newest');
   });
 
-  it('the newest post in its language has no next (nothing newer)', async () => {
-    const vm = await readyVm('en-newest');
+  it('the newest post in its language has no next (nothing newer)', () => {
+    const vm = readyVm('en-newest');
     expect(vm.next).toBeNull();
   });
 
-  it('the oldest post in its language has no prev (nothing older)', async () => {
-    const vm = await readyVm('en-oldest');
+  it('the oldest post in its language has no prev (nothing older)', () => {
+    const vm = readyVm('en-oldest');
     expect(vm.prev).toBeNull();
     expect(vm.next?.slug).toBe('en-middle');
   });
 
-  it('a post that is the only one in its language has neither prev nor next', async () => {
-    const vm = await readyVm('es-only');
+  it('a post that is the only one in its language has neither prev nor next', () => {
+    const vm = readyVm('es-only');
     expect(vm.status).toBe('ready');
     expect(vm.prev).toBeNull();
     expect(vm.next).toBeNull();
   });
 
-  it('reports not_found for a slug that does not exist', async () => {
-    const vm = await readyVm('does-not-exist');
+  it('reports not_found for a slug that does not exist', () => {
+    const vm = readyVm('does-not-exist');
     expect(vm.status).toBe('not_found');
     expect(vm.prev).toBeNull();
     expect(vm.next).toBeNull();

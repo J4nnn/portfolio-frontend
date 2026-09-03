@@ -71,7 +71,7 @@ const CATEGORIES: ReadonlyArray<{ key: CategoryKey; skills: ReadonlyArray<Skill>
 })
 export class Skills implements AfterViewInit, OnDestroy {
   readonly t = inject(I18nService).t;
-  private readonly el = inject(ElementRef<HTMLElement>);
+  private readonly el = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly h2Ref = viewChild<ElementRef<HTMLElement>>('titleHeading');
   private readonly categoryGroupsRef = viewChildren<ElementRef<HTMLElement>>('categoryGroup');
   private ctx: gsap.Context | null = null;

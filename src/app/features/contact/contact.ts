@@ -30,7 +30,7 @@ interface ContactLink {
 })
 export class Contact implements AfterViewInit, OnDestroy {
   readonly t = inject(I18nService).t;
-  private readonly el = inject(ElementRef<HTMLElement>);
+  private readonly el = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly h2Ref = viewChild<ElementRef<HTMLElement>>('titleHeading');
   private readonly leadRef = viewChild<ElementRef<HTMLElement>>('leadPara');
   private readonly linksRef = viewChildren<ElementRef<HTMLElement>>('contactLink');

@@ -30,7 +30,7 @@ const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123
 export class Hero implements AfterViewInit, OnDestroy {
   readonly t = inject(I18nService).t;
   private readonly sectionNav = inject(SectionNavService);
-  private readonly el = inject(ElementRef<HTMLElement>);
+  private readonly el = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   @ViewChild('portrait') private portraitRef!: ElementRef<HTMLElement>;
