@@ -1,8 +1,8 @@
 <section id="skills">
-  <h2><mat-icon>build</mat-icon>{{ t().skills.title }}</h2>
+  <h2 #titleHeading><mat-icon>build</mat-icon>{{ t().skills.title }}</h2>
   <div class="categories">
     @for (cat of categories(); track cat.key) {
-      <div class="category">
+      <div #categoryGroup class="category">
         <h3>{{ cat.title }}</h3>
         <ul class="chips">
           @for (skill of cat.skills; track skill.name) {

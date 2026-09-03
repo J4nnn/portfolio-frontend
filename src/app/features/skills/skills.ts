@@ -6,6 +6,8 @@ import {
   OnDestroy,
   computed,
   inject,
+  viewChild,
+  viewChildren,
 } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { I18nService } from '../../core/i18n.service';
@@ -70,6 +72,8 @@ const CATEGORIES: ReadonlyArray<{ key: CategoryKey; skills: ReadonlyArray<Skill>
 export class Skills implements AfterViewInit, OnDestroy {
   readonly t = inject(I18nService).t;
   private readonly el = inject(ElementRef<HTMLElement>);
+  private readonly h2Ref = viewChild<ElementRef<HTMLElement>>('titleHeading');
+  private readonly categoryGroupsRef = viewChildren<ElementRef<HTMLElement>>('categoryGroup');
   private ctx: gsap.Context | null = null;
 
   protected readonly categories = computed(() => {
@@ -79,10 +83,10 @@ export class Skills implements AfterViewInit, OnDestroy {
 
   ngAfterViewInit(): void {
     const root = this.el.nativeElement;
-    const h2 = root.querySelector('h2');
-    const groups = root.querySelectorAll('.category');
+    const h2 = this.h2Ref()?.nativeElement;
+    const groups = this.categoryGroupsRef().map((g) => g.nativeElement);
 
-    if (prefersReducedMotion()) return;
+    if (prefersReducedMotion() || !h2 || groups.length === 0) return;
 
     gsap.set(h2, { opacity: 0, x: -44 });
     gsap.set(groups, { opacity: 0, y: 28 });

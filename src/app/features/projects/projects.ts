@@ -8,6 +8,8 @@ import {
   PLATFORM_ID,
   afterRenderEffect,
   inject,
+  viewChild,
+  viewChildren,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
@@ -79,6 +81,10 @@ export class Projects implements AfterViewInit, OnDestroy {
     { initialValue: { status: 'loading', data: null } as CodewarsState },
   );
 
+  private readonly h2Ref = viewChild<ElementRef<HTMLElement>>('titleHeading');
+  private readonly cwCardRef = viewChild<ElementRef<HTMLElement>>('cwCard');
+  private readonly repoCardsRef = viewChildren<ElementRef<HTMLElement>>('repoCard');
+
   private ctx: gsap.Context | null = null;
   private reposAnimated = false;
   private cwAnimated = false;
@@ -88,8 +94,9 @@ export class Projects implements AfterViewInit, OnDestroy {
       const state = this.reposState();
       if (this.reposAnimated) return;
       if (state.status === 'ready' && state.data.length > 0) {
-        const cards = this.el.nativeElement.querySelectorAll('mat-card');
-        if (cards.length === 0) return;
+        const cardElements = this.repoCardsRef();
+        if (cardElements.length === 0) return;
+        const cards = cardElements.map((c) => c.nativeElement);
         if (!prefersReducedMotion()) {
           gsap.from(cards, {
             opacity: 0,
@@ -108,7 +115,7 @@ export class Projects implements AfterViewInit, OnDestroy {
       const state = this.cwState();
       if (this.cwAnimated) return;
       if (state.status === 'ready' && state.data) {
-        const card = this.el.nativeElement.querySelector('.cw-card');
+        const card = this.cwCardRef()?.nativeElement;
         if (!card) return;
         if (!prefersReducedMotion()) {
           gsap.from(card, { opacity: 0, y: -24, duration: 0.7, ease: 'power3.out' });
@@ -120,9 +127,9 @@ export class Projects implements AfterViewInit, OnDestroy {
 
   ngAfterViewInit(): void {
     const root = this.el.nativeElement;
-    const h2 = root.querySelector('h2');
+    const h2 = this.h2Ref()?.nativeElement;
 
-    if (prefersReducedMotion()) return;
+    if (prefersReducedMotion() || !h2) return;
 
     gsap.set(h2, { opacity: 0, x: -44 });
 

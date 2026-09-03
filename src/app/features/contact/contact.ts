@@ -5,6 +5,8 @@ import {
   ElementRef,
   OnDestroy,
   inject,
+  viewChild,
+  viewChildren,
 } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -29,6 +31,9 @@ interface ContactLink {
 export class Contact implements AfterViewInit, OnDestroy {
   readonly t = inject(I18nService).t;
   private readonly el = inject(ElementRef<HTMLElement>);
+  private readonly h2Ref = viewChild<ElementRef<HTMLElement>>('titleHeading');
+  private readonly leadRef = viewChild<ElementRef<HTMLElement>>('leadPara');
+  private readonly linksRef = viewChildren<ElementRef<HTMLElement>>('contactLink');
   private ctx: gsap.Context | null = null;
 
   readonly links: ReadonlyArray<ContactLink> = [
@@ -39,11 +44,11 @@ export class Contact implements AfterViewInit, OnDestroy {
 
   ngAfterViewInit(): void {
     const root = this.el.nativeElement;
-    const h2 = root.querySelector('h2');
-    const lead = root.querySelector('.lead');
-    const linkEls = root.querySelectorAll('.links a');
+    const h2 = this.h2Ref()?.nativeElement;
+    const lead = this.leadRef()?.nativeElement;
+    const linkEls = this.linksRef().map((l) => l.nativeElement);
 
-    if (prefersReducedMotion()) return;
+    if (prefersReducedMotion() || !h2 || !lead || linkEls.length === 0) return;
 
     gsap.set([h2, lead], { opacity: 0, y: 28 });
     gsap.set(linkEls, { opacity: 0, scale: 0.82, y: 18 });

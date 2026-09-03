@@ -1,5 +1,5 @@
 <section id="projects">
-  <h2><mat-icon aria-hidden="true">terminal</mat-icon>{{ t().labs.title }}</h2>
+  <h2 #titleHeading><mat-icon aria-hidden="true">terminal</mat-icon>{{ t().labs.title }}</h2>
 
   @let cw = cwState();
   @if (cw.status === 'loading') {
@@ -12,7 +12,7 @@
       <span class="cw-state-text">{{ t().labs.codewarsError }}</span>
     </div>
   } @else if (cw.data; as cwData) {
-    <div class="cw-card">
+    <div #cwCard class="cw-card">
       <div class="cw-left">
         <span class="cw-rank" [attr.data-rank-color]="cwData.rankColorName">
           {{ cwData.rank }}
@@ -71,7 +71,7 @@
   } @else {
     <div class="grid">
       @for (repo of repos.data; track repo.url) {
-        <mat-card>
+        <mat-card #repoCard>
           <mat-card-header>
             <mat-card-title>{{ repo.title }}</mat-card-title>
             @if (repo.stars > 0) {
