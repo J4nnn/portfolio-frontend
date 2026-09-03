@@ -75,32 +75,6 @@ module.exports = tseslint.config(
     extends: [eslint.configs.recommended, ...tseslint.configs.recommended],
   },
   {
-    // TEMPORARY, file-scoped override: another agent is actively editing
-    // projects.ts in this same wave, so it's off limits for this task (see
-    // PROPOSED_IMPROVEMENTS.md #21). It has 5 genuine, real findings from
-    // the same rules this config enables elsewhere — reported to the
-    // coordinator rather than fixed here:
-    //   67:21, 81:21  no-unnecessary-type-assertion (`as ReposState` /
-    //                 `as CodewarsState` on object literals that already
-    //                 satisfy the type)
-    //   99:47         no-unsafe-return (`viewChildren('repoCard', { read:
-    //                 ElementRef })` has no generic, so `.nativeElement` is
-    //                 `any`)
-    //   129:11, 136:32 no-unsafe-assignment / no-unsafe-argument (same
-    //                 `inject(ElementRef<HTMLElement>)` typing gap fixed in
-    //                 about/hero/contact/skills/navbar/blog-post this task —
-    //                 swapping to `inject<ElementRef<HTMLElement>>(ElementRef)`
-    //                 there resolves it here too, once this file is free).
-    // Remove this block once projects.ts picks up that same fix.
-    files: ['src/app/features/projects/projects.ts'],
-    rules: {
-      '@typescript-eslint/no-unnecessary-type-assertion': 'off',
-      '@typescript-eslint/no-unsafe-return': 'off',
-      '@typescript-eslint/no-unsafe-assignment': 'off',
-      '@typescript-eslint/no-unsafe-argument': 'off',
-    },
-  },
-  {
     files: ['**/*.html'],
     extends: [...angular.configs.templateRecommended, ...angular.configs.templateAccessibility],
     rules: {},

@@ -50,7 +50,7 @@ interface CodewarsState {
 export class Projects implements AfterViewInit, OnDestroy {
   private readonly github = inject(GithubService);
   private readonly codewars = inject(CodewarsService);
-  private readonly el = inject(ElementRef<HTMLElement>);
+  private readonly el = inject<ElementRef<HTMLElement>>(ElementRef);
   readonly t = inject(I18nService).t;
   // External APIs are fetched in the browser only — prerendering must not
   // depend on GitHub/Codewars availability at build time.
@@ -64,7 +64,7 @@ export class Projects implements AfterViewInit, OnDestroy {
           catchError(() => of({ status: 'error', data: [] } as ReposState)),
         )
       : of({ status: 'loading', data: [] } as ReposState),
-    { initialValue: { status: 'loading', data: [] } as ReposState },
+    { initialValue: { status: 'loading', data: [] } },
   );
 
   protected readonly cwState = toSignal(
@@ -78,12 +78,14 @@ export class Projects implements AfterViewInit, OnDestroy {
           }),
         )
       : of({ status: 'loading', data: null } as CodewarsState),
-    { initialValue: { status: 'loading', data: null } as CodewarsState },
+    { initialValue: { status: 'loading', data: null } },
   );
 
   private readonly h2Ref = viewChild<ElementRef<HTMLElement>>('titleHeading');
   private readonly cwCardRef = viewChild<ElementRef<HTMLElement>>('cwCard');
-  private readonly repoCardsRef = viewChildren('repoCard', { read: ElementRef });
+  private readonly repoCardsRef = viewChildren<unknown, ElementRef<HTMLElement>>('repoCard', {
+    read: ElementRef,
+  });
 
   private ctx: gsap.Context | null = null;
   private reposAnimated = false;
