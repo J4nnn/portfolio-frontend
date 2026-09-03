@@ -9,6 +9,7 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "generate:seo": "bun scripts/generate-seo-files.ts",
+    "check:icons": "bun scripts/check-icons.ts",
     "format": "prettier --write \"src/**/*.{ts,html,scss}\"",
     "format:check": "prettier --check \"src/**/*.{ts,html,scss}\"",
     "prepare": "husky"

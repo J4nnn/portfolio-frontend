@@ -24,5 +24,8 @@ jobs:
       - name: Run tests
         run: bun run test
 
+      - name: Check icon subset
+        run: bun run check:icons
+
       - name: Build
         run: bun run build
