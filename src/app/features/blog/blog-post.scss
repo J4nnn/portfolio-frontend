@@ -35,20 +35,135 @@ header {
   line-height: 1.7;
 }
 
-.content :is(h2, h3) {
-  margin-top: 1.6rem;
-  font-family: 'Crimson Pro', serif;
+// The markdown body is injected via [innerHTML] (see blog-post.html), so none
+// of its nodes ever receive Angular's emulated-encapsulation _ngcontent
+// attribute — plain `.content pre` etc. would compile to `.content pre[_ngcontent-xxx]`
+// and never match. `::ng-deep` drops the attribute from everything after it
+// while `:host` still scopes the whole rule to this component, so the
+// styling reaches the dynamic content without leaking onto other pages.
+:host ::ng-deep .content {
+  :is(h2, h3) {
+    margin-top: 1.6rem;
+    font-family: 'Crimson Pro', serif;
+  }
+
+  :is(code, pre) {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  pre {
+    overflow-x: auto;
+    padding: 0.8rem;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--mat-sys-surface-container) 86%, transparent);
+
+    code {
+      color: var(--mat-sys-on-surface);
+    }
+  }
+
+  // Syntax-highlighting token colors for the <span class="hljs-*"> markup
+  // BlogService's renderMarkdown() produces (see highlight.js/marked-highlight
+  // wiring there). Copied in as literal values (GitHub Light) rather than
+  // importing a highlight.js theme stylesheet, as custom properties so the
+  // dark-theme pass below only has to redeclare the palette, not every rule.
+  --hljs-comment: #6a737d;
+  --hljs-keyword: #d73a49;
+  --hljs-constant: #005cc5;
+  --hljs-string: #032f62;
+  --hljs-entity: #6f42c1;
+  --hljs-tag: #22863a;
+  --hljs-symbol: #e36209;
+  --hljs-deletion-bg: #ffeef0;
+  --hljs-addition-bg: #f0fff4;
+
+  .hljs-comment,
+  .hljs-quote,
+  .hljs-meta {
+    color: var(--hljs-comment);
+  }
+
+  .hljs-comment,
+  .hljs-quote,
+  .hljs-emphasis {
+    font-style: italic;
+  }
+
+  .hljs-keyword,
+  .hljs-selector-tag,
+  .hljs-subst,
+  .hljs-type,
+  .hljs-class .hljs-title {
+    color: var(--hljs-keyword);
+  }
+
+  .hljs-number,
+  .hljs-literal,
+  .hljs-variable,
+  .hljs-template-variable,
+  .hljs-tag .hljs-attr,
+  .hljs-built_in,
+  .hljs-builtin-name {
+    color: var(--hljs-constant);
+  }
+
+  .hljs-string,
+  .hljs-doctag,
+  .hljs-regexp,
+  .hljs-link {
+    color: var(--hljs-string);
+  }
+
+  .hljs-title,
+  .hljs-section,
+  .hljs-selector-id {
+    color: var(--hljs-entity);
+  }
+
+  .hljs-tag,
+  .hljs-name,
+  .hljs-attribute {
+    color: var(--hljs-tag);
+  }
+
+  .hljs-symbol,
+  .hljs-bullet {
+    color: var(--hljs-symbol);
+  }
+
+  .hljs-strong {
+    font-weight: 700;
+  }
+
+  .hljs-deletion {
+    background: var(--hljs-deletion-bg);
+  }
+
+  .hljs-addition {
+    background: var(--hljs-addition-bg);
+  }
 }
 
-.content :is(code, pre) {
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-}
+// GitHub Dark token colors, mirroring the light palette above.
+:host-context([data-theme='dark']) ::ng-deep .content,
+[data-theme='dark'] :host ::ng-deep .content {
+  --hljs-comment: #8b949e;
+  --hljs-keyword: #ff7b72;
+  --hljs-constant: #79c0ff;
+  --hljs-string: #a5d6ff;
+  --hljs-entity: #d2a8ff;
+  --hljs-tag: #7ee787;
+  --hljs-symbol: #ffa657;
+  --hljs-deletion-bg: #67060c;
+  --hljs-addition-bg: #033a16;
 
-.content pre {
-  overflow-x: auto;
-  padding: 0.8rem;
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--mat-sys-surface-container) 86%, transparent);
+  .hljs-deletion {
+    color: #ffdcd7;
+  }
+
+  .hljs-addition {
+    color: #aff5b4;
+  }
 }
 
 .post-nav {

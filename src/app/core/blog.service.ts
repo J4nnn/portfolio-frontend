@@ -1,10 +1,57 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { marked } from 'marked';
+import { markedHighlight } from 'marked-highlight';
 import DOMPurify from 'dompurify';
+import hljs from 'highlight.js/lib/core';
+import bash from 'highlight.js/lib/languages/bash';
+import cpp from 'highlight.js/lib/languages/cpp';
+import css from 'highlight.js/lib/languages/css';
+import javascript from 'highlight.js/lib/languages/javascript';
+import json from 'highlight.js/lib/languages/json';
+import python from 'highlight.js/lib/languages/python';
+import scss from 'highlight.js/lib/languages/scss';
+import typescript from 'highlight.js/lib/languages/typescript';
+import xml from 'highlight.js/lib/languages/xml';
 import { Observable, of } from 'rxjs';
 import { map, shareReplay, switchMap } from 'rxjs/operators';
 import { AppLang } from './translations';
+
+// Only the languages this blog actually fences code in — importing the full
+// highlight.js bundle (~1MB) instead of registering languages individually
+// against the `core` build would blow up the initial chunk for a feature
+// that only matters once a blog post is opened.
+hljs.registerLanguage('typescript', typescript); // + ts, tsx, mts, cts aliases
+hljs.registerLanguage('javascript', javascript); // + js, jsx, mjs, cjs aliases
+hljs.registerLanguage('bash', bash); // + sh, zsh aliases
+hljs.registerLanguage('cpp', cpp); // + cc, c++, h++, ... aliases
+hljs.registerLanguage('python', python); // + py aliases
+hljs.registerLanguage('xml', xml); // + html, svg, ... aliases (covers HTML)
+hljs.registerLanguage('scss', scss);
+hljs.registerLanguage('css', css);
+hljs.registerLanguage('json', json); // + jsonc, json5 aliases
+
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+// Registered once at module scope — calling marked.use() per render would
+// stack a duplicate extension on every call.
+marked.use(
+  markedHighlight({
+    highlight(code, lang) {
+      // Unregistered/absent language (or a typo in the fence info string)
+      // falls back to escaped plaintext instead of throwing.
+      if (!lang || !hljs.getLanguage(lang)) return escapeHtml(code);
+      return hljs.highlight(code, { language: lang, ignoreIllegals: true }).value;
+    },
+  }),
+);
 
 export interface BlogPostMeta {
   slug: string;

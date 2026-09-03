@@ -61,5 +61,29 @@ describe('BlogService', () => {
       ).renderMarkdown('safe <script>alert(1)</script>');
       expect(html).not.toContain('<script');
     });
+
+    it('highlights a fenced ts code block with hljs classes', () => {
+      const html = (
+        service as unknown as { renderMarkdown: (md: string) => string }
+      ).renderMarkdown('```ts\nconst x = 1;\n```');
+      expect(html).toContain('class="language-ts"');
+      expect(html).toContain('class="hljs-keyword"');
+      expect(html).toContain('class="hljs-number"');
+    });
+
+    it('falls back to escaped plaintext for an unknown fence language, without throwing', () => {
+      const html = (
+        service as unknown as { renderMarkdown: (md: string) => string }
+      ).renderMarkdown('```not-a-real-language\n<tag>\n```');
+      expect(html).toContain('&lt;tag&gt;');
+      expect(html).not.toContain('<tag>');
+    });
+
+    it('sanitizes <script> tags inside a highlighted code block', () => {
+      const html = (
+        service as unknown as { renderMarkdown: (md: string) => string }
+      ).renderMarkdown('```ts\nconst s = "<script>alert(1)</script>";\n```');
+      expect(html).not.toContain('<script>alert');
+    });
   });
 });
