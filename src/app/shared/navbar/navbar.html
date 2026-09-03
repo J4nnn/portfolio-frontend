@@ -5,13 +5,45 @@
   </a>
   <span class="spacer"></span>
   <nav aria-label="Primary">
-    <a class="nav-link" mat-button routerLink="/" fragment="about">{{ t().navbar.about }}</a>
-    <a class="nav-link" mat-button routerLink="/" fragment="skills">{{ t().navbar.skills }}</a>
-    <a class="nav-link" mat-button routerLink="/" fragment="projects">{{ t().navbar.labs }}</a>
+    <a
+      class="nav-link"
+      mat-button
+      routerLink="/"
+      fragment="about"
+      [class.active-link]="isSectionActive('about')"
+      [attr.aria-current]="isSectionActive('about') ? 'location' : null"
+      >{{ t().navbar.about }}</a
+    >
+    <a
+      class="nav-link"
+      mat-button
+      routerLink="/"
+      fragment="skills"
+      [class.active-link]="isSectionActive('skills')"
+      [attr.aria-current]="isSectionActive('skills') ? 'location' : null"
+      >{{ t().navbar.skills }}</a
+    >
+    <a
+      class="nav-link"
+      mat-button
+      routerLink="/"
+      fragment="projects"
+      [class.active-link]="isSectionActive('projects')"
+      [attr.aria-current]="isSectionActive('projects') ? 'location' : null"
+      >{{ t().navbar.labs }}</a
+    >
     <a class="nav-link" mat-button routerLink="/blog" routerLinkActive="active-link">{{
       t().navbar.blog
     }}</a>
-    <a class="nav-link" mat-button routerLink="/" fragment="contact">{{ t().navbar.contact }}</a>
+    <a
+      class="nav-link"
+      mat-button
+      routerLink="/"
+      fragment="contact"
+      [class.active-link]="isSectionActive('contact')"
+      [attr.aria-current]="isSectionActive('contact') ? 'location' : null"
+      >{{ t().navbar.contact }}</a
+    >
     <a
       class="blog-mobile-link"
       mat-icon-button
