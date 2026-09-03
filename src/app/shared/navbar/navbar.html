@@ -32,7 +32,9 @@
     <button
       mat-icon-button
       (click)="theme.toggle()"
-      [attr.aria-label]="theme.isDark() ? 'Switch to light mode' : 'Switch to dark mode'"
+      [attr.aria-label]="
+        theme.isDark() ? t().navbar.switchToLightMode : t().navbar.switchToDarkMode
+      "
     >
       <mat-icon>{{ theme.isDark() ? 'light_mode' : 'dark_mode' }}</mat-icon>
     </button>

@@ -9,6 +9,8 @@ export interface Translations {
     blog: string;
     contact: string;
     toggleLanguage: string;
+    switchToLightMode: string;
+    switchToDarkMode: string;
   };
   hero: {
     greeting: string;
@@ -66,6 +68,9 @@ export interface Translations {
   footer: {
     builtWith: string;
   };
+  routeTransition: {
+    loading: string;
+  };
 }
 
 export type AppLang = 'en' | 'es';
@@ -80,6 +85,8 @@ export const translations: Record<AppLang, Translations> = {
       blog: 'Blog',
       contact: 'Contact',
       toggleLanguage: 'Switch to Spanish',
+      switchToLightMode: 'Switch to light mode',
+      switchToDarkMode: 'Switch to dark mode',
     },
     hero: {
       greeting: "Hi, I'm",
@@ -138,6 +145,9 @@ export const translations: Record<AppLang, Translations> = {
     footer: {
       builtWith: 'Built with Angular',
     },
+    routeTransition: {
+      loading: 'Loading page',
+    },
   },
   es: {
     nav: { home: 'Inicio' },
@@ -148,21 +158,21 @@ export const translations: Record<AppLang, Translations> = {
       blog: 'Blog',
       contact: 'Contacto',
       toggleLanguage: 'Cambiar a inglés',
+      switchToLightMode: 'Cambiar a modo claro',
+      switchToDarkMode: 'Cambiar a modo oscuro',
     },
     hero: {
       greeting: 'Hola, soy',
       username: '@J4nn',
-      // TODO(es): pending Spanish — English placeholder.
       subtitle:
-        'Computer Science student at UIS, working close to the seam between systems and the web.',
+        'Estudiante de Ciencias de la Computación en la UIS, trabajando cerca del punto de encuentro entre los sistemas y la web.',
       viewWork: 'Ver mi trabajo',
       contactMe: 'Contáctame',
     },
     about: {
       title: 'Sobre mí',
-      // TODO(es): pending Spanish — English placeholders.
-      p1: "I'm a Computer Science student at UIS in Bucaramanga, graduating in 2027. I'm doing my thesis with the CALUMET research group: designing the Drive module for COMA, their academic community platform. It's the consumer-facing layer over an existing file-storage module — uploads, browsing, roles and permissions — one piece of a larger rebuild replacing a legacy JSP system with a modular monolith. It is in the design phase: problem statement and architecture, not implementation yet.",
-      p2: 'Alongside the degree I work part-time as a frontend developer and QA assistant. I like understanding the layers I build on — my C++ always spells out std:: because I want to know where every name comes from. Daily driver: Fedora.',
+      p1: 'Soy estudiante de Ciencias de la Computación en la UIS, en Bucaramanga, y me gradúo en 2027. Estoy haciendo mi tesis con el grupo de investigación CALUMET: diseñando el módulo Drive para COMA, su plataforma de comunidad académica. Es la capa orientada al usuario sobre un módulo de almacenamiento de archivos ya existente — subida, exploración, roles y permisos —, una pieza de una reconstrucción más grande que reemplaza un sistema legado en JSP por un monolito modular. Está en fase de diseño: planteamiento del problema y arquitectura, todavía sin implementación.',
+      p2: 'Además de la carrera, trabajo medio tiempo como desarrollador frontend y asistente de QA. Me gusta entender las capas sobre las que construyo — en mi C++ siempre escribo std:: de forma explícita porque quiero saber de dónde viene cada nombre. Sistema operativo de cabecera: Fedora.',
     },
     skills: {
       title: 'Skills',
@@ -187,8 +197,7 @@ export const translations: Record<AppLang, Translations> = {
     },
     contact: {
       title: 'Contacto',
-      // TODO(es): pending Spanish — English placeholder.
-      lead: 'Open to internships and new opportunities. No forms, no funnels — an email works fine.',
+      lead: 'Abierto a pasantías y nuevas oportunidades. Sin formularios ni rodeos — un correo basta.',
     },
     blog: {
       title: 'Blog',
@@ -208,6 +217,9 @@ export const translations: Record<AppLang, Translations> = {
     },
     footer: {
       builtWith: 'Hecho con Angular',
+    },
+    routeTransition: {
+      loading: 'Cargando página',
     },
   },
 };
