@@ -44,6 +44,7 @@ export interface Translations {
     codewarsAttempted: string;
     codewarsLanguages: string;
     codewarsProfile: string;
+    fallbackNotice: string;
   };
   contact: {
     title: string;
@@ -128,6 +129,7 @@ export const translations: Record<AppLang, Translations> = {
       codewarsAttempted: 'Attempted',
       codewarsLanguages: 'Languages',
       codewarsProfile: 'View profile',
+      fallbackNotice: 'Showing a curated selection while live data is unavailable.',
     },
     contact: {
       title: 'Contact',
@@ -208,6 +210,8 @@ export const translations: Record<AppLang, Translations> = {
       codewarsAttempted: 'Intentados',
       codewarsLanguages: 'Lenguajes',
       codewarsProfile: 'Ver perfil',
+      fallbackNotice:
+        'Mostrando una selección destacada mientras los datos en vivo no están disponibles.',
     },
     contact: {
       title: 'Contacto',

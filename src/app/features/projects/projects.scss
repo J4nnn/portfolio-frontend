@@ -24,6 +24,13 @@ h2 {
   }
 }
 
+.fallback-note {
+  font-size: 0.875rem;
+  color: var(--mat-sys-on-surface-variant);
+  margin: -1.75rem 0 2rem;
+  line-height: 1.4;
+}
+
 .cw-card {
   display: flex;
   align-items: center;

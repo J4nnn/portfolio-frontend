@@ -25,12 +25,12 @@ import gsap from 'gsap';
 import { catchError, map, of, startWith } from 'rxjs';
 
 interface ReposState {
-  status: 'loading' | 'ready' | 'error';
+  status: 'loading' | 'ready' | 'fallback' | 'error';
   data: GithubRepo[];
 }
 
 interface CodewarsState {
-  status: 'loading' | 'ready' | 'error';
+  status: 'loading' | 'ready' | 'fallback' | 'error';
   data: CodewarsStats | null;
 }
 
@@ -58,8 +58,8 @@ export class Projects implements AfterViewInit, OnDestroy {
 
   protected readonly reposState = toSignal(
     this.isBrowser
-      ? this.github.getRepos().pipe(
-          map((data): ReposState => ({ status: 'ready', data })),
+      ? this.github.getReposResult().pipe(
+          map((res): ReposState => ({ status: res.status, data: res.data })),
           startWith({ status: 'loading', data: [] } as ReposState),
           catchError(() => of({ status: 'error', data: [] } as ReposState)),
         )
@@ -69,8 +69,8 @@ export class Projects implements AfterViewInit, OnDestroy {
 
   protected readonly cwState = toSignal(
     this.isBrowser
-      ? this.codewars.getStats().pipe(
-          map((data): CodewarsState => ({ status: 'ready', data })),
+      ? this.codewars.getStatsResult().pipe(
+          map((res): CodewarsState => ({ status: res.status, data: res.data })),
           startWith({ status: 'loading', data: null } as CodewarsState),
           catchError((err) => {
             console.error('Codewars error:', err);
@@ -83,7 +83,7 @@ export class Projects implements AfterViewInit, OnDestroy {
 
   private readonly h2Ref = viewChild<ElementRef<HTMLElement>>('titleHeading');
   private readonly cwCardRef = viewChild<ElementRef<HTMLElement>>('cwCard');
-  private readonly repoCardsRef = viewChildren<ElementRef<HTMLElement>>('repoCard');
+  private readonly repoCardsRef = viewChildren('repoCard', { read: ElementRef });
 
   private ctx: gsap.Context | null = null;
   private reposAnimated = false;
@@ -93,7 +93,7 @@ export class Projects implements AfterViewInit, OnDestroy {
     afterRenderEffect(() => {
       const state = this.reposState();
       if (this.reposAnimated) return;
-      if (state.status === 'ready' && state.data.length > 0) {
+      if ((state.status === 'ready' || state.status === 'fallback') && state.data.length > 0) {
         const cardElements = this.repoCardsRef();
         if (cardElements.length === 0) return;
         const cards = cardElements.map((c) => c.nativeElement);
@@ -114,7 +114,7 @@ export class Projects implements AfterViewInit, OnDestroy {
     afterRenderEffect(() => {
       const state = this.cwState();
       if (this.cwAnimated) return;
-      if (state.status === 'ready' && state.data) {
+      if ((state.status === 'ready' || state.status === 'fallback') && state.data) {
         const card = this.cwCardRef()?.nativeElement;
         if (!card) return;
         if (!prefersReducedMotion()) {
