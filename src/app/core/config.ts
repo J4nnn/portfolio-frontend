@@ -19,6 +19,74 @@ export const SITE_CONFIG = {
 export const ARTICLE_JSONLD_ID = 'article-jsonld';
 
 /**
+ * Curated fallback shown by GithubService when the GitHub API is rate-limited or
+ * unreachable (anonymous requests are capped at 60/hour per IP — easily exhausted on a
+ * shared campus or office wifi). These are real, non-fork repositories — verified against
+ * `https://api.github.com/users/${SITE_CONFIG.githubUsername}/repos?sort=updated` — kept
+ * roughly in sync by hand rather than invented. Update manually if it goes stale.
+ */
+export const FALLBACK_REPOS: Array<{
+  title: string;
+  description: string;
+  tags: string[];
+  url: string;
+  stars: number;
+}> = [
+  {
+    title: 'watchListTracker',
+    description: 'A simple anime/manga progress tracker to practice',
+    tags: ['HTML', 'angular', 'angular-material', 'anime', 'material-design'],
+    url: `${SITE_CONFIG.githubUrl}/watchListTracker`,
+    stars: 0,
+  },
+  {
+    title: 'CoffeeMasters',
+    description: 'My first Android App,',
+    tags: ['Kotlin'],
+    url: `${SITE_CONFIG.githubUrl}/CoffeeMasters`,
+    stars: 1,
+  },
+  {
+    title: 'Proyecto Automatas',
+    description: 'Un identificador de Spam en correos electrónicos usando autómatas finitos',
+    tags: ['Jupyter Notebook'],
+    url: `${SITE_CONFIG.githubUrl}/Proyecto-Automatas`,
+    stars: 1,
+  },
+  {
+    title: 'parallel_programming',
+    description: "In this repo I'll be tracking what I do in my parallel programming course.",
+    tags: ['C++'],
+    url: `${SITE_CONFIG.githubUrl}/parallel_programming`,
+    stars: 0,
+  },
+  {
+    title: 'Dotfiles',
+    description: 'My dotfiles',
+    tags: ['Python'],
+    url: `${SITE_CONFIG.githubUrl}/Dotfiles`,
+    stars: 0,
+  },
+];
+
+/**
+ * Curated fallback shown by CodewarsService under the same rate-limit/network conditions
+ * as {@link FALLBACK_REPOS}. Verified against
+ * `https://www.codewars.com/api/v1/users/${SITE_CONFIG.codewarsUsername}`; update manually
+ * if it goes stale.
+ */
+export const FALLBACK_CODEWARS_STATS = {
+  username: SITE_CONFIG.codewarsUsername,
+  honor: 14,
+  rank: '8 kyu',
+  rankColorName: 'white',
+  completed: 3,
+  attempted: 3,
+  languages: ['typescript'],
+  profileUrl: `https://www.codewars.com/users/${SITE_CONFIG.codewarsUsername}`,
+};
+
+/**
  * Strips the hash/query and any trailing slashes from `path` and returns an absolute,
  * canonical URL under `SITE_CONFIG.siteUrl`. The root path always canonicalizes to '/'.
  */
