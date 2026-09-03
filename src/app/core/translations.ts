@@ -60,6 +60,9 @@ export interface Translations {
     notFound: string;
     publishedOn: string;
     minutesToRead: string;
+    postNavigation: string;
+    previousPost: string;
+    nextPost: string;
   };
   notFound: {
     title: string;
@@ -70,6 +73,10 @@ export interface Translations {
   };
   routeTransition: {
     loading: string;
+  };
+  a11y: {
+    skipToContent: string;
+    opensInNewTab: string;
   };
 }
 
@@ -137,6 +144,9 @@ export const translations: Record<AppLang, Translations> = {
       notFound: 'Post not found.',
       publishedOn: 'Published on',
       minutesToRead: 'min read',
+      postNavigation: 'Post navigation',
+      previousPost: 'Previous post',
+      nextPost: 'Next post',
     },
     notFound: {
       title: 'Page not found',
@@ -147,6 +157,10 @@ export const translations: Record<AppLang, Translations> = {
     },
     routeTransition: {
       loading: 'Loading page',
+    },
+    a11y: {
+      skipToContent: 'Skip to main content',
+      opensInNewTab: '(opens in a new tab)',
     },
   },
   es: {
@@ -210,6 +224,9 @@ export const translations: Record<AppLang, Translations> = {
       notFound: 'No se encontró el artículo.',
       publishedOn: 'Publicado el',
       minutesToRead: 'min de lectura',
+      postNavigation: 'Navegación de artículos',
+      previousPost: 'Artículo anterior',
+      nextPost: 'Artículo siguiente',
     },
     notFound: {
       title: 'Página no encontrada',
@@ -220,6 +237,10 @@ export const translations: Record<AppLang, Translations> = {
     },
     routeTransition: {
       loading: 'Cargando página',
+    },
+    a11y: {
+      skipToContent: 'Saltar al contenido principal',
+      opensInNewTab: '(se abre en una nueva pestaña)',
     },
   },
 };

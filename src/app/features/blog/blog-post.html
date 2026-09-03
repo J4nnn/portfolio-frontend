@@ -53,20 +53,28 @@
       </article>
 
       @if (vm.prev || vm.next) {
-        <nav class="post-nav" aria-label="Post navigation">
+        <nav class="post-nav" [attr.aria-label]="t().blog.postNavigation">
           <div>
             @if (vm.prev) {
-              <a mat-button [routerLink]="['/blog', vm.prev.slug]">
-                <mat-icon iconPositionStart>arrow_back</mat-icon>
+              <a
+                mat-button
+                [routerLink]="['/blog', vm.prev.slug]"
+                [attr.aria-label]="t().blog.previousPost + ': ' + vm.prev.title"
+              >
+                <mat-icon iconPositionStart aria-hidden="true">arrow_back</mat-icon>
                 {{ vm.prev.title }}
               </a>
             }
           </div>
           <div>
             @if (vm.next) {
-              <a mat-button [routerLink]="['/blog', vm.next.slug]">
+              <a
+                mat-button
+                [routerLink]="['/blog', vm.next.slug]"
+                [attr.aria-label]="t().blog.nextPost + ': ' + vm.next.title"
+              >
                 {{ vm.next.title }}
-                <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+                <mat-icon iconPositionEnd aria-hidden="true">arrow_forward</mat-icon>
               </a>
             }
           </div>

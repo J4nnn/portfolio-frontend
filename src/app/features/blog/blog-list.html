@@ -6,8 +6,9 @@
 
   @if (vm$ | async; as vm) {
     @if (vm.status === 'loading') {
-      <div class="state-center">
-        <mat-spinner diameter="38" />
+      <div class="state-center" role="status" aria-live="polite">
+        <mat-spinner diameter="38" [attr.aria-label]="t().blog.loading" />
+        <span class="sr-only">{{ t().blog.loading }}</span>
       </div>
     } @else if (vm.status === 'error') {
       <div class="state-center">

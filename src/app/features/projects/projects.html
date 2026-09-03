@@ -47,6 +47,7 @@
       >
         {{ t().labs.codewarsProfile }}
         <mat-icon iconPositionEnd aria-hidden="true">open_in_new</mat-icon>
+        <span class="sr-only">{{ t().a11y.opensInNewTab }}</span>
       </a>
     </div>
   }
@@ -93,6 +94,7 @@
             <a mat-button [href]="repo.url" target="_blank" rel="noopener noreferrer">
               {{ t().labs.viewOnGithub }}
               <mat-icon iconPositionEnd aria-hidden="true">open_in_new</mat-icon>
+              <span class="sr-only">{{ t().a11y.opensInNewTab }}</span>
             </a>
           </mat-card-actions>
         </mat-card>

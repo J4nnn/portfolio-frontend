@@ -7,6 +7,7 @@ import { Navbar } from './shared/navbar/navbar';
 import { Footer } from './shared/footer/footer';
 import { RouteTransition } from './shared/route-transition/route-transition';
 import { ARTICLE_JSONLD_ID, SITE_CONFIG, toCanonicalUrl } from './core/config';
+import { I18nService } from './core/i18n.service';
 
 @Component({
   selector: 'app-root',
@@ -16,6 +17,8 @@ import { ARTICLE_JSONLD_ID, SITE_CONFIG, toCanonicalUrl } from './core/config';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App {
+  readonly t = inject(I18nService).t;
+
   constructor() {
     const meta = inject(Meta);
     const document = inject(DOCUMENT);
