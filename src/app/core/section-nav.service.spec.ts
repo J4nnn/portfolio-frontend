@@ -34,6 +34,8 @@ describe('SectionNavService', () => {
       expect(svc.activeId()).toBe('hero');
       svc.activeIndex.set(1);
       expect(svc.activeId()).toBe('about');
+      svc.activeIndex.set(2);
+      expect(svc.activeId()).toBe('experience');
     });
   });
 

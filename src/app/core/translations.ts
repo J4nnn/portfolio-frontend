@@ -4,6 +4,7 @@ export interface Translations {
   };
   navbar: {
     about: string;
+    experience: string;
     skills: string;
     labs: string;
     blog: string;
@@ -23,6 +24,11 @@ export interface Translations {
     title: string;
     p1: string;
     p2: string;
+  };
+  experience: {
+    title: string;
+    subtitle: string;
+    present: string;
   };
   skills: {
     title: string;
@@ -88,6 +94,7 @@ export const translations: Record<AppLang, Translations> = {
     nav: { home: 'Home' },
     navbar: {
       about: 'About',
+      experience: 'Experience',
       skills: 'Skills',
       labs: 'Labs',
       blog: 'Blog',
@@ -108,6 +115,11 @@ export const translations: Record<AppLang, Translations> = {
       title: 'About',
       p1: "I'm a Computer Science student at UIS in Bucaramanga, graduating in 2027. I'm doing my thesis with the CALUMET research group: designing the Drive module for COMA, their academic community platform. It's the consumer-facing layer over an existing file-storage module — uploads, browsing, roles and permissions — one piece of a larger rebuild replacing a legacy JSP system with a modular monolith. It is in the design phase: problem statement and architecture, not implementation yet.",
       p2: 'Alongside the degree I work part-time as a frontend developer and QA assistant. I like understanding the layers I build on — my C++ always spells out std:: because I want to know where every name comes from. Daily driver: Fedora.',
+    },
+    experience: {
+      title: 'Experience',
+      subtitle: 'My journey through software engineering, research projects, and academia.',
+      present: 'Present',
     },
     skills: {
       title: 'Skills',
@@ -169,6 +181,7 @@ export const translations: Record<AppLang, Translations> = {
     nav: { home: 'Inicio' },
     navbar: {
       about: 'Sobre mí',
+      experience: 'Experiencia',
       skills: 'Skills',
       labs: 'Labs',
       blog: 'Blog',
@@ -189,6 +202,11 @@ export const translations: Record<AppLang, Translations> = {
       title: 'Sobre mí',
       p1: 'Soy estudiante de Ciencias de la Computación en la UIS, en Bucaramanga, y me gradúo en 2027. Estoy haciendo mi tesis con el grupo de investigación CALUMET: diseñando el módulo Drive para COMA, su plataforma de comunidad académica. Es la capa orientada al usuario sobre un módulo de almacenamiento de archivos ya existente — subida, exploración, roles y permisos —, una pieza de una reconstrucción más grande que reemplaza un sistema legado en JSP por un monolito modular. Está en fase de diseño: planteamiento del problema y arquitectura, todavía sin implementación.',
       p2: 'Además de la carrera, trabajo medio tiempo como desarrollador frontend y asistente de QA. Me gusta entender las capas sobre las que construyo — en mi C++ siempre escribo std:: de forma explícita porque quiero saber de dónde viene cada nombre. Sistema operativo de cabecera: Fedora.',
+    },
+    experience: {
+      title: 'Experiencia',
+      subtitle: 'Mi trayectoria en ingeniería de software, proyectos de investigación y academia.',
+      present: 'Presente',
     },
     skills: {
       title: 'Skills',

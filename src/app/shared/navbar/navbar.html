@@ -18,6 +18,15 @@
       class="nav-link"
       mat-button
       routerLink="/"
+      fragment="experience"
+      [class.active-link]="isSectionActive('experience')"
+      [attr.aria-current]="isSectionActive('experience') ? 'location' : null"
+      >{{ t().navbar.experience }}</a
+    >
+    <a
+      class="nav-link"
+      mat-button
+      routerLink="/"
       fragment="skills"
       [class.active-link]="isSectionActive('skills')"
       [attr.aria-current]="isSectionActive('skills') ? 'location' : null"

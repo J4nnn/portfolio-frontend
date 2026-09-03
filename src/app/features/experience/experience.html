@@ -1,0 +1,32 @@
+<section id="experience">
+  <h2 #titleHeading>
+    <mat-icon aria-hidden="true">badge</mat-icon>
+    {{ t().experience.title }}
+  </h2>
+  @if (t().experience.subtitle) {
+    <p #subtitle class="subtitle">{{ t().experience.subtitle }}</p>
+  }
+
+  <ol class="timeline">
+    @for (item of items(); track item.id) {
+      <li #timelineItem class="timeline-item" [class.current]="item.current">
+        <div class="timeline-marker" aria-hidden="true">
+          <span class="timeline-dot"></span>
+          <span class="timeline-line"></span>
+        </div>
+        <div class="timeline-content">
+          <header class="timeline-header">
+            <div class="timeline-title-wrap">
+              <h3 class="timeline-role">{{ item.role }}</h3>
+              <span class="timeline-org">{{ item.org }}</span>
+            </div>
+            <time class="timeline-date" [attr.datetime]="item.start">
+              {{ item.dateRange }}
+            </time>
+          </header>
+          <p class="timeline-description">{{ item.description }}</p>
+        </div>
+      </li>
+    }
+  </ol>
+</section>

@@ -1,7 +1,14 @@
 import { Injectable, PLATFORM_ID, computed, inject, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 
-export const SECTION_IDS = ['hero', 'about', 'skills', 'projects', 'contact'] as const;
+export const SECTION_IDS = [
+  'hero',
+  'about',
+  'experience',
+  'skills',
+  'projects',
+  'contact',
+] as const;
 export type SectionId = (typeof SECTION_IDS)[number];
 
 @Injectable({ providedIn: 'root' })
