@@ -8,7 +8,7 @@ export interface CodewarsStats {
   username: string;
   honor: number;
   rank: string;
-  rankColor: string;
+  rankColorName: string;
   completed: number;
   attempted: number;
   languages: string[];
@@ -25,15 +25,6 @@ interface RawCodewarsUser {
   codeChallenges: { totalAttempted: number; totalCompleted: number };
 }
 
-const RANK_COLORS: Record<string, string> = {
-  white: '#9ca3af',
-  yellow: '#fbbf24',
-  blue: '#60a5fa',
-  purple: '#a78bfa',
-  black: '#e5e7eb',
-  red: '#f87171',
-};
-
 @Injectable({ providedIn: 'root' })
 export class CodewarsService {
   private readonly http = inject(HttpClient);
@@ -45,7 +36,7 @@ export class CodewarsService {
         username: user.username,
         honor: user.honor,
         rank: user.ranks.overall.name,
-        rankColor: RANK_COLORS[user.ranks.overall.color] ?? '#9ca3af',
+        rankColorName: user.ranks.overall?.color ?? 'white',
         completed: user.codeChallenges.totalCompleted,
         attempted: user.codeChallenges.totalAttempted,
         languages: Object.keys(user.ranks.languages).slice(0, 4),

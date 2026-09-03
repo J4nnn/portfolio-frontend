@@ -50,6 +50,69 @@ h2 {
   border-radius: 6px;
   padding: 0.3rem 0.6rem;
   white-space: nowrap;
+
+  &[data-rank-color='white'] {
+    color: #475569;
+    border-color: #475569;
+  }
+
+  &[data-rank-color='yellow'] {
+    color: #854d0e;
+    border-color: #854d0e;
+  }
+
+  &[data-rank-color='blue'] {
+    color: #1d4ed8;
+    border-color: #1d4ed8;
+  }
+
+  &[data-rank-color='purple'] {
+    color: #6d28d9;
+    border-color: #6d28d9;
+  }
+
+  &[data-rank-color='black'] {
+    color: #1f2937;
+    border-color: #1f2937;
+  }
+
+  &[data-rank-color='red'] {
+    color: #b91c1c;
+    border-color: #b91c1c;
+  }
+}
+
+:host-context([data-theme='dark']) .cw-rank,
+[data-theme='dark'] .cw-rank {
+  &[data-rank-color='white'] {
+    color: #9ca3af;
+    border-color: #9ca3af;
+  }
+
+  &[data-rank-color='yellow'] {
+    color: #fbbf24;
+    border-color: #fbbf24;
+  }
+
+  &[data-rank-color='blue'] {
+    color: #60a5fa;
+    border-color: #60a5fa;
+  }
+
+  &[data-rank-color='purple'] {
+    color: #a78bfa;
+    border-color: #a78bfa;
+  }
+
+  &[data-rank-color='black'] {
+    color: #e5e7eb;
+    border-color: #e5e7eb;
+  }
+
+  &[data-rank-color='red'] {
+    color: #f87171;
+    border-color: #f87171;
+  }
 }
 
 .cw-identity {

@@ -14,11 +14,7 @@
   } @else if (cw.data; as cwData) {
     <div class="cw-card">
       <div class="cw-left">
-        <span
-          class="cw-rank"
-          [style.color]="cwData.rankColor"
-          [style.border-color]="cwData.rankColor"
-        >
+        <span class="cw-rank" [attr.data-rank-color]="cwData.rankColorName">
           {{ cwData.rank }}
         </span>
         <div class="cw-identity">
