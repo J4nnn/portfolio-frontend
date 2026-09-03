@@ -121,7 +121,9 @@ describe('Experience', () => {
   });
 
   it('skips animation and leaves content visible when prefersReducedMotion is true', () => {
-    const originalMatchMedia = (query: string) => window.matchMedia(query);
+    // Save the real function, not a wrapper that re-reads window.matchMedia — restoring such a
+    // wrapper makes it call itself and any later matchMedia() recurses until the stack blows.
+    const originalMatchMedia = window.matchMedia.bind(window);
     try {
       window.matchMedia = (query: string) => ({
         matches: query.includes('prefers-reduced-motion'),
