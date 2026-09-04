@@ -1,67 +1,99 @@
 <mat-toolbar>
-  <a class="brand" mat-button routerLink="/" fragment="hero">
-    <mat-icon>asterisk</mat-icon>
-    J4nn
-  </a>
+  @if (isBlog()) {
+    <a class="brand" mat-button [href]="sectionHref('hero')">
+      <mat-icon>asterisk</mat-icon>
+      J4nn
+    </a>
+  } @else {
+    <a class="brand" mat-button routerLink="/" fragment="hero">
+      <mat-icon>asterisk</mat-icon>
+      J4nn
+    </a>
+  }
   <span class="spacer"></span>
   <nav aria-label="Primary">
-    <a
-      class="nav-link"
-      mat-button
-      routerLink="/"
-      fragment="about"
-      [class.active-link]="isSectionActive('about')"
-      [attr.aria-current]="isSectionActive('about') ? 'location' : null"
-      >{{ t().navbar.about }}</a
-    >
-    <a
-      class="nav-link"
-      mat-button
-      routerLink="/"
-      fragment="experience"
-      [class.active-link]="isSectionActive('experience')"
-      [attr.aria-current]="isSectionActive('experience') ? 'location' : null"
-      >{{ t().navbar.experience }}</a
-    >
-    <a
-      class="nav-link"
-      mat-button
-      routerLink="/"
-      fragment="skills"
-      [class.active-link]="isSectionActive('skills')"
-      [attr.aria-current]="isSectionActive('skills') ? 'location' : null"
-      >{{ t().navbar.skills }}</a
-    >
-    <a
-      class="nav-link"
-      mat-button
-      routerLink="/"
-      fragment="projects"
-      [class.active-link]="isSectionActive('projects')"
-      [attr.aria-current]="isSectionActive('projects') ? 'location' : null"
-      >{{ t().navbar.labs }}</a
-    >
-    <a class="nav-link" mat-button routerLink="/blog" routerLinkActive="active-link">{{
-      t().navbar.blog
-    }}</a>
-    <a
-      class="nav-link"
-      mat-button
-      routerLink="/"
-      fragment="contact"
-      [class.active-link]="isSectionActive('contact')"
-      [attr.aria-current]="isSectionActive('contact') ? 'location' : null"
-      >{{ t().navbar.contact }}</a
-    >
-    <a
-      class="blog-mobile-link"
-      mat-icon-button
-      routerLink="/blog"
-      routerLinkActive="active-link"
-      [attr.aria-label]="t().navbar.blog"
-    >
-      <mat-icon>article</mat-icon>
-    </a>
+    @if (isBlog()) {
+      <a class="nav-link" mat-button [href]="sectionHref('about')">{{ t().navbar.about }}</a>
+      <a class="nav-link" mat-button [href]="sectionHref('experience')">{{
+        t().navbar.experience
+      }}</a>
+      <a class="nav-link" mat-button [href]="sectionHref('skills')">{{ t().navbar.skills }}</a>
+      <a class="nav-link" mat-button [href]="sectionHref('projects')">{{ t().navbar.labs }}</a>
+      <a
+        class="nav-link"
+        mat-button
+        routerLink="/"
+        routerLinkActive="active-link"
+        [routerLinkActiveOptions]="{ exact: true }"
+        >{{ t().navbar.blog }}</a
+      >
+      <a class="nav-link" mat-button [href]="sectionHref('contact')">{{ t().navbar.contact }}</a>
+      <a
+        class="blog-mobile-link"
+        mat-icon-button
+        routerLink="/"
+        routerLinkActive="active-link"
+        [routerLinkActiveOptions]="{ exact: true }"
+        [attr.aria-label]="t().navbar.blog"
+      >
+        <mat-icon>article</mat-icon>
+      </a>
+    } @else {
+      <a
+        class="nav-link"
+        mat-button
+        routerLink="/"
+        fragment="about"
+        [class.active-link]="isSectionActive('about')"
+        [attr.aria-current]="isSectionActive('about') ? 'location' : null"
+        >{{ t().navbar.about }}</a
+      >
+      <a
+        class="nav-link"
+        mat-button
+        routerLink="/"
+        fragment="experience"
+        [class.active-link]="isSectionActive('experience')"
+        [attr.aria-current]="isSectionActive('experience') ? 'location' : null"
+        >{{ t().navbar.experience }}</a
+      >
+      <a
+        class="nav-link"
+        mat-button
+        routerLink="/"
+        fragment="skills"
+        [class.active-link]="isSectionActive('skills')"
+        [attr.aria-current]="isSectionActive('skills') ? 'location' : null"
+        >{{ t().navbar.skills }}</a
+      >
+      <a
+        class="nav-link"
+        mat-button
+        routerLink="/"
+        fragment="projects"
+        [class.active-link]="isSectionActive('projects')"
+        [attr.aria-current]="isSectionActive('projects') ? 'location' : null"
+        >{{ t().navbar.labs }}</a
+      >
+      <a class="nav-link" mat-button [href]="blogUrl">{{ t().navbar.blog }}</a>
+      <a
+        class="nav-link"
+        mat-button
+        routerLink="/"
+        fragment="contact"
+        [class.active-link]="isSectionActive('contact')"
+        [attr.aria-current]="isSectionActive('contact') ? 'location' : null"
+        >{{ t().navbar.contact }}</a
+      >
+      <a
+        class="blog-mobile-link"
+        mat-icon-button
+        [href]="blogUrl"
+        [attr.aria-label]="t().navbar.blog"
+      >
+        <mat-icon>article</mat-icon>
+      </a>
+    }
     <button
       class="lang-toggle"
       mat-button

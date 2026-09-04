@@ -26,7 +26,7 @@
           <a
             class="post-card"
             [class.featured]="vm.posts.length > 1 && i === 0"
-            [routerLink]="['/blog', post.slug]"
+            [routerLink]="['/', post.slug]"
           >
             <div class="body">
               <span class="meta">{{ post.publishedAt | date: 'longDate' }}</span>

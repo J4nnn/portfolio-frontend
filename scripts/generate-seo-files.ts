@@ -1,6 +1,6 @@
-import { readFileSync, writeFileSync } from 'fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'fs';
 import { join } from 'path';
-import { SITE_CONFIG } from '../src/app/core/config';
+import { SITE_CONFIG, toBlogUrl, toCanonicalUrl } from '../src/app/core/config';
 
 interface BlogPostMeta {
   slug: string;
@@ -14,11 +14,18 @@ interface BlogPostMeta {
 }
 
 const ROOT = join(import.meta.dir, '..');
-const indexPath = join(ROOT, 'public/blog/index.json');
-const sitemapPath = join(ROOT, 'public/sitemap.xml');
-const feedPath = join(ROOT, 'public/feed.xml');
+const blogDir = join(ROOT, 'public/blog');
+const indexPath = join(blogDir, 'index.json');
+const mainSitemapPath = join(ROOT, 'public/sitemap.xml');
+const blogSitemapPath = join(blogDir, 'sitemap.xml');
+const blogFeedPath = join(blogDir, 'feed.xml');
+const blogRobotsPath = join(blogDir, 'robots.txt');
+const staleFeedPath = join(ROOT, 'public/feed.xml');
 
-const BASE_URL = SITE_CONFIG.siteUrl;
+if (!existsSync(blogDir)) {
+  mkdirSync(blogDir, { recursive: true });
+}
+
 const today = new Date().toISOString().split('T')[0];
 
 const posts: BlogPostMeta[] = JSON.parse(readFileSync(indexPath, 'utf-8'));
@@ -27,20 +34,34 @@ const sorted = [...posts].sort(
   (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
 );
 
-// --- sitemap.xml ---
+// --- Main site sitemap.xml ---
 
-const staticUrls = [
+const mainStaticUrls = [
   `  <url>
-    <loc>${BASE_URL}/</loc>
+    <loc>${toCanonicalUrl('/')}</loc>
     <lastmod>${today}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>`,
+];
+
+const mainSitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${mainStaticUrls.join('\n')}
+</urlset>
+`;
+
+writeFileSync(mainSitemapPath, mainSitemap);
+console.log(`Main sitemap generated: ${mainSitemapPath}`);
+
+// --- Blog sitemap.xml ---
+
+const blogStaticUrls = [
   `  <url>
-    <loc>${BASE_URL}/blog</loc>
+    <loc>${toBlogUrl()}</loc>
     <lastmod>${today}</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>1.0</priority>
   </url>`,
 ];
 
@@ -55,39 +76,39 @@ const hreflangLinks = (p: BlogPostMeta): string => {
   return [self, other]
     .map(
       (v) =>
-        `    <xhtml:link rel="alternate" hreflang="${v.lang}" href="${BASE_URL}/blog/${v.slug}" />`,
+        `    <xhtml:link rel="alternate" hreflang="${v.lang}" href="${toBlogUrl(v.slug)}" />`,
     )
     .concat(
-      `    <xhtml:link rel="alternate" hreflang="x-default" href="${BASE_URL}/blog/${self.slug}" />`,
+      `    <xhtml:link rel="alternate" hreflang="x-default" href="${toBlogUrl(self.slug)}" />`,
     )
     .join('\n');
 };
 
-const postUrls = posts.map((p) => {
+const blogPostUrls = posts.map((p) => {
   const links = hreflangLinks(p);
   return `  <url>
-    <loc>${BASE_URL}/blog/${p.slug}</loc>
+    <loc>${toBlogUrl(p.slug)}</loc>
     <lastmod>${p.publishedAt}</lastmod>
     <priority>0.6</priority>${links ? `\n${links}` : ''}
   </url>`;
 });
 
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+const blogSitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${[...staticUrls, ...postUrls].join('\n')}
+${[...blogStaticUrls, ...blogPostUrls].join('\n')}
 </urlset>
 `;
 
-writeFileSync(sitemapPath, sitemap);
-console.log(`Sitemap generated: ${sitemapPath} (${posts.length} posts)`);
+writeFileSync(blogSitemapPath, blogSitemap);
+console.log(`Blog sitemap generated: ${blogSitemapPath} (${posts.length} posts)`);
 
-// --- feed.xml (RSS 2.0) ---
+// --- Blog feed.xml (RSS 2.0) ---
 
 const escapeXml = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const items = sorted.map((p) => {
-  const url = `${BASE_URL}/blog/${p.slug}`;
+  const url = toBlogUrl(p.slug);
   const categories = p.tags.map((tag) => `      <category>${escapeXml(tag)}</category>`).join('\n');
   return `    <item xml:lang="${p.lang}">
       <title>${escapeXml(p.title)}</title>
@@ -104,15 +125,32 @@ const feed = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
     <title>${escapeXml(SITE_CONFIG.feedTitle)}</title>
-    <link>${BASE_URL}/blog</link>
+    <link>${toBlogUrl()}</link>
     <description>${escapeXml(SITE_CONFIG.feedDescription)}</description>
     <language>${SITE_CONFIG.defaultLanguage}</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
-    <atom:link href="${BASE_URL}/feed.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="${toBlogUrl('feed.xml')}" rel="self" type="application/rss+xml" />
 ${items.join('\n')}
   </channel>
 </rss>
 `;
 
-writeFileSync(feedPath, feed);
-console.log(`RSS feed generated: ${feedPath} (${sorted.length} posts)`);
+writeFileSync(blogFeedPath, feed);
+console.log(`Blog RSS feed generated: ${blogFeedPath} (${sorted.length} posts)`);
+
+// --- Blog robots.txt ---
+
+const blogRobots = `User-agent: *
+Allow: /
+
+Sitemap: ${toBlogUrl('sitemap.xml')}
+`;
+
+writeFileSync(blogRobotsPath, blogRobots);
+console.log(`Blog robots.txt generated: ${blogRobotsPath}`);
+
+// Delete now-stale public/feed.xml (covered by 301 redirect in vercel.json)
+if (existsSync(staleFeedPath)) {
+  rmSync(staleFeedPath);
+  console.log(`Removed stale feed: ${staleFeedPath}`);
+}

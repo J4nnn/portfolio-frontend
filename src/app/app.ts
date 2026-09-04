@@ -6,7 +6,7 @@ import { filter } from 'rxjs/operators';
 import { Navbar } from './shared/navbar/navbar';
 import { Footer } from './shared/footer/footer';
 import { RouteTransition } from './shared/route-transition/route-transition';
-import { ARTICLE_JSONLD_ID, SITE_CONFIG, toCanonicalUrl } from './core/config';
+import { ARTICLE_JSONLD_ID, isBlogHost, SITE_CONFIG, toCanonicalUrl } from './core/config';
 import { I18nService } from './core/i18n.service';
 
 @Component({
@@ -29,9 +29,10 @@ export class App {
       )
       .subscribe((e) => {
         const path = e.urlAfterRedirects.split('#')[0].split('?')[0];
-        // Blog posts own their meta tags (see BlogPost.applySeo); everything
-        // else gets the site defaults restored after leaving a post.
-        if (path.startsWith('/blog/')) return;
+        // Blog pages own their meta tags (see BlogPost.applySeo and BlogList);
+        // on the blog host or under /blog, never overwrite them with main-site defaults.
+        const isBlog = typeof location !== 'undefined' && isBlogHost(location.hostname);
+        if (isBlog || path.startsWith('/blog')) return;
         const pageUrl = toCanonicalUrl(path);
         meta.updateTag({ name: 'description', content: SITE_CONFIG.defaultDescription });
         meta.updateTag({ property: 'og:title', content: SITE_CONFIG.siteName });

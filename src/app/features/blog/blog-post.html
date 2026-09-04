@@ -1,5 +1,5 @@
 <section class="blog-post">
-  <a mat-button routerLink="/blog">
+  <a mat-button routerLink="/">
     <mat-icon iconPositionStart>arrow_back</mat-icon>
     {{ t().blog.backToBlog }}
   </a>
@@ -41,7 +41,7 @@
           @if (vm.translation; as translation) {
             <a
               class="translation-link"
-              [routerLink]="['/blog', translation.slug]"
+              [routerLink]="['/', translation.slug]"
               [lang]="translation.lang"
             >
               {{ translationLabel(translation.lang) }}
@@ -58,7 +58,7 @@
             @if (vm.prev) {
               <a
                 mat-button
-                [routerLink]="['/blog', vm.prev.slug]"
+                [routerLink]="['/', vm.prev.slug]"
                 [attr.aria-label]="t().blog.previousPost + ': ' + vm.prev.title"
               >
                 <mat-icon iconPositionStart aria-hidden="true">arrow_back</mat-icon>
@@ -70,7 +70,7 @@
             @if (vm.next) {
               <a
                 mat-button
-                [routerLink]="['/blog', vm.next.slug]"
+                [routerLink]="['/', vm.next.slug]"
                 [attr.aria-label]="t().blog.nextPost + ': ' + vm.next.title"
               >
                 {{ vm.next.title }}

@@ -1,8 +1,11 @@
+import { DOCUMENT } from '@angular/common';
 import { PLATFORM_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap } from '@angular/router';
+import { Meta } from '@angular/platform-browser';
 import { of } from 'rxjs';
 import { BlogPost as BlogPostModel, BlogPostMeta, BlogService } from '../../core/blog.service';
+import { ARTICLE_JSONLD_ID, toBlogUrl } from '../../core/config';
 import { BlogPost } from './blog-post';
 
 // Regression coverage for the neighbouring-post bug (Improvements.md #29):
@@ -125,5 +128,34 @@ describe('BlogPost neighbouring-post logic', () => {
     expect(vm.status).toBe('not_found');
     expect(vm.prev).toBeNull();
     expect(vm.next).toBeNull();
+  });
+});
+
+describe('BlogPost SEO on blog host', () => {
+  it('applies canonical, og:url, and JSON-LD using blogUrl', () => {
+    const slug = 'en-newest';
+    const component = createComponent(slug);
+    const doc = TestBed.inject(DOCUMENT);
+    const meta = TestBed.inject(Meta);
+
+    component.vm$.subscribe();
+
+    const expectedUrl = toBlogUrl(slug);
+    expect(expectedUrl).toBe('https://blog.j4nn.dev/en-newest');
+
+    const canonical = doc.querySelector('link[rel="canonical"]')?.getAttribute('href');
+    expect(canonical).toBe(expectedUrl);
+
+    const ogUrl = meta.getTag('property="og:url"')?.getAttribute('content');
+    expect(ogUrl).toBe(expectedUrl);
+
+    const script = doc.getElementById(ARTICLE_JSONLD_ID) as HTMLScriptElement | null;
+    expect(script).not.toBeNull();
+    const jsonLd = JSON.parse(script?.textContent ?? '{}') as {
+      url?: string;
+      mainEntityOfPage?: string;
+    };
+    expect(jsonLd.url).toBe(expectedUrl);
+    expect(jsonLd.mainEntityOfPage).toBe(expectedUrl);
   });
 });

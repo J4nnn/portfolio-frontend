@@ -17,7 +17,7 @@ import { Observable, combineLatest, of } from 'rxjs';
 import { catchError, map, startWith, switchMap, tap } from 'rxjs/operators';
 import { BlogPost as BlogPostModel, BlogPostMeta, BlogService } from '../../core/blog.service';
 import { I18nService } from '../../core/i18n.service';
-import { ARTICLE_JSONLD_ID, SITE_CONFIG, toCanonicalUrl } from '../../core/config';
+import { ARTICLE_JSONLD_ID, SITE_CONFIG, toBlogUrl } from '../../core/config';
 
 interface BlogPostVm {
   status: 'loading' | 'ready' | 'not_found' | 'error';
@@ -103,7 +103,7 @@ export class BlogPost {
 
   private applySeo(post: BlogPostModel): void {
     const slug = this.route.snapshot.paramMap.get('slug') ?? '';
-    const pageUrl = toCanonicalUrl(`/blog/${slug}`);
+    const pageUrl = toBlogUrl(slug);
     const pageTitle = `${post.title} | J4nn`;
     this.title.setTitle(pageTitle);
     this.meta.updateTag({ name: 'description', content: post.summary });
@@ -131,7 +131,13 @@ export class BlogPost {
         content: `${SITE_CONFIG.siteName}'s site banner`,
       });
     }
-    this.document.querySelector('link[rel="canonical"]')?.setAttribute('href', pageUrl);
+    let canonical = this.document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = this.document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      this.document.head.appendChild(canonical);
+    }
+    canonical.setAttribute('href', pageUrl);
     this.applyJsonLd(post, pageUrl, image);
   }
 
@@ -149,6 +155,7 @@ export class BlogPost {
         url: SITE_CONFIG.siteUrl,
       },
       url: pageUrl,
+      mainEntityOfPage: pageUrl,
       image,
       inLanguage: post.lang,
     };

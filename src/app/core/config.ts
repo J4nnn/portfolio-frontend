@@ -6,6 +6,11 @@ export const SITE_CONFIG = {
   githubUsername: 'J4nnn',
   codewarsUsername: 'J4nn',
   siteUrl: 'https://www.j4nn.dev',
+  /**
+   * Root URL for the blog subdomain. Note that vercel.json and CLAUDE.md
+   * encode the same host and must be changed together.
+   */
+  blogUrl: 'https://blog.j4nn.dev',
   email: 'j4nn.dev@gmail.com',
   githubUrl: 'https://github.com/J4nnn',
   linkedinUrl: 'https://www.linkedin.com/in/j4nn/',
@@ -103,4 +108,32 @@ export const FALLBACK_CODEWARS_STATS = {
 export function toCanonicalUrl(path: string): string {
   const cleanPath = path.split('#')[0].split('?')[0].replace(/\/+$/, '');
   return `${SITE_CONFIG.siteUrl}${cleanPath || '/'}`;
+}
+
+export const BLOG_HOST = 'blog.j4nn.dev';
+
+/**
+ * Returns true for exactly 'blog.j4nn.dev' and 'blog.localhost' (case-insensitive),
+ * enabling local development at http://blog.localhost:4200/.
+ * Returns false for empty or undefined input.
+ */
+export function isBlogHost(hostname?: string | null): boolean {
+  if (!hostname) {
+    return false;
+  }
+  const host = hostname.trim().toLowerCase();
+  return host === BLOG_HOST || host === 'blog.localhost';
+}
+
+/**
+ * Returns an absolute URL on the blog host. Strips leading/trailing slashes
+ * and any hash/query from `slug` the same way `toCanonicalUrl` does.
+ * An empty or omitted slug returns 'https://blog.j4nn.dev/'.
+ */
+export function toBlogUrl(slug?: string): string {
+  const cleanSlug = (slug ?? '')
+    .split('#')[0]
+    .split('?')[0]
+    .replace(/^\/+|\/+$/g, '');
+  return cleanSlug ? `${SITE_CONFIG.blogUrl}/${cleanSlug}` : `${SITE_CONFIG.blogUrl}/`;
 }

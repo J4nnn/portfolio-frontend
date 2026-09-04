@@ -1,4 +1,94 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "rewrites": [{ "source": "/:path*", "destination": "/index.csr.html" }]
+  "redirects": [
+    {
+      "source": "/blog",
+      "destination": "https://blog.j4nn.dev/",
+      "permanent": true,
+      "missing": [
+        {
+          "type": "host",
+          "value": "blog.j4nn.dev"
+        }
+      ]
+    },
+    {
+      "source": "/blog/:slug*",
+      "destination": "https://blog.j4nn.dev/:slug*",
+      "permanent": true,
+      "missing": [
+        {
+          "type": "host",
+          "value": "blog.j4nn.dev"
+        }
+      ]
+    },
+    {
+      "source": "/feed.xml",
+      "destination": "https://blog.j4nn.dev/feed.xml",
+      "permanent": true,
+      "missing": [
+        {
+          "type": "host",
+          "value": "blog.j4nn.dev"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/robots.txt",
+      "destination": "/blog/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.j4nn.dev"
+        }
+      ]
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/blog/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.j4nn.dev"
+        }
+      ]
+    },
+    {
+      "source": "/feed.xml",
+      "destination": "/blog/feed.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.j4nn.dev"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "destination": "/blog",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.j4nn.dev"
+        }
+      ]
+    },
+    {
+      "source": "/((?!.*\\.).*)",
+      "destination": "/blog/$1",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.j4nn.dev"
+        }
+      ]
+    },
+    {
+      "source": "/:path*",
+      "destination": "/index.csr.html"
+    }
+  ]
 }
