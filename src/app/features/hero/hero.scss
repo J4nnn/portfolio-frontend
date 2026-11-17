@@ -1,3 +1,76 @@
 :host {
   display: block;
 }
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(2rem, 6vw, 4rem);
+  align-items: center;
+  padding-block: clamp(3rem, 10vw, 6rem);
+}
+
+.hero__text {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+}
+
+.hero__name {
+  margin: 0;
+  font: var(--tui-typography-heading-h1);
+  color: var(--tui-text-primary);
+}
+
+.hero__role {
+  margin: 0;
+  font: var(--tui-typography-heading-h5);
+  color: var(--tui-text-action);
+}
+
+.hero__intro {
+  max-inline-size: 38rem;
+  margin: 0;
+  font: var(--tui-typography-body-l);
+  color: var(--tui-text-secondary);
+}
+
+.hero__location {
+  display: inline-flex;
+  gap: 0.375rem;
+  align-items: center;
+  margin: 0;
+  font: var(--tui-typography-body-m);
+  color: var(--tui-text-secondary);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block-start: 0.5rem;
+}
+
+.hero__profiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0;
+  margin: 0 0 0 -0.5rem;
+  list-style: none;
+}
+
+// The portrait is Taiga's avatar, enlarged through its own size variable.
+.hero__portrait[tuiAvatar] {
+  --t-size: clamp(10rem, 26vw, 18rem);
+}
+
+@media (max-width: 47.9375rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero__portrait {
+    grid-row: 1;
+  }
+}
