@@ -10,7 +10,7 @@
 
     <ul class="about__facts" [attr.aria-label]="text().factsLabel">
       @for (fact of text().facts; track fact.label) {
-        <li appearance="outline-grayscale" tuiCardLarge="compact" tuiCell="l">
+        <li appearance="neutral" tuiCardLarge="compact" tuiCell="l">
           <span appearance="secondary" [tuiAvatar]="fact.icon" aria-hidden="true"></span>
           <div tuiTitle>
             <span tuiSubtitle>{{ fact.label }}</span>
