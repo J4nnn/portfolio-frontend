@@ -1,4 +1,4 @@
-import { DOCUMENT, Injectable, PLATFORM_ID, computed, effect, inject } from '@angular/core';
+import { DOCUMENT, Injectable, PLATFORM_ID, Signal, computed, effect, inject } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
@@ -38,6 +38,14 @@ export class I18nService {
     effect(() => {
       this.document.documentElement.lang = this.lang();
     });
+  }
+
+  /**
+   * Picks the current language's entry from a per-feature dictionary, e.g.
+   * `readonly text = inject(I18nService).localize(ABOUT_I18N)`.
+   */
+  localize<T>(dictionary: Record<AppLang, T>): Signal<T> {
+    return computed(() => dictionary[this.lang()]);
   }
 
   /** URL of the current page in `lang` (the home page in that language). */

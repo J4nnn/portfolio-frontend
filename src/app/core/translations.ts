@@ -5,17 +5,30 @@ export const LANGS: readonly AppLang[] = ['en', 'es'];
 /** Route path prefix for each language: English lives at the root, Spanish under /es. */
 export const LANG_PATH: Record<AppLang, string> = { en: '/', es: '/es' };
 
+/** Page sections, in order. Each id is the anchor of a section on the home page. */
+export const SECTION_IDS = ['about', 'experience', 'skills', 'projects', 'contact'] as const;
+export type SectionId = (typeof SECTION_IDS)[number];
+
+/**
+ * Strings for the shell (header, footer, meta) and the not-found page. Each home
+ * section keeps its own dictionary next to its component (`features/<id>/<id>.i18n.ts`).
+ */
 export interface Translations {
   meta: {
     title: string;
     description: string;
     locale: string;
   };
-  window: {
+  header: {
+    home: string;
+    nav: string;
+    sections: Record<SectionId, string>;
     langSwitch: string;
+    toLight: string;
+    toDark: string;
   };
-  home: {
-    placeholder: string;
+  footer: {
+    builtWith: string;
   };
   notFound: {
     title: string;
@@ -27,40 +40,62 @@ export interface Translations {
 export const translations: Record<AppLang, Translations> = {
   en: {
     meta: {
-      title: 'Janer Vega — CS student at UIS',
+      title: 'Janer Vega — Systems Engineering student at UIS',
       description:
-        'Janer Vega (J4nn) — Computer Science student at the Universidad Industrial de Santander in Bucaramanga. Currently designing the Drive module for COMA with the CALUMET research group.',
+        'Janer Vega — final-year Systems Engineering student at the Universidad Industrial de Santander (UIS) in Bucaramanga, with hands-on experience in software development and systems administration.',
       locale: 'en_US',
     },
-    window: {
+    header: {
+      home: 'Janer Vega, home',
+      nav: 'Sections',
+      sections: {
+        about: 'About',
+        experience: 'Experience',
+        skills: 'Skills',
+        projects: 'Projects',
+        contact: 'Contact',
+      },
       langSwitch: 'Leer en español',
+      toLight: 'Switch to light theme',
+      toDark: 'Switch to dark theme',
     },
-    home: {
-      placeholder: 'Rebuilding this site. Sections coming soon.',
+    footer: {
+      builtWith: 'Built with Angular and Taiga UI.',
     },
     notFound: {
-      title: 'command not found',
-      message: 'There is nothing at this path.',
-      back: 'cd ~',
+      title: 'Page not found',
+      message: 'There is nothing at this address.',
+      back: 'Back to the home page',
     },
   },
   es: {
     meta: {
       title: 'Janer Vega — Estudiante de Ingeniería de Sistemas en la UIS',
       description:
-        'Janer Vega (J4nn) — Estudiante de Ingeniería de Sistemas en la Universidad Industrial de Santander, en Bucaramanga. Actualmente diseña el módulo Drive de COMA con el grupo de investigación CALUMET.',
+        'Janer Vega — estudiante de último año de Ingeniería de Sistemas en la Universidad Industrial de Santander (UIS), en Bucaramanga, con experiencia real en desarrollo de software y administración de sistemas.',
       locale: 'es_CO',
     },
-    window: {
+    header: {
+      home: 'Janer Vega, inicio',
+      nav: 'Secciones',
+      sections: {
+        about: 'Sobre mí',
+        experience: 'Experiencia',
+        skills: 'Habilidades',
+        projects: 'Proyectos',
+        contact: 'Contacto',
+      },
       langSwitch: 'Read in English',
+      toLight: 'Cambiar a tema claro',
+      toDark: 'Cambiar a tema oscuro',
     },
-    home: {
-      placeholder: 'Reconstruyendo este sitio. Pronto llegan las secciones.',
+    footer: {
+      builtWith: 'Hecho con Angular y Taiga UI.',
     },
     notFound: {
-      title: 'comando no encontrado',
-      message: 'No hay nada en esta ruta.',
-      back: 'cd ~',
+      title: 'Página no encontrada',
+      message: 'No hay nada en esta dirección.',
+      back: 'Volver al inicio',
     },
   },
 };
