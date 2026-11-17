@@ -18,7 +18,7 @@ describe('Projects', () => {
     }).compileComponents();
   });
 
-  it('renders the CV projects and their dates, technologies and profile links in English', async () => {
+  it('renders the CV projects and their dates, technologies and public profile link in English', async () => {
     const fixture = TestBed.createComponent(Projects);
     await TestBed.inject(Router).navigateByUrl('/');
     await fixture.whenStable();
@@ -39,13 +39,14 @@ describe('Projects', () => {
       '2024-11',
     ]);
     const links = el.querySelectorAll('a');
-    expect(links).toHaveLength(2);
+    expect(links).toHaveLength(1);
+    expect(el.querySelectorAll('article a')).toHaveLength(0);
     for (const link of links) {
       expect(link.href).toBe(SITE_CONFIG.githubUrl);
       expect(link.target).toBe('_blank');
       expect(link.rel).toContain('noopener');
     }
-    expect(links[1].textContent).toContain('More on GitHub');
+    expect(links[0].textContent).toContain('More on GitHub');
   });
 
   it('updates the rendered content when the route changes to Spanish', async () => {
@@ -63,6 +64,9 @@ describe('Projects', () => {
     expect(el.textContent).toContain('monolito modular');
     expect(el.textContent).toContain('Actualidad');
     expect(el.textContent).toContain('Más en GitHub');
+    expect(el.querySelectorAll('article a')).toHaveLength(0);
+    expect(el.querySelectorAll('a')).toHaveLength(1);
+    expect(el.querySelector('a')?.href).toBe(SITE_CONFIG.githubUrl);
     expect(el.textContent).not.toContain('This portfolio');
     expect(el.querySelectorAll('article')).toHaveLength(3);
   });

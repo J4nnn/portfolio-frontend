@@ -9,7 +9,6 @@ interface ProjectText {
   start?: { value: string; label: string };
   end?: { value: string; label: string };
   ongoing?: string;
-  github?: string;
 }
 
 export interface ProjectsText {
@@ -50,7 +49,6 @@ export const PROJECTS_I18N: Record<AppLang, ProjectsText> = {
         description:
           'A bilingual portfolio built with Angular 22 and Taiga UI. Prerendered pages serve English and Spanish content, with light and dark themes that follow your preference.',
         tags: ['Angular 22', 'Taiga UI', 'Prerendering', 'EN / ES'],
-        github: 'Explore my GitHub profile',
       },
     ],
   },
@@ -86,7 +84,6 @@ export const PROJECTS_I18N: Record<AppLang, ProjectsText> = {
         description:
           'Un portafolio bilingüe hecho con Angular 22 y Taiga UI. Sus páginas prerenderizadas ofrecen contenido en español e inglés, con temas claro y oscuro según tu preferencia.',
         tags: ['Angular 22', 'Taiga UI', 'Prerenderizado', 'EN / ES'],
-        github: 'Explora mi perfil de GitHub',
       },
     ],
   },
