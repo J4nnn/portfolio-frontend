@@ -60,9 +60,16 @@
   list-style: none;
 }
 
-// The portrait is Taiga's avatar, enlarged through its own size variable.
+// The portrait is Taiga's avatar, larger than its biggest preset (xxl). The box is
+// sized with public properties so it holds even if Taiga renames its private
+// --t-size; --t-size is still set so the avatar's internal calculations agree.
 .hero__portrait[tuiAvatar] {
-  --t-size: clamp(10rem, 26vw, 18rem);
+  --portrait-size: clamp(10rem, 26vw, 18rem);
+  --t-size: var(--portrait-size);
+
+  inline-size: var(--portrait-size);
+  min-inline-size: var(--portrait-size);
+  block-size: var(--portrait-size);
 }
 
 @media (max-width: 47.9375rem) {
