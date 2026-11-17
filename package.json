@@ -10,6 +10,7 @@
     "lint": "eslint .",
     "format": "prettier --write \"src/**/*.{ts,html,scss}\"",
     "format:check": "prettier --check \"src/**/*.{ts,html,scss}\"",
+    "generate:og": "bun scripts/generate-og.ts",
     "prepare": "husky"
   },
   "lint-staged": {
