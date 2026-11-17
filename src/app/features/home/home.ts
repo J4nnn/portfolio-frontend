@@ -1,13 +1,22 @@
-import { Component, inject } from '@angular/core';
-import { I18nService } from '../../core/i18n.service';
-import { Prompt } from '../../shared/prompt/prompt';
+import { Component } from '@angular/core';
+import { About } from '../about/about';
+import { Contact } from '../contact/contact';
+import { Experience } from '../experience/experience';
+import { Hero } from '../hero/hero';
+import { Projects } from '../projects/projects';
+import { Skills } from '../skills/skills';
 
+/** The single page: hero followed by every section, in SECTION_IDS order. */
 @Component({
   selector: 'app-home',
-  imports: [Prompt],
-  templateUrl: './home.html',
-  styleUrl: './home.scss',
+  imports: [Hero, About, Experience, Skills, Projects, Contact],
+  template: `
+    <app-hero />
+    <app-about />
+    <app-experience />
+    <app-skills />
+    <app-projects />
+    <app-contact />
+  `,
 })
-export class Home {
-  readonly t = inject(I18nService).t;
-}
+export class Home {}

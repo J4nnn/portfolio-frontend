@@ -19,9 +19,12 @@ describe('App', () => {
     return fixture.nativeElement as HTMLElement;
   }
 
-  it('renders the terminal window title', async () => {
+  it('renders the header and every section anchor', async () => {
     const el = await render('/');
-    expect(el.querySelector('.headerbar .title')?.textContent).toContain('j4nn@fedora');
+    expect(el.querySelector('app-header')?.textContent).toContain('Janer Vega');
+    for (const id of ['about', 'experience', 'skills', 'projects', 'contact']) {
+      expect(el.querySelector(`section#${id}`)).not.toBeNull();
+    }
   });
 
   it('offers Spanish from the English page and vice versa', async () => {
@@ -36,6 +39,6 @@ describe('App', () => {
 
   it('shows the not-found page for unknown paths', async () => {
     const el = await render('/nope');
-    expect(el.textContent).toContain('command not found');
+    expect(el.textContent).toContain('Page not found');
   });
 });
