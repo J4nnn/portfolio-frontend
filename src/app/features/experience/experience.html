@@ -1,3 +1,30 @@
 <section class="section" id="experience" aria-labelledby="experience-title">
   <h2 class="section__title" id="experience-title">{{ text().title }}</h2>
+  <ol class="timeline" role="list">
+    @for (role of text().roles; track role.id) {
+      <li class="timeline__entry">
+        <p class="timeline__dates">
+          <time [attr.datetime]="role.startDate">{{ role.start }}</time>
+          {{ text().dateSeparator }}
+          @if (role.endDate) {
+            <time [attr.datetime]="role.endDate">{{ role.end }}</time>
+          } @else {
+            <span>{{ role.end }}</span>
+          }
+        </p>
+        <div class="timeline__content">
+          <h3>{{ role.title }}</h3>
+          <p class="timeline__organization">{{ role.organization }}</p>
+          <p class="timeline__description">{{ role.description }}</p>
+          <ul class="timeline__tags" role="list">
+            @for (tag of role.tags; track tag) {
+              <li>
+                <span tuiBadge appearance="neutral" size="m">{{ tag }}</span>
+              </li>
+            }
+          </ul>
+        </div>
+      </li>
+    }
+  </ol>
 </section>
