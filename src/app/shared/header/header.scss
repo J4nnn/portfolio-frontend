@@ -7,10 +7,13 @@
   box-shadow: var(--tui-shadow-small);
 }
 
+// Line the bar's content up with the page column (.page: 72rem content box + gutter).
+// The app bar is border-box and pulls its side slots out by 1rem, hence the extra rem.
 tui-app-bar {
-  max-inline-size: var(--page-max-width);
+  box-sizing: content-box;
+  max-inline-size: calc(var(--page-max-width) - 2rem);
   margin-inline: auto;
-  padding-inline: var(--page-gutter);
+  padding-inline: calc(var(--page-gutter) + 1rem);
 }
 
 .brand {
