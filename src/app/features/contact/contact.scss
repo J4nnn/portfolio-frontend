@@ -1,3 +1,55 @@
 :host {
   display: block;
 }
+
+.section__title {
+  text-align: center;
+}
+
+// Taiga's card already lays its children out as a column with a gap.
+.card {
+  max-inline-size: 36rem;
+  margin-inline: auto;
+  background: var(--tui-background-neutral-1);
+}
+
+.invitation {
+  margin: 0;
+  text-align: center;
+  font: var(--tui-typography-body-l);
+  color: var(--tui-text-primary);
+}
+
+.email {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  margin: 0;
+  font: var(--tui-typography-body-s);
+  color: var(--tui-text-secondary);
+}
+
+@media (max-width: 30rem) {
+  .email,
+  .email > * {
+    inline-size: 100%;
+  }
+}

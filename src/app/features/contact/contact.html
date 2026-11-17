@@ -1,3 +1,76 @@
 <section class="section" id="contact" aria-labelledby="contact-title">
   <h2 class="section__title" id="contact-title">{{ text().title }}</h2>
+
+  <div tuiCardLarge class="card">
+    <p class="invitation">{{ text().invitation }}</p>
+
+    <div class="email">
+      <a
+        appearance="primary"
+        iconStart="@tui.mail"
+        size="l"
+        tuiButton
+        class="email__link"
+        [href]="mailto"
+        [attr.aria-label]="text().emailLabel + ': ' + email"
+      >
+        {{ email }}
+      </a>
+      <button
+        appearance="secondary"
+        size="l"
+        tuiButton
+        type="button"
+        [iconStart]="copyState() === 'copied' ? '@tui.check' : '@tui.copy'"
+        (click)="copyEmail()"
+      >
+        {{ copyState() === 'copied' ? text().copied : text().copy }}
+      </button>
+    </div>
+    <p class="visually-hidden" aria-live="polite">
+      @switch (copyState()) {
+        @case ('copied') {
+          {{ text().copied }}
+        }
+        @case ('failed') {
+          {{ text().copyFailed }}
+        }
+      }
+    </p>
+
+    <ul class="links">
+      <li>
+        <a
+          appearance="flat"
+          iconStart="@tui.briefcase"
+          tuiButton
+          rel="noopener"
+          target="_blank"
+          [href]="linkedinUrl"
+        >
+          LinkedIn
+          <span class="visually-hidden">{{ text().newTab }}</span>
+        </a>
+      </li>
+      <li>
+        <a
+          appearance="flat"
+          iconStart="@tui.github"
+          tuiButton
+          rel="noopener"
+          target="_blank"
+          [href]="githubUrl"
+        >
+          GitHub
+          <span class="visually-hidden">{{ text().newTab }}</span>
+        </a>
+      </li>
+    </ul>
+
+    <p class="location">
+      <tui-icon icon="@tui.map-pin" />
+      <span class="visually-hidden">{{ text().locationLabel }}:</span>
+      {{ text().location }}
+    </p>
+  </div>
 </section>
