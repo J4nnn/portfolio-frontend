@@ -1,44 +1,7 @@
 <tui-root>
-  <div class="window">
-    <header class="headerbar">
-      <div class="headerbar__side" aria-hidden="true">
-        <span class="hb-button hb-button--round">
-          <svg viewBox="0 0 16 16" width="16" height="16"><path d="M4.5 4.5l7 7m0-7l-7 7" /></svg>
-        </span>
-        <span class="hb-button">
-          <svg viewBox="0 0 16 16" width="16" height="16">
-            <rect x="2.5" y="2.5" width="11" height="11" rx="2" />
-            <path d="M8 5.5v5M5.5 8h5" />
-          </svg>
-        </span>
-      </div>
-
-      <div class="headerbar__title">
-        <span class="title">{{ title }}</span>
-        <span class="subtitle">~/portfolio</span>
-      </div>
-
-      <div class="headerbar__side headerbar__side--end">
-        <a
-          class="hb-button hb-button--text"
-          [routerLink]="otherLangPath()"
-          [attr.hreflang]="otherLang()"
-          [attr.lang]="otherLang()"
-          [attr.aria-label]="t().window.langSwitch"
-          [title]="t().window.langSwitch"
-          (click)="switchLang()"
-          >{{ otherLang().toUpperCase() }}</a
-        >
-        <span class="hb-button" aria-hidden="true">
-          <svg viewBox="0 0 16 16" width="16" height="16">
-            <path d="M3 4.5h10M3 8h10M3 11.5h10" />
-          </svg>
-        </span>
-      </div>
-    </header>
-
-    <main class="terminal">
-      <router-outlet />
-    </main>
-  </div>
+  <app-header />
+  <main class="page">
+    <router-outlet />
+  </main>
+  <app-footer />
 </tui-root>

@@ -1,0 +1,40 @@
+<tui-app-bar size="l">
+  <a tuiSlot="start" class="brand" [routerLink]="home()" [attr.aria-label]="t().header.home">
+    {{ name }}
+  </a>
+
+  <nav class="nav" [attr.aria-label]="t().header.nav">
+    @for (id of sections; track id) {
+      <a appearance="flat" size="s" tuiButton [routerLink]="home()" [fragment]="id">
+        {{ t().header.sections[id] }}
+      </a>
+    }
+  </nav>
+
+  <a
+    appearance="flat"
+    size="s"
+    tuiButton
+    tuiSlot="end"
+    [routerLink]="otherLangPath()"
+    [attr.hreflang]="otherLang()"
+    [attr.lang]="otherLang()"
+    [attr.aria-label]="t().header.langSwitch"
+    [title]="t().header.langSwitch"
+    (click)="switchLang()"
+  >
+    {{ otherLang().toUpperCase() }}
+  </a>
+  <button
+    appearance="flat"
+    size="s"
+    tuiIconButton
+    tuiSlot="end"
+    type="button"
+    [iconStart]="darkMode() ? '@tui.sun' : '@tui.moon'"
+    [title]="darkMode() ? t().header.toLight : t().header.toDark"
+    (click)="toggleTheme()"
+  >
+    {{ darkMode() ? t().header.toLight : t().header.toDark }}
+  </button>
+</tui-app-bar>
