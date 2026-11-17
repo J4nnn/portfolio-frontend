@@ -11,6 +11,39 @@
     }
   </nav>
 
+  <button
+    appearance="flat"
+    iconStart="@tui.menu"
+    size="s"
+    tuiDropdownAlign="end"
+    tuiDropdownRole="menu"
+    tuiIconButton
+    tuiSlot="end"
+    type="button"
+    class="menu"
+    [tuiAppearanceState]="menuOpen() ? 'active' : null"
+    [tuiDropdown]="menu"
+    [title]="t().header.menu"
+    [(tuiDropdownOpen)]="menuOpen"
+  >
+    {{ t().header.menu }}
+  </button>
+  <ng-template #menu>
+    <tui-data-list [attr.aria-label]="t().header.nav">
+      @for (id of sections; track id) {
+        <a
+          role="menuitem"
+          tuiOption
+          [routerLink]="home()"
+          [fragment]="id"
+          (click)="menuOpen.set(false)"
+        >
+          {{ t().header.sections[id] }}
+        </a>
+      }
+    </tui-data-list>
+  </ng-template>
+
   <a
     appearance="flat"
     size="s"
