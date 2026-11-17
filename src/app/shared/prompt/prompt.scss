@@ -1,0 +1,88 @@
+:host {
+  display: block;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  width: max-content;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: pre;
+  line-height: 1.35;
+}
+
+.seg {
+  display: inline-flex;
+  gap: 0.5ch;
+  align-items: center;
+  padding-inline: 0.5ch;
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.icon {
+  font-weight: 400;
+}
+
+.user {
+  background: var(--red);
+}
+
+.path {
+  background: var(--peach);
+}
+
+.time {
+  background: var(--lavender);
+}
+
+.user-fg {
+  color: var(--red);
+}
+
+.path-fg {
+  color: var(--peach);
+}
+
+.path-bg {
+  background: var(--peach);
+}
+
+.time-fg {
+  color: var(--lavender);
+}
+
+.chevrons {
+  margin-inline-end: 0.5ch;
+  letter-spacing: -0.55ch;
+
+  .c1 {
+    color: var(--yellow);
+  }
+  .c2 {
+    color: var(--green);
+  }
+  .c3 {
+    color: var(--teal);
+  }
+  .c4 {
+    color: var(--blue);
+  }
+}
+
+.line {
+  display: flex;
+  gap: 1ch;
+}
+
+.chevron {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.command {
+  min-width: 0;
+  color: var(--green);
+}

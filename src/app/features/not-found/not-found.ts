@@ -1,51 +1,35 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
+import { Component, computed, inject } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 import { I18nService } from '../../core/i18n.service';
+import { Prompt } from '../../shared/prompt/prompt';
 
 @Component({
   selector: 'app-not-found',
-  imports: [RouterLink, MatButtonModule, MatIconModule],
+  imports: [Prompt, RouterLink],
   template: `
-    <div class="not-found">
-      <p class="code">404</p>
-      <h1>{{ t().notFound.title }}</h1>
-      <a mat-flat-button routerLink="/">
-        <mat-icon iconPositionStart>home</mat-icon>
-        {{ t().notFound.backHome }}
-      </a>
-    </div>
+    <app-prompt>cd {{ path }}</app-prompt>
+    <h1 class="error">zsh: {{ t().notFound.title }}: {{ path }}</h1>
+    <p class="hint">{{ t().notFound.message }}</p>
+    <app-prompt class="next"
+      ><a [routerLink]="home()">{{ t().notFound.back }}</a></app-prompt
+    >
   `,
-  styles: [
-    `
-      .not-found {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        min-height: 100dvh;
-        gap: 1rem;
-        text-align: center;
-        padding: 2rem;
-      }
-      .code {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 5rem;
-        font-weight: 400;
-        margin: 0;
-        opacity: 0.4;
-        line-height: 1;
-      }
-      h1 {
-        font-family: 'Crimson Pro', serif;
-        font-size: 2rem;
-        margin: 0;
-      }
-    `,
-  ],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: `
+    .error {
+      margin-top: 0.75rem;
+      color: var(--red);
+    }
+    .hint {
+      color: var(--fg-muted);
+    }
+    .next {
+      margin-top: 2rem;
+    }
+  `,
 })
 export class NotFound {
-  readonly t = inject(I18nService).t;
+  private readonly i18n = inject(I18nService);
+  readonly t = this.i18n.t;
+  readonly path = inject(Router).url;
+  readonly home = computed(() => this.i18n.pathFor(this.i18n.lang()));
 }
