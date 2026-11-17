@@ -5,8 +5,7 @@
     <title>Janer Vega — CS student at UIS</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#1d1d20" />
+    <meta name="color-scheme" content="light dark" />
     <!-- Defaults for the prerendered shell; SeoService rewrites them per language. -->
     <meta
       name="description"
@@ -21,13 +20,6 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://www.j4nn.dev/og-default.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link
-      rel="preload"
-      as="font"
-      href="/fonts/cascadia-code-pl.woff2"
-      type="font/woff2"
-      crossorigin
-    />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -53,6 +45,19 @@
     </script>
   </head>
   <body>
+    <!-- Apply the saved or system theme before Angular boots, so the prerendered page
+         never flashes light. Same key and attribute TUI_DARK_MODE uses. -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('tuiDark');
+          var dark = saved
+            ? saved === 'true'
+            : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (dark) document.body.setAttribute('tuiTheme', 'dark');
+        } catch (e) {}
+      })();
+    </script>
     <app-root></app-root>
   </body>
 </html>
