@@ -1,3 +1,4 @@
+import { TuiRoot } from '@taiga-ui/core';
 import { Component, afterNextRender, computed, inject } from '@angular/core';
 import { Router, RouterLink, RouterOutlet } from '@angular/router';
 import { ClockService } from './core/clock.service';
@@ -9,7 +10,7 @@ import { AppLang } from './core/translations';
 /** Root shell: the GNOME terminal window (headerbar + scrollable terminal body). */
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink],
+  imports: [RouterOutlet, RouterLink, TuiRoot],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
