@@ -56,6 +56,13 @@ describe('Header', () => {
     expect(button?.getAttribute('aria-expanded')).toBe('true');
   });
 
+  it('relabels the button while the menu is open', async () => {
+    const { button, open } = await render('/');
+    await open();
+    expect(button?.textContent).toContain('Close the section menu');
+    expect(button?.title).toBe('Close the section menu');
+  });
+
   it('lists the Spanish sections on /es', async () => {
     const { button, open } = await render('/es');
     expect(button?.textContent).toContain('Abrir el menú de secciones');

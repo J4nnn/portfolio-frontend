@@ -22,6 +22,9 @@ export class Header {
   protected readonly darkMode = inject(TUI_DARK_MODE);
 
   protected readonly menuOpen = signal(false);
+  protected readonly menuLabel = computed(() =>
+    this.menuOpen() ? this.t().header.closeMenu : this.t().header.openMenu,
+  );
 
   protected readonly name = SITE_CONFIG.authorName;
   protected readonly sections = SECTION_IDS;
