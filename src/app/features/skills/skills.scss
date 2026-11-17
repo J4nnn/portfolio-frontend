@@ -1,3 +1,46 @@
 :host {
   display: block;
 }
+
+.skills__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+
+  @media (min-width: 36rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (min-width: 64rem) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.skills__group {
+  border: 1px solid var(--tui-border-normal);
+}
+
+.skills__header {
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.skills__icon {
+  flex-shrink: 0;
+  font-size: 1.25rem;
+  color: var(--tui-text-action);
+}
+
+.skills__items,
+.skills__group.skills__group.skills__group > .skills__items.skills__items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skills__item {
+  display: flex;
+}

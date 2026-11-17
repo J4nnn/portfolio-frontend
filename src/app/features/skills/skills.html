@@ -1,3 +1,28 @@
 <section class="section" id="skills" aria-labelledby="skills-title">
   <h2 class="section__title" id="skills-title">{{ text().title }}</h2>
+
+  <div class="skills__grid">
+    @for (category of categories; track category.id) {
+      <article
+        tuiCardLarge
+        class="skills__group"
+        [attr.aria-labelledby]="'skills-cat-' + category.id"
+      >
+        <header tuiHeader class="skills__header">
+          <tui-icon class="skills__icon" aria-hidden="true" [icon]="category.icon" />
+          <h3 tuiTitle [id]="'skills-cat-' + category.id">
+            {{ text().categories[category.id] }}
+          </h3>
+        </header>
+
+        <ul class="skills__items" [attr.aria-labelledby]="'skills-cat-' + category.id">
+          @for (item of category.items; track item) {
+            <li class="skills__item">
+              <span tuiChip>{{ item }}</span>
+            </li>
+          }
+        </ul>
+      </article>
+    }
+  </div>
 </section>
