@@ -1,39 +1,73 @@
-import { DOCUMENT, Injectable, PLATFORM_ID, computed, effect, inject, signal } from '@angular/core';
+import { DOCUMENT, Injectable, PLATFORM_ID, computed, effect, inject } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { AppLang, translations } from './translations';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router } from '@angular/router';
+import { filter, map } from 'rxjs';
+import { AppLang, LANG_PATH, translations } from './translations';
 
+const STORAGE_KEY = 'lang-preference';
+
+/** `/es` and anything under `/es/` is Spanish; every other path is English. */
+export function langFromUrl(url: string): AppLang {
+  const path = url.split(/[?#]/)[0];
+  return path === '/es' || path.startsWith('/es/') ? 'es' : 'en';
+}
+
+/**
+ * The language is part of the URL (`/` vs `/es`), so both versions are
+ * prerendered as real HTML. This service derives the current language from the
+ * router; it never decides it on its own.
+ */
 @Injectable({ providedIn: 'root' })
 export class I18nService {
-  private readonly storageKey = 'lang-preference';
+  private readonly router = inject(Router);
   private readonly document = inject(DOCUMENT);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
-  private readonly lang = signal<AppLang>(this.resolveInitialLang());
-  readonly currentLang = this.lang.asReadonly();
+
+  readonly lang = toSignal(
+    this.router.events.pipe(
+      filter((e) => e instanceof NavigationEnd),
+      map((e) => langFromUrl(e.urlAfterRedirects)),
+    ),
+    { initialValue: langFromUrl(this.router.url) },
+  );
 
   readonly t = computed(() => translations[this.lang()]);
 
   constructor() {
     effect(() => {
-      const l = this.lang();
-      this.document.documentElement.lang = l;
-      if (this.isBrowser) localStorage.setItem(this.storageKey, l);
+      this.document.documentElement.lang = this.lang();
     });
   }
 
-  setLang(lang: AppLang): void {
-    this.lang.set(lang);
+  /** URL of the current page in `lang` (the home page in that language). */
+  pathFor(lang: AppLang): string {
+    return LANG_PATH[lang];
   }
 
-  toggle(): void {
-    this.lang.update((l) => (l === 'en' ? 'es' : 'en'));
+  /** Remembers an explicit choice so the first-visit redirect never overrides it. */
+  rememberChoice(lang: AppLang): void {
+    if (!this.isBrowser) return;
+    try {
+      localStorage.setItem(STORAGE_KEY, lang);
+    } catch {
+      // Storage disabled (private mode, blocked cookies): the choice just isn't remembered.
+    }
   }
 
-  private resolveInitialLang(): AppLang {
-    // Prerendered pages are generated in English; the browser applies the
-    // visitor's preference at bootstrap.
-    if (!this.isBrowser) return 'en';
-    const saved = localStorage.getItem(this.storageKey);
-    if (saved === 'en' || saved === 'es') return saved;
-    return navigator.language.toLowerCase().startsWith('es') ? 'es' : 'en';
+  /**
+   * Browser-only, first visit to `/`: a Spanish-speaking visitor with no saved
+   * choice is sent to `/es`. Crawlers and the prerender never run this.
+   */
+  preferredRedirect(): AppLang | null {
+    if (!this.isBrowser || this.lang() !== 'en') return null;
+    let saved: string | null;
+    try {
+      saved = localStorage.getItem(STORAGE_KEY);
+    } catch {
+      return null;
+    }
+    if (saved) return null;
+    return navigator.language.toLowerCase().startsWith('es') ? 'es' : null;
   }
 }
