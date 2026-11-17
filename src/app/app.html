@@ -1,7 +1,7 @@
-<a class="skip-link" href="#main-content">{{ t().a11y.skipToContent }}</a>
-<app-route-transition />
-<app-navbar />
-<main id="main-content" tabindex="-1">
-  <router-outlet />
-</main>
-<app-footer />
+<tui-root>
+  <app-header />
+  <main class="page">
+    <router-outlet />
+  </main>
+  <app-footer />
+</tui-root>

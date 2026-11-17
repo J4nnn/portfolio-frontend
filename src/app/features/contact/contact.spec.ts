@@ -1,105 +1,74 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ElementRef } from '@angular/core';
-import { Contact } from './contact';
+import { Component } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter, Router } from '@angular/router';
+import { Clipboard } from '@angular/cdk/clipboard';
+import { provideTaiga } from '@taiga-ui/core';
 import { SITE_CONFIG } from '../../core/config';
-import { prefersReducedMotion } from '../../core/animations';
+import { Contact } from './contact';
+
+@Component({ template: '' })
+class Blank {}
 
 describe('Contact', () => {
-  let fixture: ComponentFixture<Contact>;
-  let component: Contact;
-
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Contact],
+      providers: [
+        provideRouter([
+          { path: '', component: Blank },
+          { path: 'es', component: Blank },
+        ]),
+        provideTaiga(),
+      ],
     }).compileComponents();
-
-    fixture = TestBed.createComponent(Contact);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  }, 30000);
-
-  it('should create the contact component', () => {
-    expect(component).toBeTruthy();
   });
 
-  it('resolves view queries as native elements (regression test for MatAnchor ElementRef query bug)', () => {
-    // h2 and lead paragraph queries must resolve to HTMLElement
-    const h2Ref = component['h2Ref']();
-    const leadRef = component['leadRef']();
-    expect(h2Ref).toBeInstanceOf(ElementRef);
-    expect(h2Ref?.nativeElement).toBeInstanceOf(HTMLElement);
-    expect(leadRef).toBeInstanceOf(ElementRef);
-    expect(leadRef?.nativeElement).toBeInstanceOf(HTMLElement);
+  async function render(url: string): Promise<HTMLElement> {
+    await TestBed.inject(Router).navigateByUrl(url);
+    const fixture = TestBed.createComponent(Contact);
+    await fixture.whenStable();
+    return fixture.nativeElement as HTMLElement;
+  }
 
-    // Each contactLink sits on <a mat-stroked-button>.
-    // Without `{ read: ElementRef }`, Angular resolves to MatAnchor (component instance),
-    // causing `.nativeElement` to be undefined and GSAP to crash.
-    const linksRef = component['linksRef']();
-    expect(linksRef.length).toBe(component.links.length);
+  it('shows the email, profiles and location in English', async () => {
+    const el = await render('/');
+    expect(el.querySelector('#contact-title')?.textContent).toContain('Contact');
+    expect(el.querySelector(`a[href="mailto:${SITE_CONFIG.email}"]`)?.textContent).toContain(
+      SITE_CONFIG.email,
+    );
+    expect(el.textContent).toContain('Copy email');
+    expect(el.textContent).toContain('Bucaramanga, Santander, Colombia');
 
-    for (const linkRef of linksRef) {
-      expect(linkRef).toBeInstanceOf(ElementRef);
-      expect(linkRef.nativeElement).toBeInstanceOf(HTMLElement);
-      expect(linkRef.nativeElement.tagName.toLowerCase()).toBe('a');
+    for (const url of [SITE_CONFIG.githubUrl, SITE_CONFIG.linkedinUrl]) {
+      const link = el.querySelector(`a[href="${url}"]`);
+      expect(link?.getAttribute('target')).toBe('_blank');
+      expect(link?.getAttribute('rel')).toContain('noopener');
     }
   });
 
-  it('renders all contact links with correct hrefs and attributes', () => {
+  it('is translated on /es', async () => {
+    const el = await render('/es');
+    expect(el.querySelector('#contact-title')?.textContent).toContain('Contacto');
+    expect(el.textContent).toContain('Copiar correo');
+    expect(el.textContent).toContain('Escríbeme');
+  });
+
+  it('copies the address and confirms it in the current language', async () => {
+    const copy = vi.spyOn(TestBed.inject(Clipboard), 'copy').mockReturnValue(true);
+    await TestBed.inject(Router).navigateByUrl('/es');
+    const fixture = TestBed.createComponent(Contact);
+    await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
-    const links = el.querySelectorAll<HTMLAnchorElement>('.links a');
-    expect(links.length).toBe(3);
 
-    const hrefs = Array.from(links).map((a) => a.getAttribute('href'));
-    expect(hrefs).toContain(SITE_CONFIG.githubUrl);
-    expect(hrefs).toContain(`mailto:${SITE_CONFIG.email}`);
-    expect(hrefs).toContain(SITE_CONFIG.linkedinUrl);
+    el.querySelector<HTMLButtonElement>('button[type="button"]')?.click();
+    await fixture.whenStable();
 
-    for (const link of links) {
-      expect(link.getAttribute('target')).toBe('_blank');
-      expect(link.getAttribute('rel')).toContain('noopener');
-    }
+    expect(copy).toHaveBeenCalledWith(SITE_CONFIG.email);
+    expect(el.querySelector('[aria-live]')?.textContent).toContain('¡Copiado!');
   });
 
-  it('handles animation lifecycle without errors under default test environment', () => {
-    // Under default test-setup.ts polyfill, matchMedia returns matches: false
-    expect(prefersReducedMotion()).toBe(false);
-
-    // Initial detectChanges ran ngAfterViewInit; verify component cleans up cleanly
-    expect(() => fixture.destroy()).not.toThrow();
-  });
-
-  it('skips animation and leaves content visible when prefersReducedMotion is true', () => {
-    // Save the real function, not a wrapper that re-reads window.matchMedia — restoring such a
-    // wrapper makes it call itself and any later matchMedia() recurses until the stack blows.
-    const originalMatchMedia = window.matchMedia.bind(window);
-    try {
-      window.matchMedia = (query: string) => ({
-        matches: query.includes('prefers-reduced-motion'),
-        media: query,
-        onchange: null,
-        addListener: () => {},
-        removeListener: () => {},
-        addEventListener: () => {},
-        removeEventListener: () => {},
-        dispatchEvent: () => false,
-      });
-
-      expect(prefersReducedMotion()).toBe(true);
-
-      const testFixture = TestBed.createComponent(Contact);
-      const testComp = testFixture.componentInstance;
-      testFixture.detectChanges();
-
-      const h2 = testComp['h2Ref']()?.nativeElement;
-      const lead = testComp['leadRef']()?.nativeElement;
-
-      // When reduced motion is preferred, gsap.set({ opacity: 0 }) must NOT have been called
-      expect(h2?.style.opacity).not.toBe('0');
-      expect(lead?.style.opacity).not.toBe('0');
-
-      testFixture.destroy();
-    } finally {
-      window.matchMedia = originalMatchMedia;
-    }
+  it('never publishes a phone number', async () => {
+    const el = await render('/');
+    expect(el.querySelector('a[href^="tel:"]')).toBeNull();
   });
 });

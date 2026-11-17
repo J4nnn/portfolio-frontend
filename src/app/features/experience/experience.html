@@ -1,30 +1,28 @@
-<section id="experience">
-  <h2 #titleHeading>
-    <mat-icon aria-hidden="true">badge</mat-icon>
-    {{ t().experience.title }}
-  </h2>
-  @if (t().experience.subtitle) {
-    <p #subtitle class="subtitle">{{ t().experience.subtitle }}</p>
-  }
-
-  <ol class="timeline">
-    @for (item of items(); track item.id) {
-      <li #timelineItem class="timeline-item" [class.current]="item.current">
-        <div class="timeline-marker" aria-hidden="true">
-          <span class="timeline-dot"></span>
-          <span class="timeline-line"></span>
-        </div>
-        <div class="timeline-content">
-          <header class="timeline-header">
-            <div class="timeline-title-wrap">
-              <h3 class="timeline-role">{{ item.role }}</h3>
-              <span class="timeline-org">{{ item.org }}</span>
-            </div>
-            <time class="timeline-date" [attr.datetime]="item.start">
-              {{ item.dateRange }}
-            </time>
-          </header>
-          <p class="timeline-description">{{ item.description }}</p>
+<section class="section" id="experience" aria-labelledby="experience-title">
+  <h2 class="section__title" id="experience-title">{{ text().title }}</h2>
+  <ol class="timeline" role="list">
+    @for (role of text().roles; track role.id) {
+      <li class="timeline__entry">
+        <p class="timeline__dates">
+          <time [attr.datetime]="role.startDate">{{ role.start }}</time>
+          {{ text().dateSeparator }}
+          @if (role.endDate) {
+            <time [attr.datetime]="role.endDate">{{ role.end }}</time>
+          } @else {
+            <span>{{ role.end }}</span>
+          }
+        </p>
+        <div class="timeline__content">
+          <h3>{{ role.title }}</h3>
+          <p class="timeline__organization">{{ role.organization }}</p>
+          <p class="timeline__description">{{ role.description }}</p>
+          <ul class="timeline__tags" role="list">
+            @for (tag of role.tags; track tag) {
+              <li>
+                <span tuiBadge appearance="neutral" size="m">{{ tag }}</span>
+              </li>
+            }
+          </ul>
         </div>
       </li>
     }

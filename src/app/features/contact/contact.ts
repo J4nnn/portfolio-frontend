@@ -1,87 +1,42 @@
-import {
-  AfterViewInit,
-  ChangeDetectionStrategy,
-  Component,
-  ElementRef,
-  OnDestroy,
-  inject,
-  viewChild,
-  viewChildren,
-} from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
-import { I18nService } from '../../core/i18n.service';
-import { animateOnScroll, prefersReducedMotion } from '../../core/animations';
+import { Clipboard } from '@angular/cdk/clipboard';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { TuiButton, TuiIcon } from '@taiga-ui/core';
+import { TuiCard } from '@taiga-ui/layout';
 import { SITE_CONFIG } from '../../core/config';
-import gsap from 'gsap';
+import { I18nService } from '../../core/i18n.service';
+import { CONTACT_I18N } from './contact.i18n';
 
-interface ContactLink {
-  label: string;
-  icon: string;
-  href: string;
-}
+type CopyState = 'idle' | 'copied' | 'failed';
+
+/** How long the "Copied" confirmation stays on the button. */
+const COPY_FEEDBACK_MS = 2500;
 
 @Component({
   selector: 'app-contact',
-  imports: [MatButtonModule, MatIconModule],
+  imports: [TuiButton, TuiCard, TuiIcon],
   templateUrl: './contact.html',
   styleUrl: './contact.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Contact implements AfterViewInit, OnDestroy {
-  readonly t = inject(I18nService).t;
-  private readonly el = inject<ElementRef<HTMLElement>>(ElementRef);
-  private readonly h2Ref = viewChild<ElementRef<HTMLElement>>('titleHeading');
-  private readonly leadRef = viewChild<ElementRef<HTMLElement>>('leadPara');
-  private readonly linksRef = viewChildren<unknown, ElementRef<HTMLElement>>('contactLink', {
-    read: ElementRef,
-  });
-  private ctx: gsap.Context | null = null;
+export class Contact {
+  private readonly clipboard = inject(Clipboard);
+  protected readonly text = inject(I18nService).localize(CONTACT_I18N);
 
-  readonly links: ReadonlyArray<ContactLink> = [
-    { label: 'GitHub', icon: 'code', href: SITE_CONFIG.githubUrl },
-    { label: 'Email', icon: 'alternate_email', href: `mailto:${SITE_CONFIG.email}` },
-    { label: 'LinkedIn', icon: 'badge', href: SITE_CONFIG.linkedinUrl },
-  ];
+  protected readonly email = SITE_CONFIG.email;
+  protected readonly mailto = `mailto:${SITE_CONFIG.email}`;
+  protected readonly githubUrl = SITE_CONFIG.githubUrl;
+  protected readonly linkedinUrl = SITE_CONFIG.linkedinUrl;
 
-  ngAfterViewInit(): void {
-    const root = this.el.nativeElement;
-    const h2 = this.h2Ref()?.nativeElement;
-    const lead = this.leadRef()?.nativeElement;
-    const linkEls = this.linksRef()
-      .map((l) => l?.nativeElement)
-      .filter((el): el is HTMLElement => el instanceof HTMLElement);
+  protected readonly copyState = signal<CopyState>('idle');
+  private resetTimer?: ReturnType<typeof setTimeout>;
 
-    if (prefersReducedMotion() || !h2 || !lead || linkEls.length !== this.links.length) return;
-
-    try {
-      gsap.set([h2, lead], { opacity: 0, y: 28 });
-      gsap.set(linkEls, { opacity: 0, scale: 0.82, y: 18 });
-
-      this.ctx = animateOnScroll(root, () => {
-        try {
-          gsap
-            .timeline()
-            .to([h2, lead], { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.14 })
-            .to(
-              linkEls,
-              { opacity: 1, scale: 1, y: 0, duration: 0.55, ease: 'back.out(1.6)', stagger: 0.1 },
-              '-=0.25',
-            );
-        } catch (err) {
-          gsap.set([h2, lead, ...linkEls], { clearProps: 'opacity,transform' });
-          console.error('Contact animation reveal failed:', err);
-        }
-      });
-    } catch (err) {
-      this.ctx?.revert();
-      this.ctx = null;
-      gsap.set([h2, lead, ...linkEls], { clearProps: 'opacity,transform' });
-      console.error('Contact animation initialization failed:', err);
-    }
+  constructor() {
+    inject(DestroyRef).onDestroy(() => clearTimeout(this.resetTimer));
   }
 
-  ngOnDestroy(): void {
-    this.ctx?.revert();
+  /** Runs only on a click, so it never touches the clipboard during prerendering. */
+  protected copyEmail(): void {
+    this.copyState.set(this.clipboard.copy(this.email) ? 'copied' : 'failed');
+    clearTimeout(this.resetTimer);
+    this.resetTimer = setTimeout(() => this.copyState.set('idle'), COPY_FEEDBACK_MS);
   }
 }

@@ -1,61 +1,69 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { of } from 'rxjs';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter, Router } from '@angular/router';
+import { provideTaiga } from '@taiga-ui/core';
+import { SITE_CONFIG } from '../../core/config';
 import { Projects } from './projects';
-import { GithubService, GithubReposResult } from '../../core/github.service';
-import { CodewarsService, CodewarsStatsResult } from '../../core/codewars.service';
-import { FALLBACK_CODEWARS_STATS, FALLBACK_REPOS } from '../../core/config';
 
 describe('Projects', () => {
-  let fixture: ComponentFixture<Projects>;
-  let component: Projects;
-
-  const mockGithub: Partial<GithubService> = {
-    getReposResult: () =>
-      of<GithubReposResult>({
-        status: 'fallback',
-        data: FALLBACK_REPOS,
-      }),
-  };
-
-  const mockCodewars: Partial<CodewarsService> = {
-    getStatsResult: () =>
-      of<CodewarsStatsResult>({
-        status: 'fallback',
-        data: FALLBACK_CODEWARS_STATS,
-      }),
-  };
-
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Projects],
       providers: [
-        { provide: GithubService, useValue: mockGithub },
-        { provide: CodewarsService, useValue: mockCodewars },
+        provideRouter([
+          { path: '', component: Projects },
+          { path: 'es', component: Projects },
+        ]),
+        provideTaiga(),
       ],
     }).compileComponents();
-
-    fixture = TestBed.createComponent(Projects);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
   });
 
-  it('surfaces fallback status in reposState and cwState when services return fallback', () => {
-    expect(component['reposState']().status).toBe('fallback');
-    expect(component['cwState']().status).toBe('fallback');
-    expect(component['reposState']().data).toEqual(FALLBACK_REPOS);
-    expect(component['cwState']().data).toEqual(FALLBACK_CODEWARS_STATS);
-  });
-
-  it('renders the fallback notice in the template when in fallback state', () => {
+  it('renders the CV projects and their dates, technologies and profile links in English', async () => {
+    const fixture = TestBed.createComponent(Projects);
+    await TestBed.inject(Router).navigateByUrl('/');
+    await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
-    const note = el.querySelector('.fallback-note');
-    expect(note).not.toBeNull();
-    expect(note?.textContent?.trim()).toBeTruthy();
+
+    expect(el.querySelector('#projects-title')?.textContent).toContain('Projects');
+    expect(Array.from(el.querySelectorAll('h3'), (heading) => heading.textContent?.trim())).toEqual(
+      ['COMA', 'SentIA', 'This portfolio'],
+    );
+    expect(el.textContent).toContain('modular monolith');
+    expect(el.textContent).toContain('Backend developer');
+    expect(el.textContent).toContain('FastAPI');
+    expect(el.textContent).toContain('Firebase');
+    expect(el.textContent).toContain('Present');
+    expect(Array.from(el.querySelectorAll('time'), (time) => time.dateTime)).toEqual([
+      '2025-09',
+      '2024-10',
+      '2024-11',
+    ]);
+    const links = el.querySelectorAll('a');
+    expect(links).toHaveLength(2);
+    for (const link of links) {
+      expect(link.href).toBe(SITE_CONFIG.githubUrl);
+      expect(link.target).toBe('_blank');
+      expect(link.rel).toContain('noopener');
+    }
+    expect(links[1].textContent).toContain('More on GitHub');
   });
 
-  it('renders repository cards when in fallback state', () => {
+  it('updates the rendered content when the route changes to Spanish', async () => {
+    const fixture = TestBed.createComponent(Projects);
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl('/');
+    await fixture.whenStable();
+    await router.navigateByUrl('/es');
+    await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
-    const cards = el.querySelectorAll('mat-card');
-    expect(cards.length).toBe(FALLBACK_REPOS.length);
+
+    expect(el.querySelector('#projects-title')?.textContent).toContain('Proyectos');
+    expect(el.textContent).toContain('Este portafolio');
+    expect(el.textContent).toContain('Desarrollador backend');
+    expect(el.textContent).toContain('monolito modular');
+    expect(el.textContent).toContain('Actualidad');
+    expect(el.textContent).toContain('Más en GitHub');
+    expect(el.textContent).not.toContain('This portfolio');
+    expect(el.querySelectorAll('article')).toHaveLength(3);
   });
 });

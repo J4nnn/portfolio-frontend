@@ -1,108 +1,61 @@
-<section id="projects">
-  <h2 #titleHeading><mat-icon aria-hidden="true">terminal</mat-icon>{{ t().labs.title }}</h2>
-
-  @let cw = cwState();
-  @let repos = reposState();
-  @if (repos.status === 'fallback' || cw.status === 'fallback') {
-    <p class="fallback-note">{{ t().labs.fallbackNotice }}</p>
-  }
-
-  @if (cw.status === 'loading') {
-    <div class="cw-card" role="status" aria-live="polite">
-      <mat-spinner diameter="24" [attr.aria-label]="t().labs.loading" />
-      <span class="sr-only">{{ t().labs.loading }}</span>
-    </div>
-  } @else if (cw.status === 'error') {
-    <div class="cw-card" role="status" aria-live="polite">
-      <span class="cw-state-text">{{ t().labs.codewarsError }}</span>
-    </div>
-  } @else if (cw.data; as cwData) {
-    <div #cwCard class="cw-card">
-      <div class="cw-left">
-        <span class="cw-rank" [attr.data-rank-color]="cwData.rankColorName">
-          {{ cwData.rank }}
-        </span>
-        <div class="cw-identity">
-          <span class="cw-name">{{ cwData.username }}</span>
-          <span class="cw-platform">Codewars</span>
-        </div>
-      </div>
-      <div class="cw-stats">
-        <div class="cw-stat">
-          <span class="cw-stat-value">{{ cwData.completed }}</span>
-          <span class="cw-stat-label">{{ t().labs.codewarsCompleted }}</span>
-        </div>
-        <div class="cw-stat">
-          <span class="cw-stat-value">{{ cwData.attempted }}</span>
-          <span class="cw-stat-label">{{ t().labs.codewarsAttempted }}</span>
-        </div>
-        @if (cwData.languages.length > 0) {
-          <div class="cw-stat">
-            <span class="cw-stat-value">{{ cwData.languages.join(', ') }}</span>
-            <span class="cw-stat-label">{{ t().labs.codewarsLanguages }}</span>
-          </div>
-        }
-      </div>
-      <a
-        mat-stroked-button
-        [href]="cwData.profileUrl"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="cw-link"
-      >
-        {{ t().labs.codewarsProfile }}
-        <mat-icon iconPositionEnd aria-hidden="true">open_in_new</mat-icon>
-        <span class="sr-only">{{ t().a11y.opensInNewTab }}</span>
-      </a>
-    </div>
-  }
-
-  @if (repos.status === 'loading') {
-    <div class="state-center" role="status" aria-live="polite">
-      <mat-spinner diameter="40" [attr.aria-label]="t().labs.loading" />
-      <span class="sr-only">{{ t().labs.loading }}</span>
-    </div>
-  } @else if (repos.status === 'error') {
-    <div class="state-center" role="status" aria-live="polite">
-      <mat-icon aria-hidden="true">error_outline</mat-icon>
-      <p>{{ t().labs.error }}</p>
-    </div>
-  } @else if (repos.data.length === 0) {
-    <div class="state-center" role="status" aria-live="polite">
-      <mat-icon aria-hidden="true">folder_open</mat-icon>
-      <p>{{ t().labs.empty }}</p>
-    </div>
-  } @else {
-    <div class="grid">
-      @for (repo of repos.data; track repo.url) {
-        <mat-card #repoCard>
-          <mat-card-header>
-            <mat-card-title>{{ repo.title }}</mat-card-title>
-            @if (repo.stars > 0) {
-              <span class="stars">
-                <mat-icon aria-hidden="true">star</mat-icon>{{ repo.stars }}
-              </span>
+<section class="section" id="projects" aria-labelledby="projects-title">
+  <h2 class="section__title" id="projects-title">{{ text().title }}</h2>
+  <ul class="projects-grid">
+    @for (project of text().projects; track project.id) {
+      <li>
+        <article tuiCardLarge appearance="neutral" [attr.aria-labelledby]="'project-' + project.id">
+          <header tuiHeader="h5">
+            <hgroup tuiTitle>
+              <h3 [id]="'project-' + project.id">{{ project.title }}</h3>
+              <p tuiSubtitle>{{ project.context }}</p>
+            </hgroup>
+          </header>
+          @if (project.start; as start) {
+            <p class="project-dates">
+              <time [attr.datetime]="start.value">{{ start.label }}</time>
+              <span aria-hidden="true"> – </span>
+              @if (project.end; as end) {
+                <time [attr.datetime]="end.value">{{ end.label }}</time>
+              } @else {
+                <span>{{ project.ongoing }}</span>
+              }
+            </p>
+          }
+          <p tuiDescription>{{ project.description }}</p>
+          <footer class="project-footer">
+            <ul class="project-tags">
+              @for (tag of project.tags; track tag) {
+                <li>
+                  <span tuiBadge appearance="secondary" size="m">{{ tag }}</span>
+                </li>
+              }
+            </ul>
+            @if (project.github; as label) {
+              <a
+                tuiButton
+                appearance="flat"
+                size="s"
+                [href]="githubUrl"
+                target="_blank"
+                rel="noopener"
+              >
+                {{ label }}
+              </a>
             }
-          </mat-card-header>
-          <mat-card-content>
-            <p>{{ repo.description }}</p>
-            @if (repo.tags.length > 0) {
-              <mat-chip-set>
-                @for (tag of repo.tags; track tag) {
-                  <mat-chip>{{ tag }}</mat-chip>
-                }
-              </mat-chip-set>
-            }
-          </mat-card-content>
-          <mat-card-actions>
-            <a mat-button [href]="repo.url" target="_blank" rel="noopener noreferrer">
-              {{ t().labs.viewOnGithub }}
-              <mat-icon iconPositionEnd aria-hidden="true">open_in_new</mat-icon>
-              <span class="sr-only">{{ t().a11y.opensInNewTab }}</span>
-            </a>
-          </mat-card-actions>
-        </mat-card>
-      }
-    </div>
-  }
+          </footer>
+        </article>
+      </li>
+    }
+  </ul>
+  <a
+    tuiButton
+    appearance="secondary"
+    size="m"
+    iconStart="@tui.github"
+    [href]="githubUrl"
+    target="_blank"
+    rel="noopener"
+  >
+    {{ text().moreGithub }}
+  </a>
 </section>

@@ -5,35 +5,20 @@
     <title>Janer Vega — CS student at UIS</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Defaults for the prerendered shell; SeoService rewrites them per language. -->
     <meta
       name="description"
       content="Janer Vega (J4nn) — Computer Science student at the Universidad Industrial de Santander in Bucaramanga. Currently designing the Drive module for COMA with the CALUMET research group."
     />
-    <meta property="og:title" content="Janer Vega — CS student at UIS" />
-    <meta
-      property="og:description"
-      content="Janer Vega (J4nn) — Computer Science student at the Universidad Industrial de Santander in Bucaramanga. Currently designing the Drive module for COMA with the CALUMET research group."
-    />
     <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Janer Vega — CS student at UIS" />
-    <meta
-      name="twitter:description"
-      content="Janer Vega (J4nn) — Computer Science student at the Universidad Industrial de Santander in Bucaramanga. Currently designing the Drive module for COMA with the CALUMET research group."
-    />
-    <meta property="og:url" content="https://www.j4nn.dev/" />
+    <meta property="og:site_name" content="Janer Vega" />
     <meta property="og:image" content="https://www.j4nn.dev/og-default.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Janer Vega's site banner" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://www.j4nn.dev/og-default.png" />
-    <link rel="canonical" href="https://www.j4nn.dev/" />
-    <link
-      rel="alternate"
-      type="application/rss+xml"
-      title="J4nn — Blog"
-      href="https://blog.j4nn.dev/feed.xml"
-    />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script type="application/ld+json">
       {
@@ -55,43 +40,24 @@
           "addressLocality": "Bucaramanga",
           "addressCountry": "CO"
         },
-        "knowsAbout": [
-          "Angular",
-          "TypeScript",
-          "C++",
-          "Python",
-          "React",
-          "Spring Boot",
-          "Node.js",
-          "Django",
-          "Linux",
-          "Docker"
-        ],
         "sameAs": ["https://github.com/J4nnn", "https://www.linkedin.com/in/j4nn/"]
       }
     </script>
-    <link rel="preload" as="image" href="/hero.webp" type="image/webp" fetchpriority="high" />
-    <link
-      rel="preload"
-      as="font"
-      href="/fonts/material-symbols-outlined.woff2"
-      type="font/woff2"
-      crossorigin
-    />
-    <script>
-      (function () {
-        var saved = localStorage.getItem('theme-preference');
-        var dark = saved
-          ? saved === 'dark'
-          : window.matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-        var savedLang = localStorage.getItem('lang-preference');
-        var lang = savedLang || (navigator.language.toLowerCase().startsWith('es') ? 'es' : 'en');
-        document.documentElement.lang = lang;
-      })();
-    </script>
   </head>
   <body>
+    <!-- Apply the saved or system theme before Angular boots, so the prerendered page
+         never flashes light. Same key and attribute TUI_DARK_MODE uses. -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('tuiDark');
+          var dark = saved
+            ? saved === 'true'
+            : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (dark) document.body.setAttribute('tuiTheme', 'dark');
+        } catch (e) {}
+      })();
+    </script>
     <app-root></app-root>
   </body>
 </html>

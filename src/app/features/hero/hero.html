@@ -1,30 +1,61 @@
-<section id="hero">
-  <div class="text">
-    <h1 #heroH1>
-      {{ displayedGreeting() }}
-      @if (!namingStarted()) {
-        <span class="cursor" aria-hidden="true">|</span>
-      }
-      {{ ' '
-      }}<span class="highlight"
-        >{{ displayedName() }}
-        @if (namingStarted()) {
-          <span class="cursor" aria-hidden="true">|</span>
-        }
-      </span>
-    </h1>
-    <p class="username" #username>{{ t().hero.username }}</p>
-    <p class="subtitle" #subtitle>{{ t().hero.subtitle }}</p>
-    <div class="actions" #actions>
-      <button mat-flat-button (click)="scrollTo('projects')">
-        {{ t().hero.viewWork }}<mat-icon iconPositionEnd>arrow_forward</mat-icon>
-      </button>
-      <button mat-stroked-button (click)="scrollTo('contact')">
-        {{ t().hero.contactMe }}<mat-icon iconPositionEnd>alternate_email</mat-icon>
-      </button>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__text">
+    <h1 class="hero__name" id="hero-title">{{ name }}</h1>
+    <p class="hero__role">{{ text().role }}</p>
+    <p class="hero__intro">{{ text().intro }}</p>
+    <p class="hero__location">
+      <tui-icon icon="@tui.map-pin" aria-hidden="true" />
+      {{ text().location }}
+    </p>
+
+    <div class="hero__actions">
+      <a
+        appearance="primary"
+        iconEnd="@tui.arrow-right"
+        tuiButton
+        [routerLink]="home()"
+        [fragment]="'contact'"
+      >
+        {{ text().contactCta }}
+      </a>
+      <a appearance="secondary" tuiButton [routerLink]="home()" [fragment]="'projects'">
+        {{ text().projectsCta }}
+      </a>
     </div>
+
+    <ul class="hero__profiles" [attr.aria-label]="text().profiles">
+      <li>
+        <a
+          appearance="flat"
+          iconStart="@tui.github"
+          rel="noopener"
+          size="s"
+          target="_blank"
+          tuiButton
+          [href]="githubUrl"
+        >
+          {{ text().github }}
+          <span class="visually-hidden">{{ text().newTab }}</span>
+        </a>
+      </li>
+      <li>
+        <a
+          appearance="flat"
+          iconEnd="@tui.external-link"
+          rel="noopener"
+          size="s"
+          target="_blank"
+          tuiButton
+          [href]="linkedinUrl"
+        >
+          {{ text().linkedin }}
+          <span class="visually-hidden">{{ text().newTab }}</span>
+        </a>
+      </li>
+    </ul>
   </div>
-  <div class="portrait" #portrait>
-    <img ngSrc="hero.webp" alt="Janer Vega" width="380" height="380" priority decoding="async" />
+
+  <div class="hero__portrait" tuiAvatar tuiAvatarOutline>
+    <img height="460" src="/hero.webp" width="460" [alt]="text().portraitAlt" />
   </div>
 </section>
