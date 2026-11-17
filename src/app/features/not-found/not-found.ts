@@ -1,35 +1,27 @@
 import { Component, computed, inject } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
+import { TuiButton } from '@taiga-ui/core';
 import { I18nService } from '../../core/i18n.service';
-import { Prompt } from '../../shared/prompt/prompt';
 
 @Component({
   selector: 'app-not-found',
-  imports: [Prompt, RouterLink],
+  imports: [RouterLink, TuiButton],
   template: `
-    <app-prompt>cd {{ path }}</app-prompt>
-    <h1 class="error">zsh: {{ t().notFound.title }}: {{ path }}</h1>
-    <p class="hint">{{ t().notFound.message }}</p>
-    <app-prompt class="next"
-      ><a [routerLink]="home()">{{ t().notFound.back }}</a></app-prompt
-    >
+    <section class="section">
+      <h1 class="section__title">{{ t().notFound.title }}</h1>
+      <p>{{ t().notFound.message }}</p>
+      <a appearance="primary" tuiButton [routerLink]="home()">{{ t().notFound.back }}</a>
+    </section>
   `,
   styles: `
-    .error {
-      margin-top: 0.75rem;
-      color: var(--red);
-    }
-    .hint {
-      color: var(--fg-muted);
-    }
-    .next {
-      margin-top: 2rem;
+    p {
+      margin: 0 0 1.5rem;
+      color: var(--tui-text-secondary);
     }
   `,
 })
 export class NotFound {
   private readonly i18n = inject(I18nService);
-  readonly t = this.i18n.t;
-  readonly path = inject(Router).url;
-  readonly home = computed(() => this.i18n.pathFor(this.i18n.lang()));
+  protected readonly t = this.i18n.t;
+  protected readonly home = computed(() => this.i18n.pathFor(this.i18n.lang()));
 }
