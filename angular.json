@@ -3,7 +3,7 @@
   "version": 1,
   "cli": {
     "packageManager": "bun",
-    "analytics": "bea8513f-314a-42f2-a896-1ca697f93341"
+    "analytics": "5bdb0bb1-4467-4f1e-9b8c-c17e12b78793"
   },
   "newProjectRoot": "projects",
   "projects": {
@@ -39,8 +39,8 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "700kB",
-                  "maximumError": "1MB"
+                  "maximumWarning": "300kB",
+                  "maximumError": "500kB"
                 },
                 {
                   "type": "anyComponentStyle",
