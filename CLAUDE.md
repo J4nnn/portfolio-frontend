@@ -6,11 +6,12 @@ easy to break and expensive to notice.
 
 ## What this is
 
-Personal portfolio for Janer Vega (`j4nn.dev`), designed as a **GNOME terminal
-window running zsh + fastfetch**. The visual reference is `docs/reference.png`
-(kept out of `public/` so it is not deployed). Angular 22, standalone components,
-no UI library, **dark only**, bilingual EN/ES via the URL. The whole site is
-prerendered to static HTML and deployed to Vercel. There is no backend and no blog.
+Personal portfolio for Janer Vega (`j4nn.dev`): a single page with a hero and the
+sections About, Experience, Skills, Projects and Contact. Angular 22, standalone
+components, **Taiga UI 5** as the UI layer, light and dark themes, bilingual EN/ES
+via the URL. The whole site is prerendered to static HTML and deployed to Vercel.
+There is no backend and no blog. Content comes from Janer's CV; the phone number
+in the CV is deliberately **not** published.
 
 ## Commands
 
@@ -60,18 +61,21 @@ TypeScript `>=6.0 <6.1`).
 
 ```
 src/app/
-  app.ts / app.html    window shell: libadwaita headerbar (title, language switch) + terminal body
+  app.ts / app.html    <tui-root> + header + routed page + footer
+  app.config(.server).ts  provideTaiga(); the server config adds provideUniversal()
   app.routes.ts        '' and 'es' -> Home, '**' -> NotFound (all lazy)
   app.routes.server.ts '' and 'es' prerendered; '**' client-rendered (index.csr.html)
   core/
-    config.ts          SITE_CONFIG — single source for handle, URLs, email
-    translations.ts    Translations interface + { en, es } dictionaries, LANG_PATH
-    i18n.service.ts    lang derived from the URL; t() computed; first-visit redirect to /es
+    config.ts          SITE_CONFIG — single source for name, URLs, email
+    translations.ts    shell strings (meta, header, footer, 404), LANG_PATH, SECTION_IDS
+    i18n.service.ts    lang derived from the URL; t(); localize(dict); first-visit redirect
     seo.service.ts     title, description, canonical, OG, hreflang per language
-    clock.service.ts   HH:MM for prompt segments (browser only)
-  features/            home, not-found
-  shared/prompt/       powerline prompt bar + `❯ command` line
-scripts/subset-font.py builds public/fonts/cascadia-code-pl*.woff2
+  shared/header/       sticky tui-app-bar: name, section anchors, language + theme switch
+  shared/footer/
+  features/
+    home/              composes hero + sections in SECTION_IDS order
+    <section>/         <id>.ts/.html/.scss + <id>.i18n.ts (its own { en, es } dictionary)
+    not-found/
 ```
 
 ## Invariants — break these and something silently regresses
@@ -87,28 +91,44 @@ with their own `<html lang>`, title, canonical and hreflang (SeoService). The
 language is *derived* from the router (`langFromUrl`), never stored as app state.
 `localStorage['lang-preference']` only records an explicit switch, so the
 first-visit redirect (`/` → `/es` for Spanish browsers) never overrides it.
-No user-visible string lives in a template: add the key to the `Translations`
-interface first so TypeScript forces both `en` and `es`. Components expose
-`readonly t = inject(I18nService).t`.
+No user-visible string lives in a template. Shell strings go in the `Translations`
+interface (`core/translations.ts`) and are read with `inject(I18nService).t`. Each
+home section owns a typed dictionary in `features/<id>/<id>.i18n.ts`
+(`Record<AppLang, SectionText>`), read with
+`protected readonly text = inject(I18nService).localize(SECTION_I18N)`. The type
+forces both `en` and `es`. In-page links use
+`[routerLink]="home()" [fragment]="id"`, never a bare `href="#id"`: with
+`<base href="/">` that would jump from `/es` to the English page.
 
-**Semantic content, decorative terminal.** The terminal look is decoration over
-real HTML (headings, lists, links). Powerline bars, chevrons and ASCII art are
-`aria-hidden`; the content must read correctly to a screen reader and a crawler
-without the styling. The interactive prompt (planned) is an extra, never the only
-way to reach content.
+**Taiga UI first.** Every UI need goes through Taiga: query the MCP (or load the
+`taiga-ui` skill) and use the real component, directive or `appearance` before
+writing CSS. Never write `Tui*` APIs from memory. Follow the styling ladder in
+`.agents/skills/taiga-ui/references/styling.md`: component → appearance → options
+provider → `--tui-*` token → a few lines of `:host` layout CSS. No `::ng-deep`.
+Icons are Taiga's (`@tui.<lucide-name>`, served from `assets/taiga-ui/icons`);
+check the name exists in `node_modules/@taiga-ui/icons/src/` (there is no
+LinkedIn icon, for example).
 
-**Colors and tokens.** Dark only. All colors are custom properties on `:root` in
-`src/styles.scss` (window chrome, `--fg*`, pastel palette `--red` … `--lavender`,
-`--dot-*`). Never hardcode a hex color in a component style. Text on a pastel
-background uses `--on-accent`.
+**Sections.** Each section is `<section class="section" id="<id>"
+aria-labelledby="<id>-title">` with an `<h2 class="section__title">`; those two
+classes live in `styles.scss` and give every section the same rhythm. Only the
+hero has the page's `<h1>`.
 
-**Font.** Cascadia Code PL (Powerline variant), variable `wght` 200–700, self-hosted
-from Microsoft's GitHub release (v2407.24) and subset by `scripts/subset-font.py`.
-Only the code points listed there exist in the woff2: Latin, punctuation, arrows,
-box drawing, blocks, geometric shapes, braille spinners, `❯`, and Powerline
-`U+E0A0–E0A3, U+E0B0–E0D4`. Using a glyph outside that list silently falls back
-to another font — add the range and rerun the script. Do not add Nerd Font icons
-(private-use glyphs read as garbage to screen readers); use inline SVG.
+**Themes.** Light and dark. `TUI_DARK_MODE` (from `@taiga-ui/core`) is the single
+source: it follows the system until the visitor toggles, then persists to
+`localStorage['tuiDark']`; Taiga mirrors it to `<body tuiTheme="dark">`. The inline
+script in `src/index.html` applies the same key before bootstrap so the
+prerendered page doesn't flash. Never hardcode a color: use `--tui-*` tokens
+(`--tui-text-primary`, `--tui-background-base`, …), which switch with the theme.
+
+**Font.** Manrope (Taiga's typeface), self-hosted from
+`@fontsource-variable/manrope` (listed in `angular.json` styles) instead of the
+Google Fonts import in `@taiga-ui/styles/taiga-ui-fonts.css`, which stays out of
+the build. `styles.scss` points `--tui-typography-family-*` at `'Manrope Variable'`.
+
+**SSR.** Taiga reads `matchMedia`, storage and other browser globals at startup;
+`provideUniversal()` (`@ng-web-apis/universal`) in `app.config.server.ts` stubs
+them for prerendering. Specs that render Taiga components need `provideTaiga()`.
 
 **Motion.** Every animation respects `prefers-reduced-motion` (global override in
 `styles.scss`; JS-driven effects must check it too). Animations only reveal text
@@ -130,7 +150,7 @@ stay: `/es/index.html` references hashed assets relatively.
 
 - Standalone components, `inject()` over constructor parameters. OnPush is the
   default in Angular 22 — don't add `changeDetection` unless you need `Eager`.
-- File and class naming has no `.component` suffix: `prompt.ts` exporting `class Prompt`.
+- File and class naming has no `.component` suffix: `header.ts` exporting `class Header`.
 - Built-in control flow (`@if`, `@for`), signals (`signal`, `computed`, `toSignal`)
   for state; HTTP services cache with `shareReplay(1)` and `retry(1)`.
 - Prettier: 100 columns, single quotes, Angular parser for HTML.
@@ -138,9 +158,11 @@ stay: `/es/index.html` references hashed assets relatively.
 
 ## Don't
 
-- Don't add Angular Material/CDK or another UI kit, NgModules, `*ngIf`/`*ngFor`.
+- Don't add Angular Material or another UI kit next to Taiga, NgModules, `*ngIf`/`*ngFor`.
 - Don't hardcode usernames, URLs, or the email address — use `SITE_CONFIG`.
 - Don't add a translated string in only one language.
 - Don't introduce runtime data fetching that the prerender step depends on.
 - Don't use caret/tilde ranges in `package.json`; don't commit `package-lock.json`.
-- Don't hand-edit `public/fonts/*.woff2` — regenerate with `scripts/subset-font.py`.
+- Don't publish the phone number from the CV.
+- Commits: small and focused (one feature or part each), conventional, English,
+  subject line only — no body.
