@@ -25,4 +25,5 @@ bun run build         # prerender to dist/portfolio/browser
 bun run test          # unit tests (CI=1 to run once)
 bun run lint
 bun run format        # format:check is what CI runs
+bun run generate:og   # regenerate public/og-default.png
 ```

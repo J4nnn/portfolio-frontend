@@ -137,8 +137,9 @@ that is already in the prerendered HTML.
 **SEO.** `src/index.html` hardcodes defaults (description, OG image, JSON-LD) for
 the shell; SeoService overrides the per-language tags. Keep `SITE_CONFIG` and
 `index.html` in sync. `public/sitemap.xml` lists `/` and `/es` with hreflang and is
-hand-maintained (two URLs). `public/og-default.png` is still the old Material
-banner and must be regenerated for the new look.
+hand-maintained (two URLs). `public/og-default.png` is rendered from
+`scripts/generate-og.ts` (`bun run generate:og`) using Taiga's light-theme tokens
+and Manrope.
 
 **Vercel.** `vercel.json` 301-redirects the retired blog (`blog.j4nn.dev/*`,
 `/blog`, `/blog/*`, `/feed.xml`) to the home page, and rewrites everything else
