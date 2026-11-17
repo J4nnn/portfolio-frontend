@@ -1,72 +1,29 @@
 # Portfolio Frontend
 
-Personal portfolio built with Angular 21, Angular Material, and GSAP.
+Personal site of Janer Vega ([j4nn.dev](https://www.j4nn.dev)): a bilingual (EN/ES)
+single-page portfolio with light and dark themes.
 
-## Features
+## Stack
 
-- Standalone Angular architecture (no NgModules).
-- Bilingual UI (English/Spanish) with signal-based i18n.
-- Light/dark theme toggle with preference persistence.
-- Animated sections and transitions using GSAP.
-- Dynamic Labs section fed by GitHub and Codewars APIs.
-- Markdown-first blog with lazy-loaded routes (`/blog`, `/blog/:slug`).
+- Angular 22 (standalone, zoneless, signals), prerendered to static HTML
+- Taiga UI 5 (components, theming, icons)
+- Manrope, self-hosted via Fontsource
+- Vitest via `ng test`, ESLint, Prettier
+- Bun as package manager, deployed on Vercel
 
-## Tech Stack
-
-- Angular 21
-- TypeScript
-- Angular Material (M3)
-- GSAP
-- Vitest (via `ng test`)
-
-## Project Structure
-
-```text
-src/app/
-  core/       # i18n, theme, API services, animations, blog service
-  features/   # home, hero, about, projects, contact, blog
-  shared/     # navbar, footer, section navigation
-
-public/blog/
-  index.json  # post metadata
-  posts/      # markdown files
-```
-
-## Getting Started
-
-Install dependencies:
+## Getting started
 
 ```bash
 bun install
+bun run start   # http://localhost:4200 (Spanish at /es)
 ```
-
-Start the dev server:
-
-```bash
-bun run start
-```
-
-Open `http://localhost:4200/`.
 
 ## Scripts
 
 ```bash
-bun run start  # ng serve
-bun run build  # production build to dist/
-bun run watch  # development build in watch mode
-bun run test   # run unit tests
+bun run build         # prerender to dist/portfolio/browser
+bun run test          # unit tests (CI=1 to run once)
+bun run lint
+bun run format        # format:check is what CI runs
+bun run generate:og   # regenerate public/og-default.png
 ```
-
-## External Data Sources
-
-- GitHub repositories: `src/app/core/github.service.ts`
-- Codewars stats: `src/app/core/codewars.service.ts`
-- Blog content index: `public/blog/index.json`
-
-Update usernames there if you want to point the portfolio to another profile.
-
-## Writing Blog Posts
-
-1. Add metadata to `public/blog/index.json`.
-2. Create a markdown file in `public/blog/posts/` named `<slug>.md`.
-3. Keep `slug` in `index.json` aligned with the markdown filename.

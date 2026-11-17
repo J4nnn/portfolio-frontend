@@ -1,0 +1,35 @@
+# Netlify deploy previews for pull requests. Production is on Vercel (vercel.json);
+# keep the two in step. Settings here override the site's UI build settings.
+
+[build]
+  # Install from bun.lock (Netlify does not detect it and would fall back to npm).
+  command = "bun install --frozen-lockfile && bun run build"
+  publish = "dist/portfolio/browser"
+
+[build.environment]
+  # Angular 22 needs Node ^22.22.3 || ^24.15.0 || >=26; keep BUN_VERSION equal to
+  # packageManager in package.json and mise.toml.
+  NODE_VERSION = "24"
+  BUN_VERSION = "1.4.4"
+
+# The retired blog, as in vercel.json.
+[[redirects]]
+  from = "/blog"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/feed.xml"
+  to = "/"
+  status = 301
+
+# Anything not prerendered gets the client-rendered shell, which shows the 404 page.
+[[redirects]]
+  from = "/*"
+  to = "/index.csr.html"
+  status = 404

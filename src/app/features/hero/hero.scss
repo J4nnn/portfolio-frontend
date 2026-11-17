@@ -1,97 +1,83 @@
-section {
-  position: relative;
-  min-height: 100dvh;
-  display: flex;
-  flex-direction: row;
+:host {
+  display: block;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(2rem, 6vw, 4rem);
   align-items: center;
-  justify-content: center;
-  gap: 4rem;
-  padding: 0 4rem;
-  max-width: 1100px;
-  margin: 0 auto;
-  scroll-snap-align: start;
+  padding-block: clamp(3rem, 10vw, 6rem);
 }
 
-.text {
-  flex: 1;
-  min-width: 0;
-}
-
-h1 {
-  font-size: clamp(2.6rem, 5.5vw, 4rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-  margin: 0 0 0.5rem;
-  font-family: 'Crimson Pro', serif;
-}
-
-.highlight {
-  color: var(--mat-sys-primary);
-}
-
-.cursor {
-  display: inline-block;
-  font-weight: 300;
-  animation: blink 1s step-end infinite;
-}
-
-@keyframes blink {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0;
-  }
-}
-
-.username {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.85rem;
-  color: var(--mat-sys-primary);
-  opacity: 0.75;
-  margin: 0 0 0.75rem;
-  letter-spacing: 0.02em;
-}
-
-.subtitle {
-  font-size: 1.1rem;
-  font-weight: 300;
-  color: var(--mat-sys-on-surface-variant);
-  margin: 0 0 2.5rem;
-}
-
-.actions {
-  display: flex;
+.hero__text {
+  display: grid;
+  justify-items: start;
   gap: 1rem;
+}
+
+.hero__name {
+  margin: 0;
+  font: var(--tui-typography-heading-h1);
+  color: var(--tui-text-primary);
+}
+
+.hero__role {
+  margin: 0;
+  font: var(--tui-typography-heading-h5);
+  color: var(--tui-text-action);
+}
+
+.hero__intro {
+  max-inline-size: 38rem;
+  margin: 0;
+  font: var(--tui-typography-body-l);
+  color: var(--tui-text-secondary);
+}
+
+.hero__location {
+  display: inline-flex;
+  gap: 0.375rem;
+  align-items: center;
+  margin: 0;
+  font: var(--tui-typography-body-m);
+  color: var(--tui-text-secondary);
+}
+
+.hero__actions {
+  display: flex;
   flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block-start: 0.5rem;
 }
 
-.portrait {
-  flex-shrink: 0;
-  width: 380px;
-  height: 380px;
-  border-radius: 40% 60% 55% 45% / 50% 45% 55% 50%;
-  overflow: hidden;
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
+.hero__profiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0;
+  margin: 0 0 0 -0.5rem;
+  list-style: none;
 }
 
-@media (max-width: 768px) {
-  section {
-    flex-direction: column-reverse;
-    padding: 6rem 2rem 2rem;
-    gap: 2rem;
-    justify-content: center;
+// The portrait is Taiga's avatar, larger than its biggest preset (xxl). The box is
+// sized with public properties so it holds even if Taiga renames its private
+// --t-size; --t-size is still set so the avatar's internal calculations agree.
+.hero__portrait[tuiAvatar] {
+  --portrait-size: clamp(10rem, 26vw, 18rem);
+  --t-size: var(--portrait-size);
+
+  inline-size: var(--portrait-size);
+  min-inline-size: var(--portrait-size);
+  block-size: var(--portrait-size);
+}
+
+@media (max-width: 47.9375rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .portrait {
-    width: 220px;
-    height: 220px;
+  .hero__portrait {
+    grid-row: 1;
   }
 }

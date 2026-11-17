@@ -1,156 +1,70 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ElementRef } from '@angular/core';
-import { Experience, EXPERIENCE_ENTRIES, formatTimelineDate } from './experience';
-import { I18nService } from '../../core/i18n.service';
-import { prefersReducedMotion } from '../../core/animations';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter, Router } from '@angular/router';
+import { provideTaiga } from '@taiga-ui/core';
+import { Experience } from './experience';
 
 describe('Experience', () => {
-  let fixture: ComponentFixture<Experience>;
-  let component: Experience;
-  let i18n: I18nService;
-
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Experience],
+      providers: [
+        provideRouter([
+          { path: '', component: Experience },
+          { path: 'es', component: Experience },
+        ]),
+        provideTaiga(),
+      ],
     }).compileComponents();
-
-    fixture = TestBed.createComponent(Experience);
-    component = fixture.componentInstance;
-    i18n = TestBed.inject(I18nService);
-    i18n.setLang('en');
-    fixture.detectChanges();
   });
 
-  it('should create the experience component', () => {
-    expect(component).toBeTruthy();
-  });
-
-  it('exposes the entries in the intended order matching EXPERIENCE_ENTRIES', () => {
-    const items = component.items();
-    expect(items.length).toBe(EXPERIENCE_ENTRIES.length);
-    expect(items.length).toBeGreaterThanOrEqual(3);
-
-    for (let i = 0; i < items.length; i++) {
-      expect(items[i].id).toBe(EXPERIENCE_ENTRIES[i].id);
-      expect(items[i].start).toBe(EXPERIENCE_ENTRIES[i].start);
-      expect(items[i].end).toBe(EXPERIENCE_ENTRIES[i].end);
-    }
-  });
-
-  it('renders every timeline entry in the DOM with role, organization, date, and description', () => {
+  it('renders the three roles newest first with semantic dates in English', async () => {
+    const fixture = TestBed.createComponent(Experience);
+    await TestBed.inject(Router).navigateByUrl('/');
+    await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
-    const items = el.querySelectorAll<HTMLLIElement>('.timeline-item');
-    expect(items.length).toBe(EXPERIENCE_ENTRIES.length);
 
-    const roles = Array.from(el.querySelectorAll('.timeline-role')).map((r) =>
-      r.textContent?.trim(),
-    );
-    const orgs = Array.from(el.querySelectorAll('.timeline-org')).map((o) => o.textContent?.trim());
-    const dates = Array.from(el.querySelectorAll('.timeline-date')).map((d) =>
-      d.textContent?.trim(),
-    );
-    const descs = Array.from(el.querySelectorAll('.timeline-description')).map((d) =>
-      d.textContent?.trim(),
-    );
-
-    for (let i = 0; i < EXPERIENCE_ENTRIES.length; i++) {
-      expect(roles[i]).toBe(EXPERIENCE_ENTRIES[i].en.role);
-      expect(orgs[i]).toBe(EXPERIENCE_ENTRIES[i].en.org);
-      expect(descs[i]).toBe(EXPERIENCE_ENTRIES[i].en.description);
-      expect(dates[i]).toContain('—');
-    }
+    expect(el.querySelector('h2')?.textContent).toBe('Experience');
+    expect(Array.from(el.querySelectorAll('h3'), (heading) => heading.textContent)).toEqual([
+      'QA Analyst',
+      'Front-end Developer',
+      'Systems Administrator',
+    ]);
+    expect(el.querySelectorAll('.timeline__organization')).toHaveLength(3);
+    expect(el.textContent).toContain('Universidad Industrial de Santander');
+    expect(el.textContent).toContain('Present');
+    expect(el.textContent).toContain('human resources');
+    expect(el.textContent).toContain('OpenStack');
+    expect(Array.from(el.querySelectorAll('time'), (time) => time.dateTime)).toEqual([
+      '2026-09',
+      '2026-02',
+      '2026-08',
+      '2024-02',
+      '2024-05',
+    ]);
+    expect(el.querySelector('.timeline__entry')?.textContent).toContain('tracking bugs');
   });
 
-  it('marks current roles clearly and formats dates with Present', () => {
-    const items = component.items();
-    const currentItems = items.filter((item) => item.current);
-    expect(currentItems.length).toBeGreaterThan(0);
+  it('updates roles, descriptions and dates when navigating to Spanish', async () => {
+    const fixture = TestBed.createComponent(Experience);
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl('/');
+    await fixture.whenStable();
+    await router.navigateByUrl('/es');
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
 
-    for (const item of currentItems) {
-      expect(item.dateRange).toContain('Present');
-    }
-
-    const pastItems = items.filter((item) => !item.current);
-    expect(pastItems.length).toBeGreaterThan(0);
-    for (const item of pastItems) {
-      expect(item.dateRange).not.toContain('Present');
-    }
-  });
-
-  it('updates localized content and date range when language toggles to Spanish', () => {
-    i18n.setLang('es');
-    fixture.detectChanges();
-
-    const items = component.items();
-    for (let i = 0; i < items.length; i++) {
-      expect(items[i].role).toBe(EXPERIENCE_ENTRIES[i].es.role);
-      expect(items[i].org).toBe(EXPERIENCE_ENTRIES[i].es.org);
-      expect(items[i].description).toBe(EXPERIENCE_ENTRIES[i].es.description);
-    }
-
-    const currentItems = items.filter((item) => item.current);
-    for (const item of currentItems) {
-      expect(item.dateRange).toContain('Presente');
-    }
-  });
-
-  it('formatTimelineDate formats YYYY-MM and YYYY correctly for both languages', () => {
-    expect(formatTimelineDate('2024-03', 'en')).toBe('Mar 2024');
-    expect(formatTimelineDate('2024', 'en')).toBe('2024');
-    const esFormatted = formatTimelineDate('2024-03', 'es');
-    expect(esFormatted.toLowerCase()).toContain('mar');
-    expect(esFormatted).toContain('2024');
-  });
-
-  it('resolves view queries to native elements', () => {
-    const h2Ref = component['h2Ref']();
-    expect(h2Ref).toBeInstanceOf(ElementRef);
-    expect(h2Ref?.nativeElement).toBeInstanceOf(HTMLElement);
-
-    const itemsRef = component['itemsRef']();
-    expect(itemsRef.length).toBe(EXPERIENCE_ENTRIES.length);
-    for (const itemRef of itemsRef) {
-      expect(itemRef).toBeInstanceOf(ElementRef);
-      expect(itemRef.nativeElement).toBeInstanceOf(HTMLElement);
-      expect(itemRef.nativeElement.tagName.toLowerCase()).toBe('li');
-    }
-  });
-
-  it('cleans up animation context without error upon destroy', () => {
-    expect(() => fixture.destroy()).not.toThrow();
-  });
-
-  it('skips animation and leaves content visible when prefersReducedMotion is true', () => {
-    // Save the real function, not a wrapper that re-reads window.matchMedia — restoring such a
-    // wrapper makes it call itself and any later matchMedia() recurses until the stack blows.
-    const originalMatchMedia = window.matchMedia.bind(window);
-    try {
-      window.matchMedia = (query: string) => ({
-        matches: query.includes('prefers-reduced-motion'),
-        media: query,
-        onchange: null,
-        addListener: () => {},
-        removeListener: () => {},
-        addEventListener: () => {},
-        removeEventListener: () => {},
-        dispatchEvent: () => false,
-      });
-
-      expect(prefersReducedMotion()).toBe(true);
-
-      const testFixture = TestBed.createComponent(Experience);
-      const testComp = testFixture.componentInstance;
-      testFixture.detectChanges();
-
-      const h2 = testComp['h2Ref']()?.nativeElement;
-      const firstItem = testComp['itemsRef']()[0]?.nativeElement;
-
-      expect(h2?.style.opacity).not.toBe('0');
-      expect(firstItem?.style.opacity).not.toBe('0');
-
-      testFixture.destroy();
-    } finally {
-      window.matchMedia = originalMatchMedia;
-    }
+    expect(el.querySelector('h2')?.textContent).toBe('Experiencia');
+    expect(Array.from(el.querySelectorAll('h3'), (heading) => heading.textContent)).toEqual([
+      'Analista QA',
+      'Desarrollador Front-end',
+      'Administrador de Sistemas',
+    ]);
+    expect(el.textContent).toContain('Actualidad');
+    expect(el.textContent).toContain('Ago 2026');
+    expect(el.textContent).toContain('Diseño y ejecución de casos de prueba');
+    expect(el.textContent).toContain('recursos humanos');
+    expect(el.textContent).toContain('estudiantes y docentes');
+    expect(el.textContent).toContain('Pruebas');
+    expect(el.textContent).not.toContain('Present');
   });
 });

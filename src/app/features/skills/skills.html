@@ -1,20 +1,28 @@
-<section id="skills">
-  <h2 #titleHeading><mat-icon>build</mat-icon>{{ t().skills.title }}</h2>
-  <div class="categories">
-    @for (cat of categories(); track cat.key) {
-      <div #categoryGroup class="category">
-        <h3>{{ cat.title }}</h3>
-        <ul class="chips">
-          @for (skill of cat.skills; track skill.name) {
-            <li class="chip">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path [attr.d]="skill.icon" />
-              </svg>
-              <span>{{ skill.name }}</span>
+<section class="section" id="skills" aria-labelledby="skills-title">
+  <h2 class="section__title" id="skills-title">{{ text().title }}</h2>
+
+  <div class="skills__grid">
+    @for (category of categories; track category.id) {
+      <article
+        tuiCardLarge
+        class="skills__group"
+        [attr.aria-labelledby]="'skills-cat-' + category.id"
+      >
+        <header tuiHeader class="skills__header">
+          <tui-icon class="skills__icon" aria-hidden="true" [icon]="category.icon" />
+          <h3 tuiTitle [id]="'skills-cat-' + category.id">
+            {{ text().categories[category.id] }}
+          </h3>
+        </header>
+
+        <ul class="skills__items" [attr.aria-labelledby]="'skills-cat-' + category.id">
+          @for (item of category.items; track item) {
+            <li class="skills__item">
+              <span tuiChip>{{ item }}</span>
             </li>
           }
         </ul>
-      </div>
+      </article>
     }
   </div>
 </section>

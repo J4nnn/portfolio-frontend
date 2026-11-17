@@ -1,7 +1,26 @@
-<section id="about">
-  <h2 #titleHeading><mat-icon>person</mat-icon>{{ t().about.title }}</h2>
-  <div class="content">
-    <p #para>{{ t().about.p1 }}</p>
-    <p #para>{{ t().about.p2 }}</p>
+<section class="section" id="about" aria-labelledby="about-title">
+  <h2 class="section__title" id="about-title">{{ text().title }}</h2>
+
+  <div class="about__content">
+    <div class="about__summary">
+      @for (paragraph of text().paragraphs; track paragraph) {
+        <p>{{ paragraph }}</p>
+      }
+    </div>
+
+    <ul class="about__facts" [attr.aria-label]="text().factsLabel">
+      @for (fact of text().facts; track fact.label) {
+        <li appearance="neutral" tuiCardLarge="compact" tuiCell="l">
+          <span appearance="secondary" [tuiAvatar]="fact.icon" aria-hidden="true"></span>
+          <div tuiTitle>
+            <span tuiSubtitle>{{ fact.label }}</span>
+            <strong>{{ fact.value }}</strong>
+            @if (fact.detail) {
+              <span tuiSubtitle>{{ fact.detail }}</span>
+            }
+          </div>
+        </li>
+      }
+    </ul>
   </div>
 </section>

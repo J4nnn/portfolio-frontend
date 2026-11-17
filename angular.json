@@ -3,7 +3,7 @@
   "version": 1,
   "cli": {
     "packageManager": "bun",
-    "analytics": "bea8513f-314a-42f2-a896-1ca697f93341"
+    "analytics": "5bdb0bb1-4467-4f1e-9b8c-c17e12b78793"
   },
   "newProjectRoot": "projects",
   "projects": {
@@ -30,16 +30,25 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "**/*",
+                "input": "node_modules/@taiga-ui/icons/src",
+                "output": "assets/taiga-ui/icons"
               }
             ],
-            "styles": ["src/styles.scss"]
+            "styles": [
+              "node_modules/@taiga-ui/styles/taiga-ui-theme.css",
+              "node_modules/@fontsource-variable/manrope/index.css",
+              "src/styles.scss"
+            ]
           },
           "configurations": {
             "production": {
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "700kB",
+                  "maximumWarning": "600kB",
                   "maximumError": "1MB"
                 },
                 {
@@ -73,7 +82,9 @@
         "test": {
           "builder": "@angular/build:unit-test",
           "options": {
-            "setupFiles": ["src/test-setup.ts"]
+            "setupFiles": [
+              "src/test-setup.ts"
+            ]
           }
         }
       }
