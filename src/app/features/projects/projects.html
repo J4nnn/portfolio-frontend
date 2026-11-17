@@ -1,3 +1,61 @@
 <section class="section" id="projects" aria-labelledby="projects-title">
   <h2 class="section__title" id="projects-title">{{ text().title }}</h2>
+  <ul class="projects-grid">
+    @for (project of text().projects; track project.id) {
+      <li>
+        <article tuiCardLarge appearance="neutral" [attr.aria-labelledby]="'project-' + project.id">
+          <header tuiHeader="h5">
+            <hgroup tuiTitle>
+              <h3 [id]="'project-' + project.id">{{ project.title }}</h3>
+              <p tuiSubtitle>{{ project.context }}</p>
+            </hgroup>
+          </header>
+          @if (project.start; as start) {
+            <p class="project-dates">
+              <time [attr.datetime]="start.value">{{ start.label }}</time>
+              <span aria-hidden="true"> – </span>
+              @if (project.end; as end) {
+                <time [attr.datetime]="end.value">{{ end.label }}</time>
+              } @else {
+                <span>{{ project.ongoing }}</span>
+              }
+            </p>
+          }
+          <p tuiDescription>{{ project.description }}</p>
+          <footer class="project-footer">
+            <ul class="project-tags">
+              @for (tag of project.tags; track tag) {
+                <li>
+                  <span tuiBadge appearance="secondary" size="m">{{ tag }}</span>
+                </li>
+              }
+            </ul>
+            @if (project.github; as label) {
+              <a
+                tuiButton
+                appearance="flat"
+                size="s"
+                [href]="githubUrl"
+                target="_blank"
+                rel="noopener"
+              >
+                {{ label }}
+              </a>
+            }
+          </footer>
+        </article>
+      </li>
+    }
+  </ul>
+  <a
+    tuiButton
+    appearance="secondary"
+    size="m"
+    iconStart="@tui.github"
+    [href]="githubUrl"
+    target="_blank"
+    rel="noopener"
+  >
+    {{ text().moreGithub }}
+  </a>
 </section>
