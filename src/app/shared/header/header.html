@@ -13,7 +13,6 @@
 
   <button
     appearance="flat"
-    iconStart="@tui.menu"
     size="s"
     tuiDropdownAlign="end"
     tuiDropdownRole="menu"
@@ -22,11 +21,12 @@
     type="button"
     class="menu"
     [tuiAppearanceState]="menuOpen() ? 'active' : null"
+    [iconStart]="menuOpen() ? '@tui.x' : '@tui.menu'"
     [tuiDropdown]="menu"
-    [title]="t().header.menu"
+    [title]="menuLabel()"
     [(tuiDropdownOpen)]="menuOpen"
   >
-    {{ t().header.menu }}
+    {{ menuLabel() }}
   </button>
   <ng-template #menu>
     <tui-data-list [attr.aria-label]="t().header.nav">

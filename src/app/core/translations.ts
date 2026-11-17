@@ -23,7 +23,8 @@ export interface Translations {
     home: string;
     nav: string;
     sections: Record<SectionId, string>;
-    menu: string;
+    openMenu: string;
+    closeMenu: string;
     langSwitch: string;
     toLight: string;
     toDark: string;
@@ -56,7 +57,8 @@ export const translations: Record<AppLang, Translations> = {
         projects: 'Projects',
         contact: 'Contact',
       },
-      menu: 'Open the section menu',
+      openMenu: 'Open the section menu',
+      closeMenu: 'Close the section menu',
       langSwitch: 'Leer en español',
       toLight: 'Switch to light theme',
       toDark: 'Switch to dark theme',
@@ -87,7 +89,8 @@ export const translations: Record<AppLang, Translations> = {
         projects: 'Proyectos',
         contact: 'Contacto',
       },
-      menu: 'Abrir el menú de secciones',
+      openMenu: 'Abrir el menú de secciones',
+      closeMenu: 'Cerrar el menú de secciones',
       langSwitch: 'Read in English',
       toLight: 'Cambiar a tema claro',
       toDark: 'Cambiar a tema oscuro',
