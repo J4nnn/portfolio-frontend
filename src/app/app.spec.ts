@@ -4,7 +4,11 @@ import { provideTaiga } from '@taiga-ui/core';
 import { App } from './app';
 import { routes } from './app.routes';
 
-describe('App', () => {
+// These specs render the whole routed page (every section, lazily loaded). The first
+// render compiles all of it, which can exceed Vitest's 5s default on a busy machine.
+const PAGE_RENDER_TIMEOUT_MS = 20_000;
+
+describe('App', { timeout: PAGE_RENDER_TIMEOUT_MS }, () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
