@@ -1,7 +1,7 @@
 // Global styles. Colors, radii and shadows come from Taiga's --tui-* tokens, which
 // switch with the theme (light / dark); never hardcode a color in a component.
 //
-// Brand: headings in Jaini Purva, body text in Aref Ruqaa (self-hosted from
+// Brand: headings in Jaini Purva, body and UI text in IBM Plex Sans (self-hosted from
 // @fontsource, listed in angular.json). Colors come from the GNOME HIG palette
 // (https://developer.gnome.org/hig/reference/palette.html): the --gnome-* custom
 // properties below are that palette verbatim, and the --tui-* tokens are mapped onto
@@ -55,7 +55,7 @@
   --gnome-dark-5: #000000;
 
   --tui-typography-family-display: 'Jaini Purva', system-ui, sans-serif;
-  --tui-typography-family-text: 'Aref Ruqaa', Georgia, serif;
+  --tui-typography-family-text: 'IBM Plex Sans Variable', system-ui, sans-serif;
 
   --page-max-width: 72rem;
   --page-gutter: clamp(1rem, 4vw, 2.5rem);
@@ -170,6 +170,7 @@ html {
 body {
   margin: 0;
   // Jaini Purva ships a single weight: render it as designed instead of a faux bold.
+  // IBM Plex Sans is variable (100-700), so its bold is real and unaffected.
   font-synthesis-weight: none;
 }
 
