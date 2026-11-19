@@ -84,8 +84,13 @@
   // Accent ring with a gap of page background. TuiAvatarOutline would be the Taiga
   // way, but its ring is drawn on ::after, which TuiIcons hides on an image avatar
   // with no end icon; an outline follows the round shape and needs no mask.
-  outline: 0.1875rem solid var(--section-accent);
-  outline-offset: 0.3125rem;
+  // The margin keeps the ring, which takes no layout space, inside the page gutter.
+  --portrait-ring: 0.1875rem;
+  --portrait-gap: 0.3125rem;
+
+  margin: calc(var(--portrait-ring) + var(--portrait-gap));
+  outline: var(--portrait-ring) solid var(--section-accent);
+  outline-offset: var(--portrait-gap);
 }
 
 @media (max-width: 47.9375rem) {
