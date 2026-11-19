@@ -1,0 +1,41 @@
+// Full-bleed band in the alternate surface (the host spans the viewport), with
+// the content centered in the page column.
+:host {
+  display: block;
+  background: var(--tui-background-base-alt);
+  border-block-start: 1px solid var(--tui-border-normal);
+  color: var(--tui-text-secondary);
+  font: var(--tui-typography-body-s);
+}
+
+.footer {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  max-inline-size: var(--page-max-width);
+  margin-inline: auto;
+  padding: 1.75rem var(--page-gutter) 2rem;
+  text-align: center;
+}
+
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1rem;
+}
+
+.footer__copy {
+  margin: 0;
+}
