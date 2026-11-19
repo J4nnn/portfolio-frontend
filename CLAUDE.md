@@ -121,11 +121,15 @@ script in `src/index.html` applies the same key before bootstrap so the
 prerendered page doesn't flash. Never hardcode a color: use `--tui-*` tokens
 (`--tui-text-primary`, `--tui-background-base`, …), which switch with the theme.
 
-**Font.** Brand fonts: **Jaini Purva** for headings (`--tui-typography-family-display`)
-and **Aref Ruqaa** for body text (`--tui-typography-family-text`), self-hosted from
-`@fontsource/jaini-purva` and `@fontsource/aref-ruqaa` (their `latin.css`, listed in
-`angular.json` styles). Taiga's Google Fonts import (`taiga-ui-fonts.css`) stays out of
-the build. Jaini Purva has a single weight, so `body` sets `font-synthesis-weight: none`.
+**Font.** **Jaini Purva** for headings (`--tui-typography-family-display`) and
+**IBM Plex Sans** for body and UI text (`--tui-typography-family-text`, chosen for
+legibility at 12–14px), self-hosted from `@fontsource/jaini-purva` (`latin.css`) and
+`@fontsource-variable/ibm-plex-sans` (`wght.css`; `unicode-range` means browsers only
+fetch the subsets a page uses), both listed in `angular.json` styles. Taiga's Google
+Fonts import (`taiga-ui-fonts.css`) stays out of the build. Jaini Purva has a single
+weight, so `body` sets `font-synthesis-weight: none`. Jaini Purva reads best large: the
+hero name and `.section__title` start from Taiga's h1/h3 tokens and override
+`font-size` with a `clamp()`.
 
 **Palette.** Colors are the GNOME HIG palette
 (https://developer.gnome.org/hig/reference/palette.html). `styles.scss` declares it
@@ -146,7 +150,8 @@ the shell; SeoService overrides the per-language tags. Keep `SITE_CONFIG` and
 `index.html` in sync. `public/sitemap.xml` lists `/` and `/es` with hreflang and is
 hand-maintained (two URLs). `public/og-default.png` is rendered from
 `scripts/generate-og.ts` (`bun run generate:og`) using the light theme's GNOME colors
-(parsed from `styles.scss`) and the brand fonts.
+(parsed from `styles.scss`) and the site fonts (static TTFs of Jaini Purva and IBM
+Plex Sans fetched from Fontsource's CDN at the versions in `package.json`).
 
 **Vercel.** `vercel.json` 301-redirects the retired blog (`blog.j4nn.dev/*`,
 `/blog`, `/blog/*`, `/feed.xml`) to the home page, and rewrites everything else
