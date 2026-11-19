@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { provideTaiga } from '@taiga-ui/core';
+import { provideAppIcons } from '../../core/icons';
 import { Skills } from './skills';
 import { SKILL_CATEGORIES } from './skills.i18n';
 
@@ -14,6 +15,7 @@ describe('Skills', () => {
           { path: 'es', component: Skills },
         ]),
         provideTaiga(),
+        provideAppIcons(),
       ],
     }).compileComponents();
   });
@@ -38,9 +40,27 @@ describe('Skills', () => {
     const chips = Array.from(el.querySelectorAll('ul li [tuiChip]')).map((c) =>
       c.textContent?.trim(),
     );
-    const expectedItems = SKILL_CATEGORIES.flatMap((c) => c.items);
+    const expectedItems = SKILL_CATEGORIES.flatMap((c) => c.items.map((i) => i.name));
     expect(chips).toEqual(expectedItems);
     expect(el.querySelectorAll('tui-icon').length).toBe(SKILL_CATEGORIES.length);
+  });
+
+  it('shows a decorative logo at the start of every skill chip', async () => {
+    const el = await render('/');
+    const items = SKILL_CATEGORIES.flatMap((c) => c.items);
+    const chips = Array.from(el.querySelectorAll<HTMLElement>('ul li [tuiChip]'));
+
+    expect(chips.length).toBe(items.length);
+    chips.forEach((chip, index) => {
+      const icon = chip.style.getPropertyValue('--t-icon-start');
+      // The icon is the chip's ::before mask: no element, so nothing for assistive tech to read.
+      expect(chip.children.length).toBe(0);
+      expect(icon).not.toBe('');
+      if (items[index].icon.startsWith('@tui.si-')) {
+        // Simple Icons logos come from the bundled registry, not from the asset folder.
+        expect(icon).toContain('data:image/svg+xml');
+      }
+    });
   });
 
   it('renders category labels in Spanish when navigating to /es', async () => {
