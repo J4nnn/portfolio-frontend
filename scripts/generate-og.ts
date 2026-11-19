@@ -7,14 +7,15 @@
  *   bun run generate:og
  *
  * Colors are the light theme's GNOME palette entries, read from the --gnome-*
- * custom properties in src/styles.scss. Fonts are the brand's: Jaini Purva for the
- * name, Aref Ruqaa for the rest.
+ * custom properties in src/styles.scss. Fonts are the site's: Jaini Purva for the
+ * name, IBM Plex Sans for the rest.
  *
  * Font format note:
- * The @fontsource packages only ship WOFF/WOFF2, and @resvg/resvg-js 2.6.2 only
- * accepts uncompressed TrueType/OpenType via `font.fontFiles`. So this script
- * fetches the matching static TTFs from Fontsource's CDN (pinned to the exact
- * versions in package.json) on first run and caches them under
+ * The @fontsource packages only ship WOFF/WOFF2 (and the variable ones only
+ * variable WOFF2), and @resvg/resvg-js 2.6.2 only accepts uncompressed static
+ * TrueType/OpenType via `font.fontFiles`. So this script fetches the matching
+ * static TTFs from Fontsource's CDN (pinned to the exact versions of the packages
+ * in package.json) on first run and caches them under
  * node_modules/.cache/og-fonts.
  */
 
@@ -34,11 +35,11 @@ const WIDTH = SITE_CONFIG.defaultOgImageWidth;
 const HEIGHT = SITE_CONFIG.defaultOgImageHeight;
 
 const HEADING_FONT = 'Jaini Purva';
-const BODY_FONT = 'Aref Ruqaa';
+const BODY_FONT = 'IBM Plex Sans';
 const FONTS = [
-  { name: 'jaini-purva', weight: 400 },
-  { name: 'aref-ruqaa', weight: 400 },
-  { name: 'aref-ruqaa', weight: 700 },
+  { name: 'jaini-purva', pkg: '@fontsource/jaini-purva', weight: 400 },
+  { name: 'ibm-plex-sans', pkg: '@fontsource-variable/ibm-plex-sans', weight: 400 },
+  { name: 'ibm-plex-sans', pkg: '@fontsource-variable/ibm-plex-sans', weight: 700 },
 ] as const;
 
 interface OgTokens {
@@ -81,10 +82,10 @@ async function ensureFontFiles(): Promise<string[]> {
   mkdirSync(FONT_CACHE_DIR, { recursive: true });
 
   const paths: string[] = [];
-  for (const { name, weight } of FONTS) {
-    const version = pkg.dependencies?.[`@fontsource/${name}`];
+  for (const { name, pkg: pkgName, weight } of FONTS) {
+    const version = pkg.dependencies?.[pkgName];
     if (!version) {
-      throw new Error(`@fontsource/${name} is not a dependency in package.json`);
+      throw new Error(`${pkgName} is not a dependency in package.json`);
     }
     const filePath = join(FONT_CACHE_DIR, `${name}-${version}-latin-${weight}-normal.ttf`);
     if (!existsSync(filePath)) {
