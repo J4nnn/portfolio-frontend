@@ -324,3 +324,30 @@ body {
   box-shadow: 0 0 0 100vmax var(--tui-background-base-alt);
   clip-path: inset(0 -100vmax);
 }
+
+// ---------------------------------------------------------------------------
+// Section entrance (Reveal directive, shared/reveal). The directive adds .reveal
+// from JS only, to sections below the fold and only when motion is allowed, so
+// the prerendered HTML and no-JS visitors always see everything. The .section
+// inside the host moves, not the host, so a band stays put while its content
+// fades in. Opacity and transform only: no layout shift.
+.reveal > .section {
+  opacity: 0;
+  transform: translateY(1rem);
+}
+
+.reveal.reveal--visible > .section {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.45s ease-out,
+    transform 0.45s ease-out;
+}
+
+// Printing, or a reduced-motion preference turned on after load: show it all.
+@media print, (prefers-reduced-motion: reduce) {
+  .reveal > .section {
+    opacity: 1;
+    transform: none;
+  }
+}
