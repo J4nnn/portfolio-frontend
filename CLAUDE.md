@@ -108,6 +108,9 @@ provider → `--tui-*` token → a few lines of `:host` layout CSS. No `::ng-dee
 Icons are Taiga's (`@tui.<lucide-name>`, served from `assets/taiga-ui/icons`);
 check the name exists in `node_modules/@taiga-ui/icons/src/`. Brand icons Taiga
 lacks (LinkedIn) are bundled in `core/icons.ts` via `tuiIconsProvider` (`@tui.linkedin`).
+The Skills chips' technology logos live there too: filled Simple Icons paths (CC0,
+pinned version noted in the file) registered as `@tui.si-<slug>`; add new ones the same
+way, never as a runtime dependency.
 
 **Sections.** Each section is `<section class="section" id="<id>"
 aria-labelledby="<id>-title">` with an `<h2 class="section__title">`; those two
