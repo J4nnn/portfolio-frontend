@@ -7,7 +7,7 @@ single-page portfolio with light and dark themes.
 
 - Angular 22 (standalone, zoneless, signals), prerendered to static HTML
 - Taiga UI 5 (components, theming, icons)
-- Manrope, self-hosted via Fontsource
+- Jaini Purva (headings) and Aref Ruqaa (body), self-hosted via Fontsource; GNOME HIG color palette
 - Vitest via `ng test`, ESLint, Prettier
 - Bun as package manager, deployed on Vercel
 

@@ -121,10 +121,17 @@ script in `src/index.html` applies the same key before bootstrap so the
 prerendered page doesn't flash. Never hardcode a color: use `--tui-*` tokens
 (`--tui-text-primary`, `--tui-background-base`, …), which switch with the theme.
 
-**Font.** Manrope (Taiga's typeface), self-hosted from
-`@fontsource-variable/manrope` (listed in `angular.json` styles) instead of the
-Google Fonts import in `@taiga-ui/styles/taiga-ui-fonts.css`, which stays out of
-the build. `styles.scss` points `--tui-typography-family-*` at `'Manrope Variable'`.
+**Font.** Brand fonts: **Jaini Purva** for headings (`--tui-typography-family-display`)
+and **Aref Ruqaa** for body text (`--tui-typography-family-text`), self-hosted from
+`@fontsource/jaini-purva` and `@fontsource/aref-ruqaa` (their `latin.css`, listed in
+`angular.json` styles). Taiga's Google Fonts import (`taiga-ui-fonts.css`) stays out of
+the build. Jaini Purva has a single weight, so `body` sets `font-synthesis-weight: none`.
+
+**Palette.** Colors are the GNOME HIG palette
+(https://developer.gnome.org/hig/reference/palette.html). `styles.scss` declares it
+verbatim as `--gnome-<family>-<1..5>` and maps every `--tui-*` color token onto it, once
+for light (`:root, [tuiTheme='light']`) and once for dark (`[tuiTheme='dark']`, screen
+only). Components still read only `--tui-*` tokens; change the theme in that mapping.
 
 **SSR.** Taiga reads `matchMedia`, storage and other browser globals at startup;
 `provideUniversal()` (`@ng-web-apis/universal`) in `app.config.server.ts` stubs
@@ -138,8 +145,8 @@ that is already in the prerendered HTML.
 the shell; SeoService overrides the per-language tags. Keep `SITE_CONFIG` and
 `index.html` in sync. `public/sitemap.xml` lists `/` and `/es` with hreflang and is
 hand-maintained (two URLs). `public/og-default.png` is rendered from
-`scripts/generate-og.ts` (`bun run generate:og`) using Taiga's light-theme tokens
-and Manrope.
+`scripts/generate-og.ts` (`bun run generate:og`) using the light theme's GNOME colors
+(parsed from `styles.scss`) and the brand fonts.
 
 **Vercel.** `vercel.json` 301-redirects the retired blog (`blog.j4nn.dev/*`,
 `/blog`, `/blog/*`, `/feed.xml`) to the home page, and rewrites everything else
