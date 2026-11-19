@@ -30,6 +30,8 @@ export interface Translations {
     toDark: string;
   };
   footer: {
+    nav: string;
+    backToTop: string;
     builtWith: string;
   };
   notFound: {
@@ -64,6 +66,8 @@ export const translations: Record<AppLang, Translations> = {
       toDark: 'Switch to dark theme',
     },
     footer: {
+      nav: 'Footer',
+      backToTop: 'Back to top',
       builtWith: 'Built with Angular and Taiga UI.',
     },
     notFound: {
@@ -96,6 +100,8 @@ export const translations: Record<AppLang, Translations> = {
       toDark: 'Cambiar a tema oscuro',
     },
     footer: {
+      nav: 'Pie de página',
+      backToTop: 'Volver arriba',
       builtWith: 'Hecho con Angular y Taiga UI.',
     },
     notFound: {

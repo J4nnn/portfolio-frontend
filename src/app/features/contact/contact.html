@@ -42,13 +42,13 @@
       <li>
         <a
           appearance="flat"
-          iconStart="@tui.briefcase"
+          iconStart="@tui.linkedin"
           tuiButton
           rel="noopener"
           target="_blank"
           [href]="linkedinUrl"
         >
-          LinkedIn
+          {{ text().linkedin }}
           <span class="visually-hidden">{{ text().newTab }}</span>
         </a>
       </li>
@@ -61,16 +61,10 @@
           target="_blank"
           [href]="githubUrl"
         >
-          GitHub
+          {{ text().github }}
           <span class="visually-hidden">{{ text().newTab }}</span>
         </a>
       </li>
     </ul>
-
-    <p class="location">
-      <tui-icon icon="@tui.map-pin" />
-      <span class="visually-hidden">{{ text().locationLabel }}:</span>
-      {{ text().location }}
-    </p>
   </div>
 </section>

@@ -1,5 +1,8 @@
 :host {
   display: block;
+
+  --section-accent: var(--app-accent-red);
+  --section-accent-text: var(--app-accent-red-text);
 }
 
 .projects-grid,
@@ -24,12 +27,6 @@
 
 article {
   min-inline-size: 0;
-}
-
-.project-dates {
-  margin: 0;
-  color: var(--tui-text-secondary);
-  font: var(--tui-typography-body-s);
 }
 
 .project-footer {

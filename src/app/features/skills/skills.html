@@ -6,6 +6,7 @@
       <article
         tuiCardLarge
         class="skills__group"
+        [attr.data-category]="category.id"
         [attr.aria-labelledby]="'skills-cat-' + category.id"
       >
         <header tuiHeader class="skills__header">
@@ -15,7 +16,7 @@
           </h3>
         </header>
 
-        <ul class="skills__items" [attr.aria-labelledby]="'skills-cat-' + category.id">
+        <ul class="skills__items accent-tint" [attr.aria-labelledby]="'skills-cat-' + category.id">
           @for (item of category.items; track item) {
             <li class="skills__item">
               <span tuiChip>{{ item }}</span>

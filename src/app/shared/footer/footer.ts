@@ -1,26 +1,36 @@
-import { Component, inject } from '@angular/core';
+import { ViewportScroller } from '@angular/common';
+import { Component, computed, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { TuiButton } from '@taiga-ui/core';
 import { SITE_CONFIG } from '../../core/config';
 import { I18nService } from '../../core/i18n.service';
+import { SECTION_IDS } from '../../core/translations';
 
+/**
+ * Page footer: the section links again (same anchors and labels as the header),
+ * a "back to top" link and the copyright line. It sits on a full-bleed band, so
+ * it reads as the last stripe of the page's alternating rhythm.
+ */
 @Component({
   selector: 'app-footer',
-  template: ` <p>© {{ year }} {{ name }} · {{ t().footer.builtWith }}</p> `,
-  styles: `
-    :host {
-      display: block;
-      padding: 2rem var(--page-gutter);
-      text-align: center;
-      font: var(--tui-typography-body-s);
-      color: var(--tui-text-secondary);
-    }
-
-    p {
-      margin: 0;
-    }
-  `,
+  imports: [RouterLink, TuiButton],
+  templateUrl: './footer.html',
+  styleUrl: './footer.scss',
 })
 export class Footer {
-  protected readonly t = inject(I18nService).t;
+  private readonly i18n = inject(I18nService);
+  private readonly scroller = inject(ViewportScroller);
+  protected readonly t = this.i18n.t;
   protected readonly name = SITE_CONFIG.authorName;
   protected readonly year = new Date().getFullYear();
+  protected readonly sections = SECTION_IDS;
+  protected readonly home = computed(() => this.i18n.pathFor(this.i18n.lang()));
+
+  /**
+   * The link's href (`#top`, the <tui-root> element) works without JS; this also
+   * scrolls when the URL already ends in #top, where the router does nothing.
+   */
+  protected toTop(): void {
+    this.scroller.scrollToPosition([0, 0]);
+  }
 }

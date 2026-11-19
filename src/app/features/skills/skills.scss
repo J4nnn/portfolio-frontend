@@ -1,5 +1,8 @@
 :host {
   display: block;
+
+  --section-accent: var(--app-accent-green);
+  --section-accent-text: var(--app-accent-green-text);
 }
 
 .skills__grid {
@@ -16,6 +19,58 @@
   }
 }
 
+// Each category card takes its own accent, picked up by its icon and chips.
+.skills__group {
+  &[data-category='languages'] {
+    --section-accent: var(--app-accent-blue);
+    --section-accent-text: var(--app-accent-blue-text);
+  }
+
+  &[data-category='databases'] {
+    --section-accent: var(--app-accent-green);
+    --section-accent-text: var(--app-accent-green-text);
+  }
+
+  &[data-category='frameworks'] {
+    --section-accent: var(--app-accent-purple);
+    --section-accent-text: var(--app-accent-purple-text);
+  }
+
+  &[data-category='tools'] {
+    --section-accent: var(--app-accent-orange);
+    --section-accent-text: var(--app-accent-orange-text);
+  }
+}
+
+// Phones: the four cards join into one panel. No gaps, only the outer corners
+// stay round, and a hairline separates the categories, so the section reads as
+// one compact list instead of four sparse cards. The doubled class outweighs
+// the card's own radius and padding.
+@media (max-width: 35.9375rem) {
+  .skills__grid {
+    gap: 0;
+  }
+
+  .skills__group.skills__group {
+    padding-block: 1rem;
+    border-radius: 0;
+
+    &:first-child {
+      border-start-start-radius: 1rem;
+      border-start-end-radius: 1rem;
+    }
+
+    &:last-child {
+      border-end-start-radius: 1rem;
+      border-end-end-radius: 1rem;
+    }
+
+    & + & {
+      border-block-start: 1px solid var(--tui-border-normal);
+    }
+  }
+}
+
 .skills__header {
   align-items: center;
   gap: 0.625rem;
@@ -24,7 +79,7 @@
 .skills__icon {
   flex-shrink: 0;
   font-size: 1.25rem;
-  color: var(--tui-text-action);
+  color: var(--section-accent);
 }
 
 .skills__items,

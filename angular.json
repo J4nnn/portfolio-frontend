@@ -39,7 +39,8 @@
             ],
             "styles": [
               "node_modules/@taiga-ui/styles/taiga-ui-theme.css",
-              "node_modules/@fontsource-variable/manrope/index.css",
+              "node_modules/@fontsource/jaini-purva/latin.css",
+              "node_modules/@fontsource-variable/ibm-plex-sans/wght.css",
               "src/styles.scss"
             ]
           },

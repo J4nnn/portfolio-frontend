@@ -106,8 +106,8 @@ writing CSS. Never write `Tui*` APIs from memory. Follow the styling ladder in
 `.agents/skills/taiga-ui/references/styling.md`: component → appearance → options
 provider → `--tui-*` token → a few lines of `:host` layout CSS. No `::ng-deep`.
 Icons are Taiga's (`@tui.<lucide-name>`, served from `assets/taiga-ui/icons`);
-check the name exists in `node_modules/@taiga-ui/icons/src/` (there is no
-LinkedIn icon, for example).
+check the name exists in `node_modules/@taiga-ui/icons/src/`. Brand icons Taiga
+lacks (LinkedIn) are bundled in `core/icons.ts` via `tuiIconsProvider` (`@tui.linkedin`).
 
 **Sections.** Each section is `<section class="section" id="<id>"
 aria-labelledby="<id>-title">` with an `<h2 class="section__title">`; those two
@@ -121,10 +121,33 @@ script in `src/index.html` applies the same key before bootstrap so the
 prerendered page doesn't flash. Never hardcode a color: use `--tui-*` tokens
 (`--tui-text-primary`, `--tui-background-base`, …), which switch with the theme.
 
-**Font.** Manrope (Taiga's typeface), self-hosted from
-`@fontsource-variable/manrope` (listed in `angular.json` styles) instead of the
-Google Fonts import in `@taiga-ui/styles/taiga-ui-fonts.css`, which stays out of
-the build. `styles.scss` points `--tui-typography-family-*` at `'Manrope Variable'`.
+**Font.** **Jaini Purva** for headings (`--tui-typography-family-display`) and
+**IBM Plex Sans** for body and UI text (`--tui-typography-family-text`, chosen for
+legibility at 12–14px), self-hosted from `@fontsource/jaini-purva` (`latin.css`) and
+`@fontsource-variable/ibm-plex-sans` (`wght.css`; `unicode-range` means browsers only
+fetch the subsets a page uses), both listed in `angular.json` styles. Taiga's Google
+Fonts import (`taiga-ui-fonts.css`) stays out of the build. Jaini Purva has a single
+weight, so `body` sets `font-synthesis-weight: none`. Jaini Purva reads best large: the
+hero name and `.section__title` start from Taiga's h1/h3 tokens and override
+`font-size` with a `clamp()`.
+
+**Palette.** Colors are the GNOME HIG palette
+(https://developer.gnome.org/hig/reference/palette.html). `styles.scss` declares it
+verbatim as `--gnome-<family>-<1..5>` and maps every `--tui-*` color token onto it, once
+for light (`:root, [tuiTheme='light']`) and once for dark (`[tuiTheme='dark']`, screen
+only). Components still read only `--tui-*` tokens; change the theme in that mapping.
+The HIG darks are violet-tinted, so the dark theme's surfaces and borders use neutral
+greys from GNOME's libadwaita instead, declared next to the palette as `--adw-dark-*`
+(window `#222226`, view `#1d1d20`, headerbar `#2e2e32`, popover `#36363a`, borders).
+Each home section has one accent: `styles.scss` defines `--app-accent-<family>` (fills:
+bars, dots, icons; ≥3:1) and `--app-accent-<family>-text` (≥4.5:1, also on tints) per
+theme for blue, green, orange, purple and red. A section picks one in its `:host` by
+setting `--section-accent` and `--section-accent-text`; the global `.section__title::after`
+bar and the `.accent-tint` utility (recolors secondary/neutral chips, badges and avatars
+by overriding `--tui-background-neutral-1*` and `--tui-text-action`) read them. Current
+mapping: hero and contact blue, about orange, experience purple, skills green (its cards
+blue/green/purple/orange via `data-category`), projects red. CTAs stay on the Taiga
+accent (blue). Re-check contrast when adding a family or changing a shade.
 
 **SSR.** Taiga reads `matchMedia`, storage and other browser globals at startup;
 `provideUniversal()` (`@ng-web-apis/universal`) in `app.config.server.ts` stubs
@@ -138,8 +161,9 @@ that is already in the prerendered HTML.
 the shell; SeoService overrides the per-language tags. Keep `SITE_CONFIG` and
 `index.html` in sync. `public/sitemap.xml` lists `/` and `/es` with hreflang and is
 hand-maintained (two URLs). `public/og-default.png` is rendered from
-`scripts/generate-og.ts` (`bun run generate:og`) using Taiga's light-theme tokens
-and Manrope.
+`scripts/generate-og.ts` (`bun run generate:og`) using the light theme's GNOME colors
+(parsed from `styles.scss`) and the site fonts (static TTFs of Jaini Purva and IBM
+Plex Sans fetched from Fontsource's CDN at the versions in `package.json`).
 
 **Vercel.** `vercel.json` 301-redirects the retired blog (`blog.j4nn.dev/*`,
 `/blog`, `/blog/*`, `/feed.xml`) to the home page, and rewrites everything else

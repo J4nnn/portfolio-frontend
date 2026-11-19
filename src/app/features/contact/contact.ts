@@ -1,6 +1,6 @@
 import { Clipboard } from '@angular/cdk/clipboard';
 import { Component, DestroyRef, inject, signal } from '@angular/core';
-import { TuiButton, TuiIcon } from '@taiga-ui/core';
+import { TuiButton } from '@taiga-ui/core';
 import { TuiCard } from '@taiga-ui/layout';
 import { SITE_CONFIG } from '../../core/config';
 import { I18nService } from '../../core/i18n.service';
@@ -13,7 +13,7 @@ const COPY_FEEDBACK_MS = 2500;
 
 @Component({
   selector: 'app-contact',
-  imports: [TuiButton, TuiCard, TuiIcon],
+  imports: [TuiButton, TuiCard],
   templateUrl: './contact.html',
   styleUrl: './contact.scss',
 })

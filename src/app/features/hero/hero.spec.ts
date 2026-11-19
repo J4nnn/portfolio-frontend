@@ -43,10 +43,17 @@ describe('Hero', () => {
     expect(el.querySelector('a[href="/#projects"]')?.textContent).toContain('View projects');
   });
 
-  it('links to GitHub and LinkedIn in a new tab', async () => {
+  it('links to GitHub and LinkedIn as labelled icon buttons in a new tab', async () => {
     const el = await render('/');
-    for (const url of [SITE_CONFIG.githubUrl, SITE_CONFIG.linkedinUrl]) {
+    const profiles: [string, string][] = [
+      [SITE_CONFIG.githubUrl, 'GitHub'],
+      [SITE_CONFIG.linkedinUrl, 'LinkedIn'],
+    ];
+    for (const [url, label] of profiles) {
       const link = el.querySelector(`a[href="${url}"]`);
+      expect(link?.hasAttribute('tuiIconButton')).toBe(true);
+      expect(link?.textContent).toContain(label);
+      expect(link?.textContent).toContain('(opens in a new tab)');
       expect(link?.getAttribute('target')).toBe('_blank');
       expect(link?.getAttribute('rel')).toContain('noopener');
     }

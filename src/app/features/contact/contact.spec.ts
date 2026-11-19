@@ -30,14 +30,14 @@ describe('Contact', () => {
     return fixture.nativeElement as HTMLElement;
   }
 
-  it('shows the email, profiles and location in English', async () => {
+  it('shows the email and profiles in English, but not the location from the hero', async () => {
     const el = await render('/');
     expect(el.querySelector('#contact-title')?.textContent).toContain('Contact');
     expect(el.querySelector(`a[href="mailto:${SITE_CONFIG.email}"]`)?.textContent).toContain(
       SITE_CONFIG.email,
     );
     expect(el.textContent).toContain('Copy email');
-    expect(el.textContent).toContain('Bucaramanga, Santander, Colombia');
+    expect(el.textContent).not.toContain('Bucaramanga');
 
     for (const url of [SITE_CONFIG.githubUrl, SITE_CONFIG.linkedinUrl]) {
       const link = el.querySelector(`a[href="${url}"]`);

@@ -37,7 +37,13 @@ describe('Projects', () => {
       '2025-09',
       '2024-10',
       '2024-11',
+      '2026-11',
     ]);
+    expect(
+      Array.from(el.querySelectorAll('article'), (card) =>
+        Array.from(card.children, (child) => child.localName),
+      ),
+    ).toEqual(Array(3).fill(['header', 'p', 'footer']));
     const links = el.querySelectorAll('a');
     expect(links).toHaveLength(1);
     expect(el.querySelectorAll('article a')).toHaveLength(0);
@@ -63,6 +69,7 @@ describe('Projects', () => {
     expect(el.textContent).toContain('Desarrollador backend');
     expect(el.textContent).toContain('monolito modular');
     expect(el.textContent).toContain('Actualidad');
+    expect(el.textContent).toContain('Nov 2026');
     expect(el.textContent).toContain('Más en GitHub');
     expect(el.querySelectorAll('article a')).toHaveLength(0);
     expect(el.querySelectorAll('a')).toHaveLength(1);
