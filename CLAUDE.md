@@ -106,8 +106,8 @@ writing CSS. Never write `Tui*` APIs from memory. Follow the styling ladder in
 `.agents/skills/taiga-ui/references/styling.md`: component → appearance → options
 provider → `--tui-*` token → a few lines of `:host` layout CSS. No `::ng-deep`.
 Icons are Taiga's (`@tui.<lucide-name>`, served from `assets/taiga-ui/icons`);
-check the name exists in `node_modules/@taiga-ui/icons/src/` (there is no
-LinkedIn icon, for example).
+check the name exists in `node_modules/@taiga-ui/icons/src/`. Brand icons Taiga
+lacks (LinkedIn) are bundled in `core/icons.ts` via `tuiIconsProvider` (`@tui.linkedin`).
 
 **Sections.** Each section is `<section class="section" id="<id>"
 aria-labelledby="<id>-title">` with an `<h2 class="section__title">`; those two
