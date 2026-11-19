@@ -21,38 +21,38 @@
       <a appearance="secondary" tuiButton [routerLink]="home()" [fragment]="'projects'">
         {{ text().projectsCta }}
       </a>
-    </div>
 
-    <ul class="hero__profiles" [attr.aria-label]="text().profiles">
-      <li>
-        <a
-          appearance="flat"
-          iconStart="@tui.github"
-          rel="noopener"
-          size="s"
-          target="_blank"
-          tuiButton
-          [href]="githubUrl"
-        >
-          {{ text().github }}
-          <span class="visually-hidden">{{ text().newTab }}</span>
-        </a>
-      </li>
-      <li>
-        <a
-          appearance="flat"
-          iconEnd="@tui.external-link"
-          rel="noopener"
-          size="s"
-          target="_blank"
-          tuiButton
-          [href]="linkedinUrl"
-        >
-          {{ text().linkedin }}
-          <span class="visually-hidden">{{ text().newTab }}</span>
-        </a>
-      </li>
-    </ul>
+      <ul class="hero__profiles" [attr.aria-label]="text().profiles">
+        <li>
+          <a
+            appearance="flat"
+            iconStart="@tui.github"
+            rel="noopener"
+            target="_blank"
+            tuiIconButton
+            [href]="githubUrl"
+            [tuiHint]="text().github"
+          >
+            {{ text().github }}
+            <span class="visually-hidden">{{ text().newTab }}</span>
+          </a>
+        </li>
+        <li>
+          <a
+            appearance="flat"
+            iconStart="@tui.briefcase"
+            rel="noopener"
+            target="_blank"
+            tuiIconButton
+            [href]="linkedinUrl"
+            [tuiHint]="text().linkedin"
+          >
+            {{ text().linkedin }}
+            <span class="visually-hidden">{{ text().newTab }}</span>
+          </a>
+        </li>
+      </ul>
+    </div>
   </div>
 
   <div class="hero__portrait" tuiAvatar>
