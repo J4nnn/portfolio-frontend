@@ -28,7 +28,7 @@
     box-sizing: border-box;
     border: 2px solid var(--section-accent);
     border-radius: 50%;
-    background: var(--tui-background-base);
+    background: var(--app-surface, var(--tui-background-base));
   }
 
   // The current role gets a filled dot.

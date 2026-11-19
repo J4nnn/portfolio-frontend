@@ -284,3 +284,43 @@ body {
   --tui-text-action: var(--section-accent-text);
   --tui-text-action-hover: var(--section-accent-text);
 }
+
+// ---------------------------------------------------------------------------
+// Section bands. Home puts .band on every other section (Experience, Projects):
+// a full-bleed --tui-background-base-alt strip that breaks up the page. The page
+// column is capped (.page), so a spread box-shadow paints the strip and
+// clip-path trims it to the section's height: it reaches both viewport edges
+// without widening the page (shadows never cause overflow).
+// Neutral surfaces inside a band (cards, secondary buttons) are raised one step
+// to stay distinct from it. Light: --tui-background-neutral-1 becomes white.
+// Dark: neutral cards paint --tui-background-elevation-1, the band's own grey,
+// so the band lifts it to elevation-2, as Taiga does for surfaces in dialogs;
+// the translucent dark neutrals already read lighter than the band.
+// --app-surface is the band color, for marks that mask a line with the
+// background (the experience timeline dots).
+:root,
+[tuiTheme='light'] {
+  --app-band-neutral-1: var(--gnome-light-1);
+  --app-band-neutral-1-hover: color-mix(in srgb, var(--gnome-light-1), var(--gnome-dark-4) 5%);
+  --app-band-neutral-1-pressed: color-mix(in srgb, var(--gnome-light-1), var(--gnome-dark-4) 9%);
+}
+
+@media screen {
+  [tuiTheme='dark'] {
+    --app-band-neutral-1: var(--tui-background-neutral-1);
+    --app-band-neutral-1-hover: var(--tui-background-neutral-1-hover);
+    --app-band-neutral-1-pressed: var(--tui-background-neutral-1-pressed);
+  }
+}
+
+.band {
+  --app-surface: var(--tui-background-base-alt);
+  --tui-background-neutral-1: var(--app-band-neutral-1);
+  --tui-background-neutral-1-hover: var(--app-band-neutral-1-hover);
+  --tui-background-neutral-1-pressed: var(--app-band-neutral-1-pressed);
+  --tui-background-elevation-1: var(--tui-background-elevation-2);
+
+  background: var(--tui-background-base-alt);
+  box-shadow: 0 0 0 100vmax var(--tui-background-base-alt);
+  clip-path: inset(0 -100vmax);
+}
