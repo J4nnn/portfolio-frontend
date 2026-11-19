@@ -172,6 +172,42 @@
   }
 }
 
+// Section accents. Each home section picks one family and sets, in its :host,
+//   --section-accent: var(--app-accent-<family>);            fills: bars, dots, icons
+//   --section-accent-text: var(--app-accent-<family>-text);  colored text
+// Fills reach 3:1 and text 4.5:1 (also on the .accent-tint surface) against the
+// page and card backgrounds in both themes. Light text uses the dark end of each
+// family; where even shade 5 falls short (green, orange) it is mixed toward black.
+:root,
+[tuiTheme='light'] {
+  --app-accent-blue: var(--gnome-blue-4);
+  --app-accent-blue-text: var(--gnome-blue-5);
+  --app-accent-green: color-mix(in srgb, var(--gnome-green-5), var(--gnome-dark-5) 15%);
+  --app-accent-green-text: color-mix(in srgb, var(--gnome-green-5), var(--gnome-dark-5) 35%);
+  --app-accent-orange: var(--gnome-orange-4);
+  --app-accent-orange-text: color-mix(in srgb, var(--gnome-orange-5), var(--gnome-dark-5) 15%);
+  --app-accent-purple: var(--gnome-purple-3);
+  --app-accent-purple-text: var(--gnome-purple-4);
+  --app-accent-red: var(--gnome-red-3);
+  --app-accent-red-text: var(--gnome-red-5);
+}
+
+// Dark: the light end of each family; purple and red text are lifted toward white.
+@media screen {
+  [tuiTheme='dark'] {
+    --app-accent-blue: var(--gnome-blue-2);
+    --app-accent-blue-text: var(--gnome-blue-1);
+    --app-accent-green: var(--gnome-green-3);
+    --app-accent-green-text: var(--gnome-green-1);
+    --app-accent-orange: var(--gnome-orange-3);
+    --app-accent-orange-text: var(--gnome-orange-1);
+    --app-accent-purple: var(--gnome-purple-2);
+    --app-accent-purple-text: color-mix(in srgb, var(--gnome-purple-1), var(--gnome-light-1) 20%);
+    --app-accent-red: var(--gnome-red-1);
+    --app-accent-red-text: color-mix(in srgb, var(--gnome-red-1), var(--gnome-light-1) 40%);
+  }
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-block-start: calc(var(--header-height) + 1rem);
@@ -224,4 +260,27 @@ body {
   font-size: clamp(2.25rem, 1.5rem + 2.5vw, 3.25rem);
   line-height: 1.1;
   color: var(--tui-text-primary);
+}
+
+// Section accent. A short bar under each section title in the section's color
+// (--section-accent, set in the section's :host; blue by default).
+.section__title::after {
+  content: '';
+  display: block;
+  inline-size: 2.5rem;
+  block-size: 0.25rem;
+  margin-block-start: 0.5rem;
+  border-radius: 0.125rem;
+  background: var(--section-accent, var(--tui-background-accent-1));
+}
+
+// Tints the Taiga controls inside (chips, badges, avatars with the secondary or
+// neutral appearance) with the section accent: those appearances paint their
+// background with --tui-background-neutral-1 and their text with --tui-text-action.
+.accent-tint {
+  --tui-background-neutral-1: color-mix(in srgb, var(--section-accent) 14%, transparent);
+  --tui-background-neutral-1-hover: color-mix(in srgb, var(--section-accent) 22%, transparent);
+  --tui-background-neutral-1-pressed: color-mix(in srgb, var(--section-accent) 30%, transparent);
+  --tui-text-action: var(--section-accent-text);
+  --tui-text-action-hover: var(--section-accent-text);
 }
