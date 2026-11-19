@@ -54,6 +54,16 @@
   --gnome-dark-4: #241f31;
   --gnome-dark-5: #000000;
 
+  // Neutral greys for the dark theme, from GNOME's libadwaita stylesheet (its dark
+  // window/view/headerbar/popover colors). The HIG's own darks (--gnome-dark-3/4)
+  // are violet-tinted, so the dark theme's surfaces use these instead.
+  --adw-dark-view: #1d1d20; // view_bg_color
+  --adw-dark-window: #222226; // window_bg_color
+  --adw-dark-headerbar: #2e2e32; // headerbar_bg_color, sidebar_bg_color
+  --adw-dark-popover: #36363a; // popover_bg_color, dialog_bg_color
+  --adw-dark-border: #434347; // libadwaita's 15% white border over the window
+  --adw-dark-border-strong: #59595c; // the same at 25%, for hover
+
   --tui-typography-family-display: 'Jaini Purva', system-ui, sans-serif;
   --tui-typography-family-text: 'IBM Plex Sans Variable', system-ui, sans-serif;
 
@@ -120,8 +130,8 @@
 // only, like Taiga's, so printing keeps the light palette.
 @media screen {
   [tuiTheme='dark'] {
-    --tui-background-base: var(--gnome-dark-4);
-    --tui-background-base-alt: var(--gnome-dark-3);
+    --tui-background-base: var(--adw-dark-window);
+    --tui-background-base-alt: var(--adw-dark-headerbar);
     --tui-background-neutral-1: rgb(255 255 255 / 0.08);
     --tui-background-neutral-1-hover: rgb(255 255 255 / 0.14);
     --tui-background-neutral-1-pressed: rgb(255 255 255 / 0.2);
@@ -131,11 +141,11 @@
     --tui-background-accent-opposite: var(--gnome-light-1);
     --tui-background-accent-opposite-hover: var(--gnome-light-2);
     --tui-background-accent-opposite-pressed: var(--gnome-light-3);
-    --tui-background-elevation-1: color-mix(in srgb, var(--gnome-dark-4), var(--gnome-dark-3) 35%);
-    --tui-background-elevation-2: color-mix(in srgb, var(--gnome-dark-4), var(--gnome-dark-3) 55%);
-    --tui-background-elevation-3: var(--gnome-dark-3);
-    --tui-border-normal: var(--gnome-dark-3);
-    --tui-border-hover: var(--gnome-dark-2);
+    --tui-background-elevation-1: var(--adw-dark-headerbar);
+    --tui-background-elevation-2: var(--adw-dark-popover);
+    --tui-background-elevation-3: var(--adw-dark-popover);
+    --tui-border-normal: var(--adw-dark-border);
+    --tui-border-hover: var(--adw-dark-border-strong);
     --tui-border-focus: var(--gnome-light-4);
     --tui-status-negative: var(--gnome-red-1);
     --tui-status-negative-pale: rgb(246 97 81 / 0.24);
@@ -152,7 +162,7 @@
     --tui-status-neutral: var(--gnome-light-5);
     --tui-text-primary: var(--gnome-light-1);
     --tui-text-secondary: var(--gnome-light-3);
-    --tui-text-tertiary: var(--gnome-light-5);
+    --tui-text-tertiary: var(--gnome-light-4);
     --tui-text-action: var(--gnome-blue-1);
     --tui-text-action-hover: var(--gnome-blue-2);
     --tui-text-positive: var(--gnome-green-2);
