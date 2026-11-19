@@ -1,5 +1,8 @@
 :host {
   display: block;
+
+  --section-accent: var(--app-accent-purple);
+  --section-accent-text: var(--app-accent-purple-text);
 }
 
 .timeline,
@@ -22,12 +25,15 @@
     inset-inline-start: -0.375rem;
     inline-size: 0.75rem;
     block-size: 0.75rem;
+    box-sizing: border-box;
+    border: 2px solid var(--section-accent);
     border-radius: 50%;
-    background: var(--tui-text-tertiary);
+    background: var(--tui-background-base);
   }
 
+  // The current role gets a filled dot.
   &:first-child::before {
-    background: var(--tui-background-accent-1);
+    background: var(--section-accent);
   }
 
   &:last-child {
@@ -37,7 +43,7 @@
 
 .timeline__dates {
   margin: 0 0 0.5rem;
-  color: var(--tui-text-secondary);
+  color: var(--section-accent-text);
   font: var(--tui-typography-body-s);
 }
 

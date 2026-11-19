@@ -1,5 +1,8 @@
 :host {
   display: block;
+
+  --section-accent: var(--app-accent-blue);
+  --section-accent-text: var(--app-accent-blue-text);
 }
 
 .hero {
@@ -28,7 +31,7 @@
 .hero__role {
   margin: 0;
   font: var(--tui-typography-heading-h5);
-  color: var(--tui-text-action);
+  color: var(--section-accent-text);
 }
 
 .hero__intro {
@@ -45,6 +48,10 @@
   margin: 0;
   font: var(--tui-typography-body-m);
   color: var(--tui-text-secondary);
+}
+
+.hero__location tui-icon {
+  color: var(--section-accent);
 }
 
 .hero__actions {

@@ -16,7 +16,7 @@
           <h3>{{ role.title }}</h3>
           <p class="timeline__organization">{{ role.organization }}</p>
           <p class="timeline__description">{{ role.description }}</p>
-          <ul class="timeline__tags" role="list">
+          <ul class="timeline__tags accent-tint" role="list">
             @for (tag of role.tags; track tag) {
               <li>
                 <span tuiBadge appearance="neutral" size="m">{{ tag }}</span>

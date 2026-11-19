@@ -1,5 +1,8 @@
 :host {
   display: block;
+
+  --section-accent: var(--app-accent-green);
+  --section-accent-text: var(--app-accent-green-text);
 }
 
 .skills__grid {
@@ -16,6 +19,29 @@
   }
 }
 
+// Each category card takes its own accent, picked up by its icon and chips.
+.skills__group {
+  &[data-category='languages'] {
+    --section-accent: var(--app-accent-blue);
+    --section-accent-text: var(--app-accent-blue-text);
+  }
+
+  &[data-category='databases'] {
+    --section-accent: var(--app-accent-green);
+    --section-accent-text: var(--app-accent-green-text);
+  }
+
+  &[data-category='frameworks'] {
+    --section-accent: var(--app-accent-purple);
+    --section-accent-text: var(--app-accent-purple-text);
+  }
+
+  &[data-category='tools'] {
+    --section-accent: var(--app-accent-orange);
+    --section-accent-text: var(--app-accent-orange-text);
+  }
+}
+
 .skills__header {
   align-items: center;
   gap: 0.625rem;
@@ -24,7 +50,7 @@
 .skills__icon {
   flex-shrink: 0;
   font-size: 1.25rem;
-  color: var(--tui-text-action);
+  color: var(--section-accent);
 }
 
 .skills__items,
