@@ -6,16 +6,16 @@
  *
  *   bun run generate:og
  *
+ * Colors are the light theme's GNOME palette entries, read from the --gnome-*
+ * custom properties in src/styles.scss. Fonts are the brand's: Jaini Purva for the
+ * name, Aref Ruqaa for the rest.
+ *
  * Font format note:
- * The app self-hosts @fontsource-variable/manrope, whose npm package only ships
- * WOFF2 files (node_modules/@fontsource-variable/manrope/files/*.woff2).
- * @resvg/resvg-js 2.6.2 (backed by Rust's fontdb/ttf-parser) only accepts
- * uncompressed TrueType/OpenType (.ttf/.otf) files via `font.fontFiles` and
- * rejects WOFF2 with `Failed to load a font face ... cause malformed font`
- * (and silently ignores the undocumented `fontBuffers` key). To render genuine
- * Manrope across weights (500, 700, 800), this script fetches the matching
- * static TTF weights from Fontsource's CDN (pinned to the exact version in
- * package.json) on first run and caches them under node_modules/.cache/manrope.
+ * The @fontsource packages only ship WOFF/WOFF2, and @resvg/resvg-js 2.6.2 only
+ * accepts uncompressed TrueType/OpenType via `font.fontFiles`. So this script
+ * fetches the matching static TTFs from Fontsource's CDN (pinned to the exact
+ * versions in package.json) on first run and caches them under
+ * node_modules/.cache/og-fonts.
  */
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs';
@@ -26,15 +26,22 @@ import { HERO_I18N } from '../src/app/features/hero/hero.i18n';
 
 const ROOT = join(import.meta.dir, '..');
 const OUT_PATH = join(ROOT, 'public', SITE_CONFIG.defaultOgImage.replace(/^\//, ''));
-const THEME_CSS_PATH = join(ROOT, 'node_modules/@taiga-ui/styles/taiga-ui-theme.css');
+const STYLES_PATH = join(ROOT, 'src/styles.scss');
 const PKG_JSON_PATH = join(ROOT, 'package.json');
-const FONT_CACHE_DIR = join(ROOT, 'node_modules/.cache/manrope');
+const FONT_CACHE_DIR = join(ROOT, 'node_modules/.cache/og-fonts');
 
 const WIDTH = SITE_CONFIG.defaultOgImageWidth;
 const HEIGHT = SITE_CONFIG.defaultOgImageHeight;
-const WEIGHTS = [500, 700, 800] as const;
 
-interface TaigaLightTokens {
+const HEADING_FONT = 'Jaini Purva';
+const BODY_FONT = 'Aref Ruqaa';
+const FONTS = [
+  { name: 'jaini-purva', weight: 400 },
+  { name: 'aref-ruqaa', weight: 400 },
+  { name: 'aref-ruqaa', weight: 700 },
+] as const;
+
+interface OgTokens {
   bgBase: string;
   bgBaseAlt: string;
   textPrimary: string;
@@ -44,54 +51,44 @@ interface TaigaLightTokens {
 }
 
 /**
- * Reads the actual light-theme token values from
- * node_modules/@taiga-ui/styles/taiga-ui-theme.css:
- *   --tui-background-base: #fff
- *   --tui-background-base-alt: #f6f6f6
- *   --tui-text-primary: #1b1f3b
- *   --tui-text-secondary: rgba(27, 31, 59, 0.65)
- *   --tui-background-accent-1: #526ed3
- *   --tui-border-normal: rgba(0, 0, 0, 0.1)
+ * Same mapping as the light theme in src/styles.scss: base Light 1, base-alt
+ * Light 2, text Dark 4 / Dark 2, accent Blue 4, border Light 3.
  */
-function readTaigaLightTokens(): TaigaLightTokens {
-  const css = readFileSync(THEME_CSS_PATH, 'utf8');
-  const lightBlockMatch = css.match(
-    /:root,\s*:host,\s*\[tuiTheme='light'\]\s*\{\s*--tui-background-base:[\s\S]*?\}/,
-  );
-  if (!lightBlockMatch) {
-    throw new Error(`Could not locate light theme block in ${THEME_CSS_PATH}`);
-  }
-  const block = lightBlockMatch[0];
-  const getToken = (name: string): string => {
-    const match = block.match(new RegExp(`${name}:\\s*([^;]+);`));
+function readLightTokens(): OgTokens {
+  const css = readFileSync(STYLES_PATH, 'utf8');
+  const gnome = (name: string): string => {
+    const match = css.match(new RegExp(`--gnome-${name}:\\s*(#[0-9a-fA-F]{6});`));
     if (!match) {
-      throw new Error(`Missing token ${name} in ${THEME_CSS_PATH}`);
+      throw new Error(`Missing --gnome-${name} in ${STYLES_PATH}`);
     }
-    return match[1].trim();
+    return match[1];
   };
 
   return {
-    bgBase: getToken('--tui-background-base'),
-    bgBaseAlt: getToken('--tui-background-base-alt'),
-    textPrimary: getToken('--tui-text-primary'),
-    textSecondary: getToken('--tui-text-secondary'),
-    accent1: getToken('--tui-background-accent-1'),
-    borderNormal: getToken('--tui-border-normal'),
+    bgBase: gnome('light-1'),
+    bgBaseAlt: gnome('light-2'),
+    textPrimary: gnome('dark-4'),
+    textSecondary: gnome('dark-2'),
+    accent1: gnome('blue-4'),
+    borderNormal: gnome('light-3'),
   };
 }
 
-async function ensureManropeTtfFiles(): Promise<string[]> {
+async function ensureFontFiles(): Promise<string[]> {
   const pkg = JSON.parse(readFileSync(PKG_JSON_PATH, 'utf8')) as {
     dependencies?: Record<string, string>;
   };
-  const version = pkg.dependencies?.['@fontsource-variable/manrope'] ?? '5.3.0';
   mkdirSync(FONT_CACHE_DIR, { recursive: true });
 
   const paths: string[] = [];
-  for (const weight of WEIGHTS) {
-    const filePath = join(FONT_CACHE_DIR, `manrope-${version}-latin-${weight}-normal.ttf`);
+  for (const { name, weight } of FONTS) {
+    const version = pkg.dependencies?.[`@fontsource/${name}`];
+    if (!version) {
+      throw new Error(`@fontsource/${name} is not a dependency in package.json`);
+    }
+    const filePath = join(FONT_CACHE_DIR, `${name}-${version}-latin-${weight}-normal.ttf`);
     if (!existsSync(filePath)) {
-      const url = `https://cdn.jsdelivr.net/fontsource/fonts/manrope@${version}/latin-${weight}-normal.ttf`;
+      const url = `https://cdn.jsdelivr.net/fontsource/fonts/${name}@${version}/latin-${weight}-normal.ttf`;
       const response = await fetch(url);
       if (!response.ok) {
         throw new Error(`Failed to fetch ${url}: ${response.status} ${response.statusText}`);
@@ -111,8 +108,8 @@ function escapeXml(value: string): string {
     .replace(/"/g, '&quot;');
 }
 
-const tokens = readTaigaLightTokens();
-const fontFiles = await ensureManropeTtfFiles();
+const tokens = readLightTokens();
+const fontFiles = await ensureFontFiles();
 
 const domain = new URL(SITE_CONFIG.siteUrl).host.replace(/^www\./, '');
 const [rolePrimary, roleSecondary] = HERO_I18N.en.role.split('·').map((part) => part.trim());
@@ -137,8 +134,8 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${
   <text
     x="128"
     y="260"
-    font-family="Manrope"
-    font-weight="800"
+    font-family="${HEADING_FONT}"
+    font-weight="400"
     font-size="92"
     fill="${tokens.textPrimary}"
   >${escapeXml(SITE_CONFIG.authorName)}</text>
@@ -146,8 +143,8 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${
   <text
     x="128"
     y="334"
-    font-family="Manrope"
-    font-weight="500"
+    font-family="${BODY_FONT}"
+    font-weight="400"
     font-size="36"
     fill="${tokens.textSecondary}"
   >${escapeXml(rolePrimary)}<tspan dx="12">·</tspan><tspan dx="12">${escapeXml(roleSecondary ?? '')}</tspan></text>
@@ -176,8 +173,8 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${
     <text
       x="42"
       y="0"
-      font-family="Manrope"
-      font-weight="500"
+      font-family="${BODY_FONT}"
+      font-weight="400"
       font-size="28"
       fill="${tokens.textSecondary}"
     >${escapeXml(location)}</text>
@@ -189,7 +186,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${
       x="94"
       y="35"
       text-anchor="middle"
-      font-family="Manrope"
+      font-family="${BODY_FONT}"
       font-weight="700"
       font-size="28"
       fill="${tokens.accent1}"
@@ -201,7 +198,7 @@ const resvg = new Resvg(svg, {
   font: {
     fontFiles,
     loadSystemFonts: false,
-    defaultFontFamily: 'Manrope',
+    defaultFontFamily: BODY_FONT,
   },
   background: tokens.bgBaseAlt,
 });
