@@ -208,6 +208,10 @@ body {
 
 .section__title {
   margin: 0 0 1.5rem;
+  // Taiga's h3 token for weight and family; Jaini Purva reads best large, so the
+  // size grows from the h3 size (2.25rem) on phones to 3.25rem on desktop.
   font: var(--tui-typography-heading-h3);
+  font-size: clamp(2.25rem, 1.5rem + 2.5vw, 3.25rem);
+  line-height: 1.1;
   color: var(--tui-text-primary);
 }
