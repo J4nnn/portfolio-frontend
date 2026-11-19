@@ -10,6 +10,8 @@ export interface ContactText {
   copyFailed: string;
   /** Suffix read by screen readers on links that open a new tab. */
   newTab: string;
+  linkedin: string;
+  github: string;
 }
 
 export const CONTACT_I18N: Record<AppLang, ContactText> = {
@@ -22,6 +24,8 @@ export const CONTACT_I18N: Record<AppLang, ContactText> = {
     copied: 'Copied!',
     copyFailed: 'Could not copy the address',
     newTab: '(opens in a new tab)',
+    linkedin: 'LinkedIn',
+    github: 'GitHub',
   },
   es: {
     title: 'Contacto',
@@ -32,5 +36,7 @@ export const CONTACT_I18N: Record<AppLang, ContactText> = {
     copied: '¡Copiado!',
     copyFailed: 'No se pudo copiar la dirección',
     newTab: '(se abre en una pestaña nueva)',
+    linkedin: 'LinkedIn',
+    github: 'GitHub',
   },
 };
