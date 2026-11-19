@@ -1,7 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TuiButton, TuiIcon } from '@taiga-ui/core';
-import { TuiAvatar, TuiAvatarOutline } from '@taiga-ui/kit';
+import { TuiAvatar } from '@taiga-ui/kit';
 import { SITE_CONFIG } from '../../core/config';
 import { I18nService } from '../../core/i18n.service';
 import { HERO_I18N } from './hero.i18n';
@@ -9,7 +9,7 @@ import { HERO_I18N } from './hero.i18n';
 /** Top of the home page: the page's only <h1>, intro, portrait and calls to action. */
 @Component({
   selector: 'app-hero',
-  imports: [RouterLink, TuiAvatar, TuiAvatarOutline, TuiButton, TuiIcon],
+  imports: [RouterLink, TuiAvatar, TuiButton, TuiIcon],
   templateUrl: './hero.html',
   styleUrl: './hero.scss',
 })

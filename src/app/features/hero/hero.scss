@@ -80,6 +80,12 @@
   inline-size: var(--portrait-size);
   min-inline-size: var(--portrait-size);
   block-size: var(--portrait-size);
+
+  // Accent ring with a gap of page background. TuiAvatarOutline would be the Taiga
+  // way, but its ring is drawn on ::after, which TuiIcons hides on an image avatar
+  // with no end icon; an outline follows the round shape and needs no mask.
+  outline: 0.1875rem solid var(--section-accent);
+  outline-offset: 0.3125rem;
 }
 
 @media (max-width: 47.9375rem) {
