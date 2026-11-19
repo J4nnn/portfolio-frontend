@@ -136,6 +136,18 @@ hero name and `.section__title` start from Taiga's h1/h3 tokens and override
 verbatim as `--gnome-<family>-<1..5>` and maps every `--tui-*` color token onto it, once
 for light (`:root, [tuiTheme='light']`) and once for dark (`[tuiTheme='dark']`, screen
 only). Components still read only `--tui-*` tokens; change the theme in that mapping.
+The HIG darks are violet-tinted, so the dark theme's surfaces and borders use neutral
+greys from GNOME's libadwaita instead, declared next to the palette as `--adw-dark-*`
+(window `#222226`, view `#1d1d20`, headerbar `#2e2e32`, popover `#36363a`, borders).
+Each home section has one accent: `styles.scss` defines `--app-accent-<family>` (fills:
+bars, dots, icons; ≥3:1) and `--app-accent-<family>-text` (≥4.5:1, also on tints) per
+theme for blue, green, orange, purple and red. A section picks one in its `:host` by
+setting `--section-accent` and `--section-accent-text`; the global `.section__title::after`
+bar and the `.accent-tint` utility (recolors secondary/neutral chips, badges and avatars
+by overriding `--tui-background-neutral-1*` and `--tui-text-action`) read them. Current
+mapping: hero and contact blue, about orange, experience purple, skills green (its cards
+blue/green/purple/orange via `data-category`), projects red. CTAs stay on the Taiga
+accent (blue). Re-check contrast when adding a family or changing a shade.
 
 **SSR.** Taiga reads `matchMedia`, storage and other browser globals at startup;
 `provideUniversal()` (`@ng-web-apis/universal`) in `app.config.server.ts` stubs
