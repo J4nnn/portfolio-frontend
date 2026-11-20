@@ -47,7 +47,7 @@
   <a
     appearance="flat"
     size="s"
-    tuiButton
+    tuiIconButton
     tuiSlot="end"
     [routerLink]="otherLangPath()"
     [attr.hreflang]="otherLang()"
@@ -56,7 +56,7 @@
     [title]="t().header.langSwitch"
     (click)="switchLang()"
   >
-    {{ otherLang().toUpperCase() }}
+    <img alt="" class="flag" [src]="otherLangFlag() | tuiFlag" />
   </a>
   <button
     appearance="flat"
