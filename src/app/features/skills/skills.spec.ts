@@ -77,6 +77,7 @@ describe('Skills', () => {
     expect(chips).toContain('Python');
     expect(chips).toContain('PostgreSQL');
     expect(chips).toContain('Angular');
+    expect(chips).toContain('Odoo');
     expect(chips).toContain('Git / GitHub');
   });
 });
