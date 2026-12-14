@@ -22,15 +22,27 @@ export const EXPERIENCE_I18N: Record<AppLang, ExperienceText> = {
     dateSeparator: '–',
     roles: [
       {
+        id: 'web-dev',
+        title: 'Web Developer',
+        organization: 'Bicicletas Milán',
+        start: 'Dec 2026',
+        startDate: '2026-12',
+        end: 'Present',
+        endDate: null,
+        description:
+          'Developing and maintaining web applications and custom Odoo modules using Python, PostgreSQL, and JavaScript.',
+        tags: ['Python', 'PostgreSQL', 'JavaScript', 'Odoo'],
+      },
+      {
         id: 'qa',
         title: 'QA Analyst',
         organization: 'Universidad Industrial de Santander',
         start: 'Sep 2026',
         startDate: '2026-09',
-        end: 'Present',
-        endDate: null,
+        end: 'Dec 2026',
+        endDate: '2026-12',
         description:
-          'Designing and executing test cases, identifying and tracking bugs, and validating features in institutional information systems to improve software quality and stability.',
+          'Designed and executed test cases, identified and tracked bugs, and validated features in institutional information systems to improve software quality and stability.',
         tags: ['QA', 'Testing'],
       },
       {
@@ -64,13 +76,25 @@ export const EXPERIENCE_I18N: Record<AppLang, ExperienceText> = {
     dateSeparator: '–',
     roles: [
       {
+        id: 'web-dev',
+        title: 'Desarrollador Web',
+        organization: 'Bicicletas Milán',
+        start: 'Dic 2026',
+        startDate: '2026-12',
+        end: 'Actualidad',
+        endDate: null,
+        description:
+          'Desarrollo y mantenimiento de aplicaciones web y módulos de Odoo utilizando Python, PostgreSQL y JavaScript.',
+        tags: ['Python', 'PostgreSQL', 'JavaScript', 'Odoo'],
+      },
+      {
         id: 'qa',
         title: 'Analista QA',
         organization: 'Universidad Industrial de Santander',
         start: 'Sep 2026',
         startDate: '2026-09',
-        end: 'Actualidad',
-        endDate: null,
+        end: 'Dic 2026',
+        endDate: '2026-12',
         description:
           'Diseño y ejecución de casos de prueba, identificación y seguimiento de errores, y validación de funcionalidades en sistemas de información institucionales, contribuyendo a la calidad y estabilidad del software.',
         tags: ['QA', 'Pruebas'],
