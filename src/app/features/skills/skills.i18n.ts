@@ -41,6 +41,7 @@ export const SKILL_CATEGORIES: readonly SkillCategory[] = [
       { name: 'Django', icon: '@tui.si-django' },
       { name: 'FastAPI', icon: '@tui.si-fastapi' },
       { name: 'Angular', icon: '@tui.si-angular' },
+      { name: 'Odoo', icon: '@tui.si-odoo' },
     ],
   },
   {
