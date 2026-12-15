@@ -142,16 +142,17 @@ theme under the same `--gruvbox-*` names (`:root, [tuiTheme='light']`, then
 in that mapping. `--gruvbox-ink` is the other theme's `bg0`: colored text is mixed 35%
 toward it to reach AA. Accent fills are light in the dark theme, so text on them is
 `--gruvbox-bg0`, never white. Keep the light palette first: `generate-og.ts` reads the
-first value of each name.
+first value of each name. `--gruvbox-accent` is the main accent, the palette's yellow
+(darkened in the light theme so button text stays readable).
 Each home section has one accent: `styles.scss` defines `--app-accent-<family>` (fills:
 bars, dots, icons; ≥3:1) and `--app-accent-<family>-text` (≥4.5:1, also on tints)
-for blue, green, orange, purple and red. A section picks one in its `:host` by
+for yellow, blue, green, orange, purple and red. A section picks one in its `:host` by
 setting `--section-accent` and `--section-accent-text`; the global `.section__title::after`
 bar and the `.accent-tint` utility (recolors secondary/neutral chips, badges and avatars
 by overriding `--tui-background-neutral-1*` and `--tui-text-action`) read them. Current
-mapping: hero and contact blue, about orange, experience purple, skills green (its cards
+mapping: hero and contact yellow, about blue, experience purple, skills green (its cards
 blue/green/purple/orange via `data-category`), projects red. CTAs stay on the Taiga
-accent (blue). Re-check contrast when adding a family or changing a shade.
+accent (yellow). Re-check contrast when adding a family or changing a shade.
 
 **SSR.** Taiga reads `matchMedia`, storage and other browser globals at startup;
 `provideUniversal()` (`@ng-web-apis/universal`) in `app.config.server.ts` stubs
