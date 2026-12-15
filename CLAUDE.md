@@ -134,17 +134,18 @@ weight, so `body` sets `font-synthesis-weight: none`. Jaini Purva reads best lar
 hero name and `.section__title` start from Taiga's h1/h3 tokens and override
 `font-size` with a `clamp()`.
 
-**Palette.** Colors are the GNOME HIG palette
-(https://developer.gnome.org/hig/reference/palette.html). `styles.scss` declares it
-verbatim as `--gnome-<family>-<1..5>` and maps every `--tui-*` color token onto it, once
-for light (`:root, [tuiTheme='light']`) and once for dark (`[tuiTheme='dark']`, screen
-only). Components still read only `--tui-*` tokens; change the theme in that mapping.
-The HIG darks are violet-tinted, so the dark theme's surfaces and borders use neutral
-greys from GNOME's libadwaita instead, declared next to the palette as `--adw-dark-*`
-(window `#222226`, view `#1d1d20`, headerbar `#2e2e32`, popover `#36363a`, borders).
+**Palette.** Colors are Gruvbox Material, medium contrast, light and dark
+(https://github.com/sainnhe/gruvbox-material). `styles.scss` declares the palette once per
+theme under the same `--gruvbox-*` names (`:root, [tuiTheme='light']`, then
+`[tuiTheme='dark']`, screen only), and a single mapping shared by both themes points every
+`--tui-*` color token at it. Components still read only `--tui-*` tokens; change the theme
+in that mapping. `--gruvbox-ink` is the other theme's `bg0`: colored text is mixed 35%
+toward it to reach AA. Accent fills are light in the dark theme, so text on them is
+`--gruvbox-bg0`, never white. Keep the light palette first: `generate-og.ts` reads the
+first value of each name.
 Each home section has one accent: `styles.scss` defines `--app-accent-<family>` (fills:
-bars, dots, icons; ≥3:1) and `--app-accent-<family>-text` (≥4.5:1, also on tints) per
-theme for blue, green, orange, purple and red. A section picks one in its `:host` by
+bars, dots, icons; ≥3:1) and `--app-accent-<family>-text` (≥4.5:1, also on tints)
+for blue, green, orange, purple and red. A section picks one in its `:host` by
 setting `--section-accent` and `--section-accent-text`; the global `.section__title::after`
 bar and the `.accent-tint` utility (recolors secondary/neutral chips, badges and avatars
 by overriding `--tui-background-neutral-1*` and `--tui-text-action`) read them. Current
@@ -164,7 +165,7 @@ that is already in the prerendered HTML.
 the shell; SeoService overrides the per-language tags. Keep `SITE_CONFIG` and
 `index.html` in sync. `public/sitemap.xml` lists `/` and `/es` with hreflang and is
 hand-maintained (two URLs). `public/og-default.png` is rendered from
-`scripts/generate-og.ts` (`bun run generate:og`) using the light theme's GNOME colors
+`scripts/generate-og.ts` (`bun run generate:og`) using the light theme's Gruvbox colors
 (parsed from `styles.scss`) and the site fonts (static TTFs of Jaini Purva and IBM
 Plex Sans fetched from Fontsource's CDN at the versions in `package.json`).
 
