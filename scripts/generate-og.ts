@@ -6,7 +6,7 @@
  *
  *   bun run generate:og
  *
- * Colors are the light theme's GNOME palette entries, read from the --gnome-*
+ * Colors are the light theme's Gruvbox Material values, read from the --gruvbox-*
  * custom properties in src/styles.scss. Fonts are the site's: Jaini Purva for the
  * name, IBM Plex Sans for the rest.
  *
@@ -52,26 +52,26 @@ interface OgTokens {
 }
 
 /**
- * Same mapping as the light theme in src/styles.scss: base Light 1, base-alt
- * Light 2, text Dark 4 / Dark 2, accent Blue 4, border Light 3.
+ * Same mapping as src/styles.scss. The light palette is declared first there, so the
+ * first match of each name is the light value.
  */
 function readLightTokens(): OgTokens {
   const css = readFileSync(STYLES_PATH, 'utf8');
-  const gnome = (name: string): string => {
-    const match = css.match(new RegExp(`--gnome-${name}:\\s*(#[0-9a-fA-F]{6});`));
+  const gruvbox = (name: string): string => {
+    const match = css.match(new RegExp(`--gruvbox-${name}:\\s*(#[0-9a-fA-F]{6});`));
     if (!match) {
-      throw new Error(`Missing --gnome-${name} in ${STYLES_PATH}`);
+      throw new Error(`Missing --gruvbox-${name} in ${STYLES_PATH}`);
     }
     return match[1];
   };
 
   return {
-    bgBase: gnome('light-1'),
-    bgBaseAlt: gnome('light-2'),
-    textPrimary: gnome('dark-4'),
-    textSecondary: gnome('dark-2'),
-    accent1: gnome('blue-4'),
-    borderNormal: gnome('light-3'),
+    bgBase: gruvbox('bg0'),
+    bgBaseAlt: gruvbox('bg1'),
+    textPrimary: gruvbox('fg1'),
+    textSecondary: gruvbox('fg0'),
+    accent1: gruvbox('blue'),
+    borderNormal: gruvbox('bg4'),
   };
 }
 
