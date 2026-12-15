@@ -7,7 +7,7 @@ single-page portfolio with light and dark themes.
 
 - Angular 22 (standalone, zoneless, signals), prerendered to static HTML
 - Taiga UI 5 (components, theming, icons)
-- Jaini Purva (headings) and IBM Plex Sans (body), self-hosted via Fontsource; GNOME HIG color palette
+- Jaini Purva (headings) and IBM Plex Sans (body), self-hosted via Fontsource; Gruvbox Material (medium) color palette
 - Vitest via `ng test`, ESLint, Prettier
 - Bun as package manager, deployed on Vercel
 
