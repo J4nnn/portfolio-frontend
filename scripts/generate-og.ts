@@ -70,7 +70,7 @@ function readLightTokens(): OgTokens {
     bgBaseAlt: gruvbox('bg1'),
     textPrimary: gruvbox('fg1'),
     textSecondary: gruvbox('fg0'),
-    accent1: gruvbox('blue'),
+    accent1: gruvbox('accent'),
     borderNormal: gruvbox('bg4'),
   };
 }
