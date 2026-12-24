@@ -17,7 +17,8 @@ in the CV is deliberately **not** published.
 
 Package manager is **bun** (`packageManager` in `package.json`; CI uses
 `oven-sh/setup-bun` with that version). Locally, tools are managed with **mise**:
-`mise.toml` pins the same bun version — keep both in sync.
+`mise.toml` pins the same bun version (keep both in sync) and the Node LTS that runs the
+Angular CLI, ESLint and Prettier.
 
 ```bash
 bun install            # required first; node_modules is not committed
