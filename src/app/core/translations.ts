@@ -18,6 +18,7 @@ export interface Translations {
     title: string;
     description: string;
     locale: string;
+    ogImageAlt: string;
   };
   header: {
     home: string;
@@ -50,6 +51,7 @@ export const translations: Record<AppLang, Translations> = {
       description:
         'Janer Vega — final-year Systems Engineering student at the Universidad Industrial de Santander (UIS) in Bucaramanga, with hands-on experience in software development and systems administration.',
       locale: 'en_US',
+      ogImageAlt: "Janer Vega's site banner",
     },
     header: {
       home: 'Janer Vega, home',
@@ -85,6 +87,7 @@ export const translations: Record<AppLang, Translations> = {
       description:
         'Janer Vega — estudiante de último año de Ingeniería de Sistemas en la Universidad Industrial de Santander (UIS), en Bucaramanga, con experiencia real en desarrollo de software y administración de sistemas.',
       locale: 'es_CO',
+      ogImageAlt: 'Portada del sitio de Janer Vega',
     },
     header: {
       home: 'Janer Vega, inicio',
