@@ -24,6 +24,8 @@
 // toward ink) because the official light yellow is too pale under button text.
 :root,
 [tuiTheme='light'] {
+  color-scheme: light;
+
   --gruvbox-bg0: #fbf1c7;
   --gruvbox-bg1: #f4e8be;
   --gruvbox-bg4: #e5d5ad;
@@ -41,9 +43,9 @@
   --gruvbox-ink: #282828;
   --gruvbox-accent: #98620f;
 
-  --tui-background-elevation-1: var(--gruvbox-bg0);
-  --tui-background-elevation-2: var(--gruvbox-bg0);
-  --tui-background-elevation-3: var(--gruvbox-bg0);
+  --gruvbox-elevation-1: var(--gruvbox-bg0);
+  --gruvbox-elevation-2: var(--gruvbox-bg0);
+  --gruvbox-elevation-3: var(--gruvbox-bg0);
 }
 
 // Palette, dark, on the element TUI_DARK_MODE marks (<body tuiTheme="dark">). Screen
@@ -68,9 +70,9 @@
     --gruvbox-accent: var(--gruvbox-yellow);
 
     // Dark surfaces get lighter as they rise; #3a3735 is the palette's bg_statusline2.
-    --tui-background-elevation-1: var(--gruvbox-bg1);
-    --tui-background-elevation-2: #3a3735;
-    --tui-background-elevation-3: #3a3735;
+    --gruvbox-elevation-1: var(--gruvbox-bg1);
+    --gruvbox-elevation-2: #3a3735;
+    --gruvbox-elevation-3: #3a3735;
   }
 }
 
@@ -98,6 +100,9 @@
 
   --tui-background-base: var(--gruvbox-bg0);
   --tui-background-base-alt: var(--gruvbox-bg1);
+  --tui-background-elevation-1: var(--gruvbox-elevation-1);
+  --tui-background-elevation-2: var(--gruvbox-elevation-2);
+  --tui-background-elevation-3: var(--gruvbox-elevation-3);
   --tui-background-neutral-1: color-mix(in srgb, var(--gruvbox-fg1) 8%, transparent);
   --tui-background-neutral-1-hover: color-mix(in srgb, var(--gruvbox-fg1) 14%, transparent);
   --tui-background-neutral-1-pressed: color-mix(in srgb, var(--gruvbox-fg1) 20%, transparent);
@@ -225,9 +230,9 @@ body {
   background: var(--section-accent, var(--tui-background-accent-1));
 }
 
-// Tints the Taiga controls inside (chips, badges, avatars with the secondary or
-// neutral appearance) with the section accent: those appearances paint their
-// background with --tui-background-neutral-1 and their text with --tui-text-action.
+// Tints the Taiga controls inside (chips, badges, avatars with the secondary
+// appearance) with the section accent: that appearance paints its background
+// with --tui-background-neutral-1 and its text with --tui-text-action.
 .accent-tint {
   --tui-background-neutral-1: color-mix(in srgb, var(--section-accent) 14%, transparent);
   --tui-background-neutral-1-hover: color-mix(in srgb, var(--section-accent) 22%, transparent);
@@ -287,7 +292,8 @@ body {
   transform: translateY(1rem);
 }
 
-.reveal.reveal--visible > .section {
+.reveal.reveal--visible > .section,
+.reveal:focus-within > .section {
   opacity: 1;
   transform: none;
   transition:
