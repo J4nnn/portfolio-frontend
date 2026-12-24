@@ -70,7 +70,7 @@ describe('Experience', () => {
     expect(el.textContent).toContain('Actualidad');
     expect(el.textContent).toContain('Dic 2026');
     expect(el.textContent).toContain('Ago 2026');
-    expect(el.textContent).toContain('módulos de Odoo');
+    expect(el.textContent).toContain('módulos personalizados de Odoo');
     expect(el.textContent).toContain('Diseño y ejecución de casos de prueba');
     expect(el.textContent).toContain('recursos humanos');
     expect(el.textContent).toContain('estudiantes y docentes');

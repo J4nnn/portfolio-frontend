@@ -16,7 +16,7 @@
           </h3>
         </header>
 
-        <ul class="skills__items accent-tint" [attr.aria-labelledby]="'skills-cat-' + category.id">
+        <ul class="skills__items accent-tint" role="list">
           @for (item of category.items; track item.name) {
             <li class="skills__item">
               <span tuiChip [iconStart]="item.icon">{{ item.name }}</span>

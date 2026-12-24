@@ -23,7 +23,7 @@ both in sync.
 ```bash
 bun install            # required first; node_modules is not committed
 bun run start          # ng serve -> http://localhost:4200 (Spanish at /es)
-bun run build          # prerenders / and /es to dist/portfolio/browser
+bun run build          # prerenders / and /es to dist/portfolio/browser, adds 404.html
 bun run test           # vitest via @angular/build:unit-test
 bun run lint           # eslint (type-aware) + angular-eslint template a11y rules
 bun run format         # prettier write; format:check is what CI runs
@@ -34,7 +34,8 @@ bun run format         # prettier write; format:check is what CI runs
 - `bun run test` runs in watch mode outside CI. Use `CI=1 bun run test` from an agent.
 - CI (`.github/workflows/ci.yml`) runs `format:check` → `lint` → `test` → `build`.
   A change is not done until all four pass.
-- `.husky/pre-commit` runs `lint-staged` → prettier on staged `src/**`.
+- `.husky/pre-commit` runs `lint-staged` → prettier on staged `src/**`, `scripts/**` and
+  root JS/JSON files.
 
 ## AI tooling
 
@@ -62,17 +63,19 @@ TypeScript `>=6.0 <6.1`).
 
 ```
 src/app/
-  app.ts / app.html    <tui-root> + header + routed page + footer
-  app.config(.server).ts  provideTaiga(); the server config adds provideUniversal()
+  app.ts / app.html    <tui-root> + skip link + header + routed page + footer
+  app.config(.server).ts  provideTaiga() + provideAppIcons(); server adds provideUniversal()
   app.routes.ts        '' and 'es' -> Home, '**' -> NotFound (all lazy)
   app.routes.server.ts '' and 'es' prerendered; '**' client-rendered (index.csr.html)
   core/
     config.ts          SITE_CONFIG — single source for name, URLs, email
+    icons.ts           bundled LinkedIn + Simple Icons registry (provideAppIcons)
     translations.ts    shell strings (meta, header, footer, 404), LANG_PATH, SECTION_IDS
     i18n.service.ts    lang derived from the URL; t(); localize(dict); first-visit redirect
-    seo.service.ts     title, description, canonical, OG, hreflang per language
-  shared/header/       sticky tui-app-bar: name, section anchors, language + theme switch
+    seo.service.ts     title, description, canonical, OG, hreflang per language & 404
+  shared/header/       sticky <header> + tui-app-bar: name, section anchors, lang + theme
   shared/footer/
+  shared/reveal/       progressive-enhancement intersection/focus section reveal directive
   features/
     home/              composes hero + sections in SECTION_IDS order
     <section>/         <id>.ts/.html/.scss + <id>.i18n.ts (its own { en, es } dictionary)
@@ -84,7 +87,7 @@ src/app/
 **Prerendering.** Every route is rendered in Node at build time. Code touching
 `window`, `localStorage`, `navigator`, `IntersectionObserver` or timers must be
 guarded with `isPlatformBrowser(inject(PLATFORM_ID))` or run in `afterNextRender`.
-Never make prerendering depend on a network API (GitHub, Codewars): render a
+Never make prerendering depend on a network API: render a
 loading state on the server and fetch in the browser.
 
 **i18n lives in the URL.** English is `/`, Spanish is `/es`; both are prerendered
@@ -98,7 +101,7 @@ home section owns a typed dictionary in `features/<id>/<id>.i18n.ts`
 (`Record<AppLang, SectionText>`), read with
 `protected readonly text = inject(I18nService).localize(SECTION_I18N)`. The type
 forces both `en` and `es`. In-page links use
-`[routerLink]="home()" [fragment]="id"`, never a bare `href="#id"`: with
+`[routerLink]="home()" [fragment]="id"` (`home` is `I18nService.homePath`), never a bare `href="#id"`: with
 `<base href="/">` that would jump from `/es` to the English page.
 
 **Taiga UI first.** Every UI need goes through Taiga: query the MCP (or load the
@@ -107,8 +110,10 @@ writing CSS. Never write `Tui*` APIs from memory. Follow the styling ladder in
 `.agents/skills/taiga-ui/references/styling.md`: component → appearance → options
 provider → `--tui-*` token → a few lines of `:host` layout CSS. No `::ng-deep`.
 Icons are Taiga's (`@tui.<lucide-name>`, served from `assets/taiga-ui/icons`);
-check the name exists in `node_modules/@taiga-ui/icons/src/`. Brand icons Taiga
-lacks (LinkedIn) are bundled in `core/icons.ts` via `tuiIconsProvider` (`@tui.linkedin`).
+`angular.json` copies only the explicit globs of used Lucide icons and flags from
+`node_modules/@taiga-ui/icons/src/`, so adding a new built-in icon means verifying it
+exists there and adding it to `angular.json`. Brand icons Taiga lacks (LinkedIn) are
+bundled in `core/icons.ts` via `tuiIconsProvider` (`@tui.linkedin`).
 The Skills chips' technology logos live there too: filled Simple Icons paths (CC0,
 pinned version noted in the file) registered as `@tui.si-<slug>`; add new ones the same
 way, never as a runtime dependency.
@@ -171,11 +176,14 @@ hand-maintained (two URLs). `public/og-default.png` is rendered from
 (parsed from `styles.scss`) and the site fonts (static TTFs of Jaini Purva and IBM
 Plex Sans fetched from Fontsource's CDN at the versions in `package.json`).
 
-**Vercel.** `vercel.json` 301-redirects the retired blog (`blog.j4nn.dev/*`,
-`/blog`, `/blog/*`, `/feed.xml`) to the home page, and rewrites everything else
-that is not a static file to `/index.csr.html` (client-rendered 404). Prerendered
-pages are served from the filesystem before rewrites apply. `<base href="/">` must
-stay: `/es/index.html` references hashed assets relatively.
+**Vercel.** `vercel.json` permanently redirects (308) the retired blog
+(`blog.j4nn.dev/*`, `/blog`, `/blog/*`, `/feed.xml`) to the home page. Unknown URLs
+get `/404.html` with a real 404 status: `bun run build` copies it from
+`index.csr.html`, and the client renders NotFound. Don't replace it with a catch-all
+rewrite, which answers 200. Hashed files (`main-*`, `chunk-*`, `styles-*`,
+`/media/*`) are cached as immutable; icons and unhashed images revalidate with
+`stale-while-revalidate`; HTML revalidates. `<base href="/">` must stay:
+`/es/index.html` references hashed assets relatively.
 
 ## Code conventions
 
@@ -183,7 +191,7 @@ stay: `/es/index.html` references hashed assets relatively.
   default in Angular 22 — don't add `changeDetection` unless you need `Eager`.
 - File and class naming has no `.component` suffix: `header.ts` exporting `class Header`.
 - Built-in control flow (`@if`, `@for`), signals (`signal`, `computed`, `toSignal`)
-  for state; HTTP services cache with `shareReplay(1)` and `retry(1)`.
+  for state.
 - Prettier: 100 columns, single quotes, Angular parser for HTML.
 - Conventional commits (`feat(scope): …`, `fix`, `perf`, `docs`, `ci`, `chore`).
 

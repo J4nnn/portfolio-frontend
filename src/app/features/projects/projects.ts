@@ -13,6 +13,8 @@ import { PROJECTS_I18N } from './projects.i18n';
   styleUrl: './projects.scss',
 })
 export class Projects {
-  protected readonly text = inject(I18nService).localize(PROJECTS_I18N);
+  private readonly i18n = inject(I18nService);
+  protected readonly t = this.i18n.t;
+  protected readonly text = this.i18n.localize(PROJECTS_I18N);
   protected readonly githubUrl = SITE_CONFIG.githubUrl;
 }

@@ -14,15 +14,15 @@
         iconEnd="@tui.arrow-right"
         tuiButton
         [routerLink]="home()"
-        [fragment]="'contact'"
+        fragment="contact"
       >
         {{ text().contactCta }}
       </a>
-      <a appearance="secondary" tuiButton [routerLink]="home()" [fragment]="'projects'">
+      <a appearance="secondary" tuiButton [routerLink]="home()" fragment="projects">
         {{ text().projectsCta }}
       </a>
 
-      <ul class="hero__profiles" [attr.aria-label]="text().profiles">
+      <ul class="hero__profiles" role="list" [attr.aria-label]="text().profiles">
         <li>
           <a
             appearance="flat"
@@ -34,7 +34,7 @@
             [tuiHint]="text().github"
           >
             {{ text().github }}
-            <span class="visually-hidden">{{ text().newTab }}</span>
+            <span class="visually-hidden">{{ t().newTab }}</span>
           </a>
         </li>
         <li>
@@ -48,7 +48,7 @@
             [tuiHint]="text().linkedin"
           >
             {{ text().linkedin }}
-            <span class="visually-hidden">{{ text().newTab }}</span>
+            <span class="visually-hidden">{{ t().newTab }}</span>
           </a>
         </li>
       </ul>
@@ -56,6 +56,12 @@
   </div>
 
   <div class="hero__portrait" tuiAvatar>
-    <img height="460" src="/hero.webp" width="460" [alt]="text().portraitAlt" />
+    <img
+      fetchpriority="high"
+      height="460"
+      src="/hero.webp"
+      width="460"
+      [alt]="text().portraitAlt"
+    />
   </div>
 </section>

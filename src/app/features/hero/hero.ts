@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TuiButton, TuiHint, TuiIcon } from '@taiga-ui/core';
 import { TuiAvatar } from '@taiga-ui/kit';
@@ -15,8 +15,9 @@ import { HERO_I18N } from './hero.i18n';
 })
 export class Hero {
   private readonly i18n = inject(I18nService);
+  protected readonly t = this.i18n.t;
   protected readonly text = this.i18n.localize(HERO_I18N);
-  protected readonly home = computed(() => this.i18n.pathFor(this.i18n.lang()));
+  protected readonly home = this.i18n.homePath;
 
   protected readonly name = SITE_CONFIG.authorName;
   protected readonly githubUrl = SITE_CONFIG.githubUrl;

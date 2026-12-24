@@ -10,7 +10,6 @@ export interface HeroText {
   profiles: string;
   github: string;
   linkedin: string;
-  newTab: string;
 }
 
 export const HERO_I18N: Record<AppLang, HeroText> = {
@@ -25,7 +24,6 @@ export const HERO_I18N: Record<AppLang, HeroText> = {
     profiles: 'Profiles',
     github: 'GitHub',
     linkedin: 'LinkedIn',
-    newTab: '(opens in a new tab)',
   },
   es: {
     role: 'Estudiante de Ingeniería de Sistemas · Desarrollador de software',
@@ -38,6 +36,5 @@ export const HERO_I18N: Record<AppLang, HeroText> = {
     profiles: 'Perfiles',
     github: 'GitHub',
     linkedin: 'LinkedIn',
-    newTab: '(se abre en una pestaña nueva)',
   },
 };

@@ -7,9 +7,15 @@ import { AppLang, LANG_PATH, translations } from './translations';
 
 const STORAGE_KEY = 'lang-preference';
 
+/** Normalized path portion of a router URL (no query, no fragment, no trailing slash). */
+export function pathnameFromUrl(url: string): string {
+  const path = url.split(/[?#]/)[0];
+  return path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path || '/';
+}
+
 /** `/es` and anything under `/es/` is Spanish; every other path is English. */
 export function langFromUrl(url: string): AppLang {
-  const path = url.split(/[?#]/)[0];
+  const path = pathnameFromUrl(url);
   return path === '/es' || path.startsWith('/es/') ? 'es' : 'en';
 }
 
@@ -24,15 +30,26 @@ export class I18nService {
   private readonly document = inject(DOCUMENT);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
-  readonly lang = toSignal(
+  private readonly currentUrl = toSignal(
     this.router.events.pipe(
       filter((e) => e instanceof NavigationEnd),
-      map((e) => langFromUrl(e.urlAfterRedirects)),
+      map((e) => e.urlAfterRedirects),
     ),
-    { initialValue: langFromUrl(this.router.url) },
+    { initialValue: this.router.url },
   );
 
+  readonly lang = computed(() => langFromUrl(this.currentUrl()));
+
+  /** Whether the active URL is one of the prerendered home routes (`/` or `/es`). */
+  readonly isHomeRoute = computed(() => {
+    const path = pathnameFromUrl(this.currentUrl());
+    return path === LANG_PATH.en || path === LANG_PATH.es;
+  });
+
   readonly t = computed(() => translations[this.lang()]);
+
+  /** Path of the home page in the current language, for in-page `[routerLink]`s. */
+  readonly homePath = computed(() => this.pathFor(this.lang()));
 
   constructor() {
     effect(() => {
@@ -68,7 +85,7 @@ export class I18nService {
    * choice is sent to `/es`. Crawlers and the prerender never run this.
    */
   preferredRedirect(): AppLang | null {
-    if (!this.isBrowser || this.lang() !== 'en') return null;
+    if (!this.isBrowser || pathnameFromUrl(this.router.url) !== LANG_PATH.en) return null;
     let saved: string | null;
     try {
       saved = localStorage.getItem(STORAGE_KEY);

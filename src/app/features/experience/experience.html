@@ -5,21 +5,21 @@
       <li class="timeline__entry">
         <p class="timeline__dates">
           <time [attr.datetime]="role.startDate">{{ role.start }}</time>
-          {{ text().dateSeparator }}
+          <span aria-hidden="true">{{ text().dateSeparator }}</span>
           @if (role.endDate) {
             <time [attr.datetime]="role.endDate">{{ role.end }}</time>
           } @else {
             <span>{{ role.end }}</span>
           }
         </p>
-        <div class="timeline__content">
+        <div>
           <h3>{{ role.title }}</h3>
           <p class="timeline__organization">{{ role.organization }}</p>
           <p class="timeline__description">{{ role.description }}</p>
           <ul class="timeline__tags accent-tint" role="list">
             @for (tag of role.tags; track tag) {
               <li>
-                <span tuiBadge appearance="neutral" size="m">{{ tag }}</span>
+                <span tuiBadge appearance="secondary" size="m">{{ tag }}</span>
               </li>
             }
           </ul>

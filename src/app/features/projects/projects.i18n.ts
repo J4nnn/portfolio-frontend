@@ -1,15 +1,18 @@
 import { AppLang } from '../../core/translations';
 
-interface ProjectText {
+interface ProjectDate {
+  value: string;
+  label: string;
+}
+
+type ProjectText = {
   id: string;
   title: string;
   context: string;
   description: string;
   tags: readonly string[];
-  start: { value: string; label: string };
-  end?: { value: string; label: string };
-  ongoing?: string;
-}
+  start: ProjectDate;
+} & ({ end: ProjectDate; ongoing?: never } | { end?: never; ongoing: string });
 
 export interface ProjectsText {
   title: string;

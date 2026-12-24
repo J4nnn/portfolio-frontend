@@ -1,6 +1,6 @@
 <section class="section" id="projects" aria-labelledby="projects-title">
   <h2 class="section__title" id="projects-title">{{ text().title }}</h2>
-  <ul class="projects-grid">
+  <ul class="projects-grid" role="list">
     @for (project of text().projects; track project.id) {
       <li>
         <article tuiCardLarge appearance="neutral" [attr.aria-labelledby]="'project-' + project.id">
@@ -8,7 +8,7 @@
             <hgroup tuiTitle>
               <h3 [id]="'project-' + project.id">{{ project.title }}</h3>
               <p tuiSubtitle>{{ project.context }}</p>
-              <p tuiSubtitle class="project-dates">
+              <p tuiSubtitle>
                 <time [attr.datetime]="project.start.value">{{ project.start.label }}</time>
                 <span aria-hidden="true"> – </span>
                 @if (project.end; as end) {
@@ -20,8 +20,8 @@
             </hgroup>
           </header>
           <p tuiDescription>{{ project.description }}</p>
-          <footer class="project-footer">
-            <ul class="project-tags accent-tint">
+          <footer>
+            <ul class="project-tags accent-tint" role="list">
               @for (tag of project.tags; track tag) {
                 <li>
                   <span tuiBadge appearance="secondary" size="m">{{ tag }}</span>
@@ -43,5 +43,6 @@
     rel="noopener"
   >
     {{ text().moreGithub }}
+    <span class="visually-hidden">{{ t().newTab }}</span>
   </a>
 </section>
