@@ -174,7 +174,9 @@ Plex Sans fetched from Fontsource's CDN at the versions in `package.json`).
 **Vercel.** `vercel.json` 301-redirects the retired blog (`blog.j4nn.dev/*`,
 `/blog`, `/blog/*`, `/feed.xml`) to the home page. Unknown URLs get `/404.html` with a
 real 404 status: `bun run build` copies it from `index.csr.html`, and the client renders
-NotFound. Don't replace it with a catch-all rewrite, which answers 200. `<base href="/">` must stay: `/es/index.html` references hashed assets
+NotFound. Don't replace it with a catch-all rewrite, which answers 200. Hashed files
+(`main-*`, `chunk-*`, `styles-*`, `/media/*`) are cached as immutable; everything else
+revalidates. `<base href="/">` must stay: `/es/index.html` references hashed assets
 relatively.
 
 ## Code conventions
