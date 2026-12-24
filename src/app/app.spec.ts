@@ -3,6 +3,7 @@ import { provideRouter, Router } from '@angular/router';
 import { provideTaiga } from '@taiga-ui/core';
 import { App } from './app';
 import { routes } from './app.routes';
+import { provideAppIcons } from './core/icons';
 
 // These specs render the whole routed page (every section, lazily loaded). The first
 // render compiles all of it, which can exceed Vitest's 5s default on a busy machine.
@@ -12,19 +13,21 @@ describe('App', { timeout: PAGE_RENDER_TIMEOUT_MS }, () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideRouter(routes), provideTaiga()],
+      providers: [provideRouter(routes), provideTaiga(), provideAppIcons()],
     }).compileComponents();
   });
 
-  async function render(url: string): Promise<HTMLElement> {
+  async function render(url: string) {
     const fixture = TestBed.createComponent(App);
     await TestBed.inject(Router).navigateByUrl(url);
     await fixture.whenStable();
-    return fixture.nativeElement as HTMLElement;
+    return { fixture, el: fixture.nativeElement as HTMLElement };
   }
 
-  it('renders the header and every section anchor', async () => {
-    const el = await render('/');
+  it('renders the skip link, header and every section anchor', async () => {
+    const { el } = await render('/');
+    expect(el.querySelector('a.skip-link')?.getAttribute('href')).toBe('/#main');
+    expect(el.querySelector('main#main')).not.toBeNull();
     expect(el.querySelector('app-header')?.textContent).toContain('Janer Vega');
     for (const id of ['about', 'experience', 'skills', 'projects', 'contact']) {
       expect(el.querySelector(`section#${id}`)).not.toBeNull();
@@ -32,17 +35,22 @@ describe('App', { timeout: PAGE_RENDER_TIMEOUT_MS }, () => {
   });
 
   it('offers Spanish from the English page and vice versa', async () => {
-    let el = await render('/');
+    const { fixture, el } = await render('/');
     expect(el.querySelector('a[hreflang]')?.getAttribute('href')).toBe('/es');
     expect(document.documentElement.lang).toBe('en');
 
-    el = await render('/es');
+    await TestBed.inject(Router).navigateByUrl('/es');
+    await fixture.whenStable();
     expect(el.querySelector('a[hreflang]')?.getAttribute('href')).toBe('/');
     expect(document.documentElement.lang).toBe('es');
   });
 
-  it('shows the not-found page for unknown paths', async () => {
-    const el = await render('/nope');
+  it('shows the localized not-found page for unknown paths', async () => {
+    const { fixture, el } = await render('/nope');
     expect(el.textContent).toContain('Page not found');
+
+    await TestBed.inject(Router).navigateByUrl('/es/nope');
+    await fixture.whenStable();
+    expect(el.textContent).toContain('Página no encontrada');
   });
 });

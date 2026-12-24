@@ -1,3 +1,4 @@
+import { ViewportScroller } from '@angular/common';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { provideTaiga } from '@taiga-ui/core';
@@ -47,5 +48,12 @@ describe('Footer', () => {
     const top = el.querySelector('.footer__meta a');
     expect(top?.textContent?.trim()).toBe('Volver arriba');
     expect(top?.getAttribute('href')).toBe('/es#top');
+  });
+
+  it('scrolls to the top when clicking Back to top', async () => {
+    const scroll = vi.spyOn(TestBed.inject(ViewportScroller), 'scrollToPosition');
+    const el = await render('/');
+    el.querySelector<HTMLAnchorElement>('.footer__meta a')?.click();
+    expect(scroll).toHaveBeenCalledWith([0, 0]);
   });
 });

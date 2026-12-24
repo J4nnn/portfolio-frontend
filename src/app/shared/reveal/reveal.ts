@@ -16,30 +16,46 @@ export class Reveal {
     const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     const destroyRef = inject(DestroyRef);
 
-    afterNextRender(() => {
-      const view = host.ownerDocument.defaultView;
-      if (
-        !view ||
-        typeof view.IntersectionObserver !== 'function' ||
-        view.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-        host.getBoundingClientRect().top < view.innerHeight
-      ) {
-        return;
-      }
+    afterNextRender({
+      earlyRead: () => {
+        const view = host.ownerDocument.defaultView;
+        if (
+          !view ||
+          typeof view.IntersectionObserver !== 'function' ||
+          view.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+          host.getBoundingClientRect().top < view.innerHeight
+        ) {
+          return null;
+        }
+        return view;
+      },
+      write: (view) => {
+        if (!view) return;
 
-      host.classList.add('reveal');
-      const observer = new view.IntersectionObserver(
-        (entries) => {
-          if (entries.some((entry) => entry.isIntersecting)) {
-            host.classList.add('reveal--visible');
-            observer.disconnect();
-          }
-        },
-        // Start once the section is a little way into the viewport.
-        { rootMargin: '0px 0px -10% 0px' },
-      );
-      observer.observe(host);
-      destroyRef.onDestroy(() => observer.disconnect());
+        host.classList.add('reveal');
+
+        const reveal = (): void => {
+          host.classList.add('reveal--visible');
+          observer.disconnect();
+          host.removeEventListener('focusin', reveal);
+        };
+
+        const observer = new view.IntersectionObserver(
+          (entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+              reveal();
+            }
+          },
+          // Start once the section is a little way into the viewport.
+          { rootMargin: '0px 0px -10% 0px' },
+        );
+        observer.observe(host);
+        host.addEventListener('focusin', reveal, { once: true });
+        destroyRef.onDestroy(() => {
+          observer.disconnect();
+          host.removeEventListener('focusin', reveal);
+        });
+      },
     });
   }
 }
