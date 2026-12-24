@@ -3,7 +3,7 @@
   "version": 1,
   "cli": {
     "packageManager": "bun",
-    "analytics": "5bdb0bb1-4467-4f1e-9b8c-c17e12b78793"
+    "analytics": false
   },
   "newProjectRoot": "projects",
   "projects": {
@@ -32,7 +32,12 @@
                 "input": "public"
               },
               {
-                "glob": "**/*",
+                "glob": "{arrow-right,arrow-up,award,check,code,copy,database,github,graduation-cap,languages,layers,mail,map-pin,menu,moon,sun,wrench,x}.svg",
+                "input": "node_modules/@taiga-ui/icons/src",
+                "output": "assets/taiga-ui/icons"
+              },
+              {
+                "glob": "flags/{co,us}.svg",
                 "input": "node_modules/@taiga-ui/icons/src",
                 "output": "assets/taiga-ui/icons"
               }
