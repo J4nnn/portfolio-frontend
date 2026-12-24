@@ -20,7 +20,13 @@ export class App {
     const router = inject(Router);
     afterNextRender(() => {
       const redirect = i18n.preferredRedirect();
-      if (redirect) void router.navigateByUrl(i18n.pathFor(redirect), { replaceUrl: true });
+      if (!redirect) return;
+      const { queryParams, fragment } = router.parseUrl(router.url);
+      void router.navigate([i18n.pathFor(redirect)], {
+        queryParams,
+        fragment: fragment ?? undefined,
+        replaceUrl: true,
+      });
     });
   }
 }
