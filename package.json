@@ -8,13 +8,14 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "lint": "eslint .",
-    "format": "prettier --write \"src/**/*.{ts,html,scss}\"",
-    "format:check": "prettier --check \"src/**/*.{ts,html,scss}\"",
+    "format": "prettier --write \"{src,scripts}/**/*.{ts,html,scss}\" \"*.{js,json}\"",
+    "format:check": "prettier --check \"{src,scripts}/**/*.{ts,html,scss}\" \"*.{js,json}\"",
     "generate:og": "bun scripts/generate-og.ts",
     "prepare": "husky"
   },
   "lint-staged": {
-    "src/**/*.{ts,html,scss}": "prettier --write"
+    "{src,scripts}/**/*.{ts,html,scss}": "prettier --write",
+    "*.{js,json}": "prettier --write"
   },
   "private": true,
   "packageManager": "bun@1.5.0",

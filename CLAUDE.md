@@ -34,7 +34,8 @@ bun run format         # prettier write; format:check is what CI runs
 - `bun run test` runs in watch mode outside CI. Use `CI=1 bun run test` from an agent.
 - CI (`.github/workflows/ci.yml`) runs `format:check` → `lint` → `test` → `build`.
   A change is not done until all four pass.
-- `.husky/pre-commit` runs `lint-staged` → prettier on staged `src/**`.
+- `.husky/pre-commit` runs `lint-staged` → prettier on staged `src/**`, `scripts/**` and
+  root JS/JSON files.
 
 ## AI tooling
 
