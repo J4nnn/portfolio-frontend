@@ -21,6 +21,7 @@ export interface Translations {
     ogImageAlt: string;
   };
   header: {
+    skipToContent: string;
     home: string;
     nav: string;
     sections: Record<SectionId, string>;
@@ -54,6 +55,7 @@ export const translations: Record<AppLang, Translations> = {
       ogImageAlt: "Janer Vega's site banner",
     },
     header: {
+      skipToContent: 'Skip to main content',
       home: 'Janer Vega, home',
       nav: 'Sections',
       sections: {
@@ -90,6 +92,7 @@ export const translations: Record<AppLang, Translations> = {
       ogImageAlt: 'Portada del sitio de Janer Vega',
     },
     header: {
+      skipToContent: 'Ir al contenido principal',
       home: 'Janer Vega, inicio',
       nav: 'Secciones',
       sections: {

@@ -14,6 +14,8 @@ tui-app-bar {
   max-inline-size: calc(var(--page-max-width) - 2rem);
   margin-inline: auto;
   padding-inline: calc(var(--page-gutter) + 1rem);
+  background: transparent;
+  backdrop-filter: none;
 }
 
 .brand {
@@ -30,13 +32,13 @@ tui-app-bar {
 }
 
 // One breakpoint: inline links on wide screens, the menu button on narrow ones.
-@media (max-width: 47.99em) {
+@media (width < 48rem) {
   .nav {
     display: none;
   }
 }
 
-@media (min-width: 48em) {
+@media (width >= 48rem) {
   .menu {
     display: none;
   }

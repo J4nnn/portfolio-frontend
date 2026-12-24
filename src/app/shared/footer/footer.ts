@@ -1,7 +1,7 @@
 import { ViewportScroller } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TuiButton } from '@taiga-ui/core';
+import { TuiButton, tuiButtonOptionsProvider } from '@taiga-ui/core';
 import { SITE_CONFIG } from '../../core/config';
 import { I18nService } from '../../core/i18n.service';
 import { SECTION_IDS } from '../../core/translations';
@@ -14,6 +14,7 @@ import { SECTION_IDS } from '../../core/translations';
 @Component({
   selector: 'app-footer',
   imports: [RouterLink, TuiButton],
+  providers: [tuiButtonOptionsProvider({ appearance: 'flat', size: 's' })],
   templateUrl: './footer.html',
   styleUrl: './footer.scss',
 })
