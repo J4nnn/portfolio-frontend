@@ -1,14 +1,14 @@
 import { AppLang } from '../../core/translations';
 
-export type SkillCategoryId = 'languages' | 'databases' | 'frameworks' | 'tools';
+type SkillCategoryId = 'languages' | 'databases' | 'frameworks' | 'tools';
 
 /** A skill chip. `name` is a product name (the same in both languages); `icon` is its logo. */
-export interface SkillItem {
+interface SkillItem {
   readonly name: string;
   readonly icon: string;
 }
 
-export interface SkillCategory {
+interface SkillCategory {
   readonly id: SkillCategoryId;
   readonly icon: string;
   readonly items: readonly SkillItem[];

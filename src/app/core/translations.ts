@@ -7,7 +7,7 @@ export const LANG_PATH: Record<AppLang, string> = { en: '/', es: '/es' };
 
 /** Page sections, in order. Each id is the anchor of a section on the home page. */
 export const SECTION_IDS = ['about', 'experience', 'skills', 'projects', 'contact'] as const;
-export type SectionId = (typeof SECTION_IDS)[number];
+type SectionId = (typeof SECTION_IDS)[number];
 
 /**
  * Strings for the shell (header, footer, meta) and the not-found page. Each home
@@ -34,6 +34,8 @@ export interface Translations {
     backToTop: string;
     builtWith: string;
   };
+  /** Read by screen readers after the text of links that open a new tab. */
+  newTab: string;
   notFound: {
     title: string;
     message: string;
@@ -70,6 +72,7 @@ export const translations: Record<AppLang, Translations> = {
       backToTop: 'Back to top',
       builtWith: 'Built with Angular and Taiga UI.',
     },
+    newTab: '(opens in a new tab)',
     notFound: {
       title: 'Page not found',
       message: 'There is nothing at this address.',
@@ -104,6 +107,7 @@ export const translations: Record<AppLang, Translations> = {
       backToTop: 'Volver arriba',
       builtWith: 'Hecho con Angular y Taiga UI.',
     },
+    newTab: '(se abre en una pestaña nueva)',
     notFound: {
       title: 'Página no encontrada',
       message: 'No hay nada en esta dirección.',

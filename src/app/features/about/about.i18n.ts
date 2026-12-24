@@ -1,6 +1,6 @@
 import { AppLang } from '../../core/translations';
 
-export interface AboutFact {
+interface AboutFact {
   icon: string;
   label: string;
   value: string;

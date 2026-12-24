@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TuiButton } from '@taiga-ui/core';
 import { I18nService } from '../../core/i18n.service';
@@ -23,5 +23,5 @@ import { I18nService } from '../../core/i18n.service';
 export class NotFound {
   private readonly i18n = inject(I18nService);
   protected readonly t = this.i18n.t;
-  protected readonly home = computed(() => this.i18n.pathFor(this.i18n.lang()));
+  protected readonly home = this.i18n.homePath;
 }

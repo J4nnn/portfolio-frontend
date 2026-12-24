@@ -19,7 +19,9 @@ const COPY_FEEDBACK_MS = 2500;
 })
 export class Contact {
   private readonly clipboard = inject(Clipboard);
-  protected readonly text = inject(I18nService).localize(CONTACT_I18N);
+  private readonly i18n = inject(I18nService);
+  protected readonly t = this.i18n.t;
+  protected readonly text = this.i18n.localize(CONTACT_I18N);
 
   protected readonly email = SITE_CONFIG.email;
   protected readonly mailto = `mailto:${SITE_CONFIG.email}`;

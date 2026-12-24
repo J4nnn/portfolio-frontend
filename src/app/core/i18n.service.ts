@@ -34,6 +34,9 @@ export class I18nService {
 
   readonly t = computed(() => translations[this.lang()]);
 
+  /** Path of the home page in the current language, for in-page `[routerLink]`s. */
+  readonly homePath = computed(() => this.pathFor(this.lang()));
+
   constructor() {
     effect(() => {
       this.document.documentElement.lang = this.lang();
