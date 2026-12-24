@@ -4,6 +4,7 @@ import { provideRouter, Router } from '@angular/router';
 import { Clipboard } from '@angular/cdk/clipboard';
 import { provideTaiga } from '@taiga-ui/core';
 import { SITE_CONFIG } from '../../core/config';
+import { provideAppIcons } from '../../core/icons';
 import { Contact } from './contact';
 
 @Component({ template: '' })
@@ -19,56 +20,81 @@ describe('Contact', () => {
           { path: 'es', component: Blank },
         ]),
         provideTaiga(),
+        provideAppIcons(),
       ],
     }).compileComponents();
   });
 
-  async function render(url: string): Promise<HTMLElement> {
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
+
+  async function render(url: string) {
     await TestBed.inject(Router).navigateByUrl(url);
     const fixture = TestBed.createComponent(Contact);
     await fixture.whenStable();
-    return fixture.nativeElement as HTMLElement;
+    return { fixture, el: fixture.nativeElement as HTMLElement };
   }
 
   it('shows the email and profiles in English, but not the location from the hero', async () => {
-    const el = await render('/');
+    const { el } = await render('/');
     expect(el.querySelector('#contact-title')?.textContent).toContain('Contact');
-    expect(el.querySelector(`a[href="mailto:${SITE_CONFIG.email}"]`)?.textContent).toContain(
-      SITE_CONFIG.email,
-    );
+    const mailto = el.querySelector(`a[href="mailto:${SITE_CONFIG.email}"]`);
+    expect(mailto?.textContent).toContain(SITE_CONFIG.email);
+    expect(mailto?.getAttribute('aria-label')).toContain(SITE_CONFIG.email);
     expect(el.textContent).toContain('Copy email');
     expect(el.textContent).not.toContain('Bucaramanga');
+    expect(el.querySelector('ul.links')?.getAttribute('aria-label')).toBe('Profiles');
 
     for (const url of [SITE_CONFIG.githubUrl, SITE_CONFIG.linkedinUrl]) {
       const link = el.querySelector(`a[href="${url}"]`);
       expect(link?.getAttribute('target')).toBe('_blank');
       expect(link?.getAttribute('rel')).toContain('noopener');
+      expect(link?.textContent).toContain('(opens in a new tab)');
     }
   });
 
   it('is translated on /es', async () => {
-    const el = await render('/es');
+    const { el } = await render('/es');
     expect(el.querySelector('#contact-title')?.textContent).toContain('Contacto');
     expect(el.textContent).toContain('Copiar correo');
     expect(el.textContent).toContain('Escríbeme');
+    expect(el.querySelector('ul.links')?.getAttribute('aria-label')).toBe('Perfiles');
   });
 
-  it('copies the address and confirms it in the current language', async () => {
+  it('copies the address, updates the button and resets after the timeout', async () => {
     const copy = vi.spyOn(TestBed.inject(Clipboard), 'copy').mockReturnValue(true);
-    await TestBed.inject(Router).navigateByUrl('/es');
-    const fixture = TestBed.createComponent(Contact);
-    await fixture.whenStable();
-    const el = fixture.nativeElement as HTMLElement;
+    const { fixture, el } = await render('/es');
+    vi.useFakeTimers();
+    const button = el.querySelector<HTMLButtonElement>('button[type="button"]')!;
 
-    el.querySelector<HTMLButtonElement>('button[type="button"]')?.click();
-    await fixture.whenStable();
+    button.click();
+    fixture.detectChanges();
 
     expect(copy).toHaveBeenCalledWith(SITE_CONFIG.email);
+    expect(button.textContent).toContain('¡Copiado!');
     expect(el.querySelector('[aria-live]')?.textContent).toContain('¡Copiado!');
+
+    vi.advanceTimersByTime(2500);
+    fixture.detectChanges();
+    expect(button.textContent).toContain('Copiar correo');
+  });
+
+  it('shows visible and screen-reader feedback when copying fails', async () => {
+    vi.spyOn(TestBed.inject(Clipboard), 'copy').mockReturnValue(false);
+    const { fixture, el } = await render('/');
+    const button = el.querySelector<HTMLButtonElement>('button[type="button"]')!;
+
+    button.click();
+    fixture.detectChanges();
+
+    expect(button.textContent).toContain('Could not copy the address');
+    expect(el.querySelector('[aria-live]')?.textContent).toContain('Could not copy the address');
   });
 
   it('never publishes a phone number', async () => {
-    const el = await render('/');
+    const { el } = await render('/');
     expect(el.querySelector('a[href^="tel:"]')).toBeNull();
   });
 });

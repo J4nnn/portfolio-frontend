@@ -3,13 +3,13 @@
 
   <div class="about__content">
     <div class="about__summary">
-      @for (paragraph of text().paragraphs; track paragraph) {
+      @for (paragraph of text().paragraphs; track $index) {
         <p>{{ paragraph }}</p>
       }
     </div>
 
-    <ul class="about__facts" [attr.aria-label]="text().factsLabel">
-      @for (fact of text().facts; track fact.label) {
+    <ul class="about__facts" role="list" [attr.aria-label]="text().factsLabel">
+      @for (fact of text().facts; track fact.id) {
         <li appearance="neutral" tuiCardLarge="compact" tuiCell="l">
           <span
             appearance="secondary"

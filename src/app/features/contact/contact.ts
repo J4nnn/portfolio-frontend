@@ -1,19 +1,19 @@
 import { Clipboard } from '@angular/cdk/clipboard';
-import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { TuiButton } from '@taiga-ui/core';
-import { TuiCard } from '@taiga-ui/layout';
+import { TuiCardLarge } from '@taiga-ui/layout';
 import { SITE_CONFIG } from '../../core/config';
 import { I18nService } from '../../core/i18n.service';
 import { CONTACT_I18N } from './contact.i18n';
 
 type CopyState = 'idle' | 'copied' | 'failed';
 
-/** How long the "Copied" confirmation stays on the button. */
+/** How long the copy feedback stays on the button. */
 const COPY_FEEDBACK_MS = 2500;
 
 @Component({
   selector: 'app-contact',
-  imports: [TuiButton, TuiCard],
+  imports: [TuiButton, TuiCardLarge],
   templateUrl: './contact.html',
   styleUrl: './contact.scss',
 })
@@ -29,6 +29,26 @@ export class Contact {
   protected readonly linkedinUrl = SITE_CONFIG.linkedinUrl;
 
   protected readonly copyState = signal<CopyState>('idle');
+  protected readonly copyIcon = computed(() => {
+    switch (this.copyState()) {
+      case 'copied':
+        return '@tui.check';
+      case 'failed':
+        return '@tui.circle-alert';
+      default:
+        return '@tui.copy';
+    }
+  });
+  protected readonly copyLabel = computed(() => {
+    switch (this.copyState()) {
+      case 'copied':
+        return this.text().copied;
+      case 'failed':
+        return this.text().copyFailed;
+      default:
+        return this.text().copy;
+    }
+  });
   private resetTimer?: ReturnType<typeof setTimeout>;
 
   constructor() {

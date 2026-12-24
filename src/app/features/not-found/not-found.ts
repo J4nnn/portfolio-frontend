@@ -7,15 +7,20 @@ import { I18nService } from '../../core/i18n.service';
   selector: 'app-not-found',
   imports: [RouterLink, TuiButton],
   template: `
-    <section class="section">
-      <h1 class="section__title">{{ t().notFound.title }}</h1>
+    <section class="section" aria-labelledby="not-found-title">
+      <h1 class="section__title" id="not-found-title">{{ t().notFound.title }}</h1>
       <p>{{ t().notFound.message }}</p>
       <a appearance="primary" tuiButton [routerLink]="home()">{{ t().notFound.back }}</a>
     </section>
   `,
   styles: `
+    :host {
+      display: block;
+    }
+
     p {
       margin: 0 0 1.5rem;
+      font: var(--tui-typography-body-l);
       color: var(--tui-text-secondary);
     }
   `,
