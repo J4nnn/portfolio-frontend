@@ -23,7 +23,7 @@ both in sync.
 ```bash
 bun install            # required first; node_modules is not committed
 bun run start          # ng serve -> http://localhost:4200 (Spanish at /es)
-bun run build          # prerenders / and /es to dist/portfolio/browser
+bun run build          # prerenders / and /es to dist/portfolio/browser, adds 404.html
 bun run test           # vitest via @angular/build:unit-test
 bun run lint           # eslint (type-aware) + angular-eslint template a11y rules
 bun run format         # prettier write; format:check is what CI runs
@@ -98,7 +98,7 @@ home section owns a typed dictionary in `features/<id>/<id>.i18n.ts`
 (`Record<AppLang, SectionText>`), read with
 `protected readonly text = inject(I18nService).localize(SECTION_I18N)`. The type
 forces both `en` and `es`. In-page links use
-`[routerLink]="home()" [fragment]="id"`, never a bare `href="#id"`: with
+`[routerLink]="home()" [fragment]="id"` (`home` is `I18nService.homePath`), never a bare `href="#id"`: with
 `<base href="/">` that would jump from `/es` to the English page.
 
 **Taiga UI first.** Every UI need goes through Taiga: query the MCP (or load the
@@ -172,10 +172,10 @@ hand-maintained (two URLs). `public/og-default.png` is rendered from
 Plex Sans fetched from Fontsource's CDN at the versions in `package.json`).
 
 **Vercel.** `vercel.json` 301-redirects the retired blog (`blog.j4nn.dev/*`,
-`/blog`, `/blog/*`, `/feed.xml`) to the home page, and rewrites everything else
-that is not a static file to `/index.csr.html` (client-rendered 404). Prerendered
-pages are served from the filesystem before rewrites apply. `<base href="/">` must
-stay: `/es/index.html` references hashed assets relatively.
+`/blog`, `/blog/*`, `/feed.xml`) to the home page. Unknown URLs get `/404.html` with a
+real 404 status: `bun run build` copies it from `index.csr.html`, and the client renders
+NotFound. Don't replace it with a catch-all rewrite, which answers 200. `<base href="/">` must stay: `/es/index.html` references hashed assets
+relatively.
 
 ## Code conventions
 
