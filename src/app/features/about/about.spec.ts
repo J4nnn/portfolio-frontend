@@ -41,8 +41,8 @@ describe('About', () => {
     expect(el.textContent).toContain('Ingeniería de Sistemas');
     expect(el.textContent).toContain('Universidad Industrial de Santander — UIS');
     expect(el.textContent).toContain('2021 – actualidad');
-    expect(el.textContent).toContain('Español (nativo), Inglés (B1)');
-    expect(el.textContent).toContain('3.er lugar nacional en Datos a la U (MinTIC), 2024');
+    expect(el.textContent).toContain('Español (nativo), inglés (B1)');
+    expect(el.textContent).toContain('3.er lugar nacional en "Datos a la U" (MinTIC), 2024');
     expect(el.querySelectorAll('.about__facts > li').length).toBe(3);
   });
 });

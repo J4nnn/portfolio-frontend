@@ -10,7 +10,6 @@
         iconStart="@tui.mail"
         size="l"
         tuiButton
-        class="email__link"
         [href]="mailto"
         [attr.aria-label]="text().emailLabel + ': ' + email"
       >
@@ -21,10 +20,10 @@
         size="l"
         tuiButton
         type="button"
-        [iconStart]="copyState() === 'copied' ? '@tui.check' : '@tui.copy'"
+        [iconStart]="copyIcon()"
         (click)="copyEmail()"
       >
-        {{ copyState() === 'copied' ? text().copied : text().copy }}
+        {{ copyLabel() }}
       </button>
     </div>
     <p class="visually-hidden" aria-live="polite">
@@ -38,7 +37,7 @@
       }
     </p>
 
-    <ul class="links">
+    <ul class="links" role="list" [attr.aria-label]="text().profiles">
       <li>
         <a
           appearance="flat"

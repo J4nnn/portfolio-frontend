@@ -1,6 +1,7 @@
 import { AppLang } from '../../core/translations';
 
 interface AboutFact {
+  id: string;
   icon: string;
   label: string;
   value: string;
@@ -24,17 +25,20 @@ export const ABOUT_I18N: Record<AppLang, AboutText> = {
     factsLabel: 'Key facts',
     facts: [
       {
+        id: 'education',
         icon: '@tui.graduation-cap',
         label: 'Education',
         value: 'Systems Engineering',
         detail: 'Universidad Industrial de Santander — UIS · 2021 – present',
       },
       {
+        id: 'languages',
         icon: '@tui.languages',
         label: 'Languages',
         value: 'Spanish (native), English (B1)',
       },
       {
+        id: 'award',
         icon: '@tui.award',
         label: 'Award',
         value: '3rd place nationwide in "Datos a la U" (MinTIC), 2024',
@@ -50,20 +54,23 @@ export const ABOUT_I18N: Record<AppLang, AboutText> = {
     factsLabel: 'Datos clave',
     facts: [
       {
+        id: 'education',
         icon: '@tui.graduation-cap',
         label: 'Educación',
         value: 'Ingeniería de Sistemas',
         detail: 'Universidad Industrial de Santander — UIS · 2021 – actualidad',
       },
       {
+        id: 'languages',
         icon: '@tui.languages',
         label: 'Idiomas',
-        value: 'Español (nativo), Inglés (B1)',
+        value: 'Español (nativo), inglés (B1)',
       },
       {
+        id: 'award',
         icon: '@tui.award',
         label: 'Reconocimiento',
-        value: '3.er lugar nacional en Datos a la U (MinTIC), 2024',
+        value: '3.er lugar nacional en "Datos a la U" (MinTIC), 2024',
       },
     ],
   },

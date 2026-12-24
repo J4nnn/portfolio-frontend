@@ -84,7 +84,7 @@ export const EXPERIENCE_I18N: Record<AppLang, ExperienceText> = {
         end: 'Actualidad',
         endDate: null,
         description:
-          'Desarrollo y mantenimiento de aplicaciones web y módulos de Odoo utilizando Python, PostgreSQL y JavaScript.',
+          'Desarrollo y mantenimiento de aplicaciones web y módulos personalizados de Odoo utilizando Python, PostgreSQL y JavaScript.',
         tags: ['Python', 'PostgreSQL', 'JavaScript', 'Odoo'],
       },
       {

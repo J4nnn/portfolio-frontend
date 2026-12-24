@@ -3,6 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { provideTaiga } from '@taiga-ui/core';
 import { SITE_CONFIG } from '../../core/config';
+import { provideAppIcons } from '../../core/icons';
 import { Hero } from './hero';
 
 @Component({ template: '' })
@@ -18,6 +19,7 @@ describe('Hero', () => {
           { path: 'es', component: Empty },
         ]),
         provideTaiga(),
+        provideAppIcons(),
       ],
     }).compileComponents();
   });

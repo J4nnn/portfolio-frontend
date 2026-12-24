@@ -82,7 +82,8 @@
   color: var(--section-accent);
 }
 
-.skills__items,
+// Outranks TuiCardLarge's `> :last-child:not([tuiCell], :only-child)` margin rule
+// (specificity 0,5,0) so the chip list stays anchored to its category header.
 .skills__group.skills__group.skills__group > .skills__items.skills__items {
   display: flex;
   flex-wrap: wrap;
