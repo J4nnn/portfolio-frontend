@@ -20,7 +20,7 @@
             </hgroup>
           </header>
           <p tuiDescription>{{ project.description }}</p>
-          <footer class="project-footer">
+          <footer>
             <ul class="project-tags accent-tint">
               @for (tag of project.tags; track tag) {
                 <li>
@@ -43,5 +43,6 @@
     rel="noopener"
   >
     {{ text().moreGithub }}
+    <span class="visually-hidden">{{ t().newTab }}</span>
   </a>
 </section>

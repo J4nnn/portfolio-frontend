@@ -53,6 +53,7 @@ describe('Projects', () => {
       expect(link.rel).toContain('noopener');
     }
     expect(links[0].textContent).toContain('More on GitHub');
+    expect(links[0].textContent).toContain('(opens in a new tab)');
   });
 
   it('updates the rendered content when the route changes to Spanish', async () => {
