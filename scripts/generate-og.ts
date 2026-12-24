@@ -19,8 +19,8 @@
  * node_modules/.cache/og-fonts.
  */
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs';
-import { join } from 'path';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { Resvg } from '@resvg/resvg-js';
 import { SITE_CONFIG } from '../src/app/core/config';
 import { HERO_I18N } from '../src/app/features/hero/hero.i18n';
@@ -116,6 +116,10 @@ const domain = new URL(SITE_CONFIG.siteUrl).host.replace(/^www\./, '');
 const [rolePrimary, roleSecondary] = HERO_I18N.en.role.split('·').map((part) => part.trim());
 const location = HERO_I18N.en.location;
 
+const roleMarkup = roleSecondary
+  ? `${escapeXml(rolePrimary)}<tspan dx="12">·</tspan><tspan dx="12">${escapeXml(roleSecondary)}</tspan>`
+  : escapeXml(rolePrimary);
+
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}">
   <rect width="${WIDTH}" height="${HEIGHT}" fill="${tokens.bgBaseAlt}" />
 
@@ -148,7 +152,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${
     font-weight="400"
     font-size="36"
     fill="${tokens.textSecondary}"
-  >${escapeXml(rolePrimary)}<tspan dx="12">·</tspan><tspan dx="12">${escapeXml(roleSecondary ?? '')}</tspan></text>
+  >${roleMarkup}</text>
 
   <line
     x1="128"
