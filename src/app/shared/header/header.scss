@@ -31,6 +31,27 @@ tui-app-bar {
   justify-content: center;
 }
 
+.nav a[aria-current='location'] {
+  position: relative;
+  color: var(--tui-text-action);
+
+  // Override TuiWithIcons' default ::after (display: none, 1em mask box) to draw the
+  // active section underline using Taiga's accent token.
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0.625rem;
+    inset-block-end: 0;
+    display: block;
+    inline-size: auto;
+    block-size: 0.125rem;
+    border-radius: 0.0625rem;
+    background: var(--tui-background-accent-1);
+    mask-image: none;
+    zoom: 1;
+  }
+}
+
 // One breakpoint: inline links on wide screens, the menu button on narrow ones.
 @media (width < 48rem) {
   .nav {

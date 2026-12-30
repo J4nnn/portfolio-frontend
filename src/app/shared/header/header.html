@@ -6,7 +6,15 @@
 
     <nav class="nav" [attr.aria-label]="t().header.nav">
       @for (id of sections; track id) {
-        <a appearance="flat" size="s" tuiButton [routerLink]="home()" [fragment]="id">
+        <a
+          appearance="flat"
+          size="s"
+          tuiButton
+          [routerLink]="home()"
+          [fragment]="id"
+          [attr.aria-current]="activeSection() === id ? 'location' : null"
+          [tuiAppearanceState]="activeSection() === id ? 'active' : null"
+        >
           {{ t().header.sections[id] }}
         </a>
       }
@@ -37,6 +45,7 @@
             tuiOption
             [routerLink]="home()"
             [fragment]="id"
+            [attr.aria-current]="activeSection() === id ? 'location' : null"
             (click)="menuOpen.set(false)"
           >
             {{ t().header.sections[id] }}
