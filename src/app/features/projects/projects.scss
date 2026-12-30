@@ -14,7 +14,7 @@
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
   gap: 1.25rem;
   margin-block-end: 1.5rem;
 
@@ -26,10 +26,62 @@
 
 article {
   min-inline-size: 0;
+
+  > footer {
+    display: grid;
+    gap: 0.75rem;
+  }
 }
 
 .project-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+}
+
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.project-dialog {
+  --section-accent: var(--app-accent-red);
+  --section-accent-text: var(--app-accent-red-text);
+
+  display: grid;
+  gap: 1.25rem;
+}
+
+.project-dialog__meta {
+  margin: 0;
+  font: var(--tui-typography-body-s);
+  color: var(--tui-text-secondary);
+}
+
+.project-dialog__description {
+  margin: 0;
+  font: var(--tui-typography-body-m);
+  color: var(--tui-text-primary);
+}
+
+.project-dialog__section {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.project-dialog__heading {
+  margin: 0;
+  font: var(--tui-typography-body-s);
+  font-weight: 600;
+  color: var(--tui-text-secondary);
+}
+
+.project-dialog__highlights {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding-inline-start: 1.25rem;
+  color: var(--tui-text-primary);
 }

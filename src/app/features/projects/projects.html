@@ -10,11 +10,12 @@
               <p tuiSubtitle>{{ project.context }}</p>
               <p tuiSubtitle>
                 <time [attr.datetime]="project.start.value">{{ project.start.label }}</time>
-                <span aria-hidden="true"> – </span>
                 @if (project.end; as end) {
+                  <span aria-hidden="true"> – </span>
                   <time [attr.datetime]="end.value">{{ end.label }}</time>
-                } @else {
-                  <span>{{ project.ongoing }}</span>
+                } @else if (project.ongoing; as ongoing) {
+                  <span aria-hidden="true"> – </span>
+                  <span>{{ ongoing }}</span>
                 }
               </p>
             </hgroup>
@@ -28,6 +29,33 @@
                 </li>
               }
             </ul>
+            <div class="project-actions">
+              <button
+                appearance="flat"
+                size="s"
+                iconStart="@tui.info"
+                tuiButton
+                type="button"
+                [attr.aria-describedby]="'project-' + project.id"
+                (click)="openDetails(project, detailsDialog)"
+              >
+                {{ text().details }}
+              </button>
+              @for (link of project.links ?? []; track link.url) {
+                <a
+                  appearance="flat"
+                  size="s"
+                  tuiButton
+                  [iconStart]="link.icon"
+                  [href]="link.url"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  {{ link.label }}
+                  <span class="visually-hidden">{{ t().newTab }}</span>
+                </a>
+              }
+            </div>
           </footer>
         </article>
       </li>
@@ -46,3 +74,69 @@
     <span class="visually-hidden">{{ t().newTab }}</span>
   </a>
 </section>
+
+<ng-template #detailsDialog let-observer let-project="data">
+  <div class="project-dialog">
+    <p class="project-dialog__meta">
+      {{ project.context }}
+      <span aria-hidden="true"> · </span>
+      <time [attr.datetime]="project.start.value">{{ project.start.label }}</time>
+      @if (project.end; as end) {
+        <span aria-hidden="true"> – </span>
+        <time [attr.datetime]="end.value">{{ end.label }}</time>
+      } @else if (project.ongoing; as ongoing) {
+        <span aria-hidden="true"> – </span>
+        <span>{{ ongoing }}</span>
+      }
+    </p>
+
+    <p class="project-dialog__description">{{ project.description }}</p>
+
+    <section
+      class="project-dialog__section"
+      [attr.aria-labelledby]="'dialog-highlights-' + project.id"
+    >
+      <h3 class="project-dialog__heading" [id]="'dialog-highlights-' + project.id">
+        {{ text().highlightsHeading }}
+      </h3>
+      <ul class="project-dialog__highlights">
+        @for (item of project.highlights; track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+    </section>
+
+    <section class="project-dialog__section" [attr.aria-labelledby]="'dialog-stack-' + project.id">
+      <h3 class="project-dialog__heading" [id]="'dialog-stack-' + project.id">
+        {{ text().stackHeading }}
+      </h3>
+      <ul class="project-tags accent-tint" role="list">
+        @for (tag of project.tags; track tag) {
+          <li>
+            <span tuiBadge appearance="secondary" size="m">{{ tag }}</span>
+          </li>
+        }
+      </ul>
+    </section>
+  </div>
+
+  <footer>
+    @for (link of project.links ?? []; track link.url) {
+      <a
+        tuiButton
+        appearance="secondary"
+        size="m"
+        [iconStart]="link.icon"
+        [href]="link.url"
+        target="_blank"
+        rel="noopener"
+      >
+        {{ link.label }}
+        <span class="visually-hidden">{{ t().newTab }}</span>
+      </a>
+    }
+    <button tuiButton appearance="primary" size="m" type="button" (click)="observer.complete()">
+      {{ text().close }}
+    </button>
+  </footer>
+</ng-template>
