@@ -32,7 +32,7 @@
                 "input": "public"
               },
               {
-                "glob": "{arrow-right,arrow-up,award,check,circle-alert,code,copy,database,github,graduation-cap,languages,layers,mail,map-pin,menu,moon,sun,wrench,x}.svg",
+                "glob": "{arrow-right,arrow-up,award,briefcase,check,circle-alert,code,copy,database,download,external-link,github,graduation-cap,info,languages,layers,mail,map-pin,menu,moon,sun,wrench,x}.svg",
                 "input": "node_modules/@taiga-ui/icons/src",
                 "output": "assets/taiga-ui/icons"
               },

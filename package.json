@@ -11,6 +11,7 @@
     "format": "prettier --write \"{src,scripts}/**/*.{ts,html,scss}\" \"*.{js,json}\"",
     "format:check": "prettier --check \"{src,scripts}/**/*.{ts,html,scss}\" \"*.{js,json}\"",
     "generate:og": "bun scripts/generate-og.ts",
+    "generate:cv": "bun scripts/generate-cv.ts",
     "prepare": "husky"
   },
   "lint-staged": {
