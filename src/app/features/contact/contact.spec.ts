@@ -53,6 +53,10 @@ describe('Contact', () => {
       expect(link?.getAttribute('rel')).toContain('noopener');
       expect(link?.textContent).toContain('(opens in a new tab)');
     }
+
+    const cvLink = el.querySelector<HTMLAnchorElement>('ul.links a[href="/cv-en.pdf"]');
+    expect(cvLink?.hasAttribute('download')).toBe(true);
+    expect(cvLink?.textContent).toContain('Download CV');
   });
 
   it('is translated on /es', async () => {
@@ -61,6 +65,10 @@ describe('Contact', () => {
     expect(el.textContent).toContain('Copiar correo');
     expect(el.textContent).toContain('Escríbeme');
     expect(el.querySelector('ul.links')?.getAttribute('aria-label')).toBe('Perfiles');
+
+    const cvLink = el.querySelector<HTMLAnchorElement>('ul.links a[href="/cv-es.pdf"]');
+    expect(cvLink?.hasAttribute('download')).toBe(true);
+    expect(cvLink?.textContent).toContain('Descargar CV');
   });
 
   it('copies the address, updates the button and resets after the timeout', async () => {

@@ -36,13 +36,23 @@ describe('Hero', () => {
     const h1s = el.querySelectorAll('h1');
     expect(h1s.length).toBe(1);
     expect(h1s[0].textContent).toContain(SITE_CONFIG.authorName);
+    expect(el.querySelector('.hero__availability')?.textContent).toContain(
+      'Open to software engineering roles',
+    );
     expect(el.textContent).toContain('Systems Engineering student · Software developer');
+    expect(el.querySelector('.hero__intro')?.textContent).toContain(
+      'full-stack web applications, backend APIs and reliable Linux-backed systems',
+    );
     expect(el.textContent).toContain('Bucaramanga, Colombia');
     expect(el.querySelector('img')?.getAttribute('alt')).toContain('Janer Vega');
 
     const contact = el.querySelector<HTMLAnchorElement>('a[href="/#contact"]');
     expect(contact?.textContent).toContain('Get in touch');
     expect(el.querySelector('a[href="/#projects"]')?.textContent).toContain('View projects');
+
+    const cvLink = el.querySelector<HTMLAnchorElement>('a[href="/cv-en.pdf"]');
+    expect(cvLink?.hasAttribute('download')).toBe(true);
+    expect(cvLink?.textContent).toContain('Download CV');
   });
 
   it('links to GitHub and LinkedIn as labelled icon buttons in a new tab', async () => {
@@ -61,12 +71,22 @@ describe('Hero', () => {
     }
   });
 
-  it('switches to Spanish under /es and keeps in-page links on /es', async () => {
+  it('switches to Spanish under /es and keeps in-page links and CV download on /es', async () => {
     const el = await render('/es');
+    expect(el.querySelector('.hero__availability')?.textContent).toContain(
+      'Disponible para roles de ingeniería de software',
+    );
     expect(el.textContent).toContain('Estudiante de Ingeniería de Sistemas');
+    expect(el.querySelector('.hero__intro')?.textContent).toContain(
+      'aplicaciones web full-stack, APIs backend y sistemas confiables sobre Linux',
+    );
     expect(el.textContent).toContain('Contáctame');
     expect(el.querySelector('img')?.getAttribute('alt')).toContain('Retrato');
     expect(el.querySelector('a[href="/es#contact"]')).not.toBeNull();
     expect(el.querySelector('a[href="/es#projects"]')).not.toBeNull();
+
+    const cvLink = el.querySelector<HTMLAnchorElement>('a[href="/cv-es.pdf"]');
+    expect(cvLink?.hasAttribute('download')).toBe(true);
+    expect(cvLink?.textContent).toContain('Descargar CV');
   });
 });

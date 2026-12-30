@@ -20,7 +20,7 @@ export const ABOUT_I18N: Record<AppLang, AboutText> = {
     title: 'About',
     paragraphs: [
       'I am a final-year Systems Engineering student at Universidad Industrial de Santander (UIS) with hands-on experience in software development and systems administration.',
-      'I have worked on production projects within the university and have over 6 years of experience using Linux.',
+      'I have worked on production university systems across development, QA and infrastructure, and have over 6 years of experience using Linux.',
     ],
     factsLabel: 'Key facts',
     facts: [
@@ -48,8 +48,8 @@ export const ABOUT_I18N: Record<AppLang, AboutText> = {
   es: {
     title: 'Sobre mí',
     paragraphs: [
-      'Soy estudiante de último año de Ingeniería de Sistemas en la Universidad Industrial de Santander (UIS), con experiencia real en desarrollo de software y administración de sistemas.',
-      'He trabajado en proyectos de producción dentro de la universidad y cuento con más de 6 años usando Linux.',
+      'Soy estudiante de último año de Ingeniería de Sistemas en la Universidad Industrial de Santander (UIS), con experiencia práctica en desarrollo de software y administración de sistemas.',
+      'He trabajado en sistemas en producción dentro de la universidad, pasando por desarrollo, QA e infraestructura, y llevo más de 6 años usando Linux.',
     ],
     factsLabel: 'Datos clave',
     facts: [

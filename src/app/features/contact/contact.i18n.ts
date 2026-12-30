@@ -11,6 +11,7 @@ export interface ContactText {
   profiles: string;
   linkedin: string;
   github: string;
+  downloadCv: string;
 }
 
 export const CONTACT_I18N: Record<AppLang, ContactText> = {
@@ -25,6 +26,7 @@ export const CONTACT_I18N: Record<AppLang, ContactText> = {
     profiles: 'Profiles',
     linkedin: 'LinkedIn',
     github: 'GitHub',
+    downloadCv: 'Download CV',
   },
   es: {
     title: 'Contacto',
@@ -37,5 +39,6 @@ export const CONTACT_I18N: Record<AppLang, ContactText> = {
     profiles: 'Perfiles',
     linkedin: 'LinkedIn',
     github: 'GitHub',
+    downloadCv: 'Descargar CV',
   },
 };
