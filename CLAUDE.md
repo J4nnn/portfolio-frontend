@@ -73,8 +73,8 @@ src/app/
     translations.ts    shell strings (meta, header, footer, 404), LANG_PATH, SECTION_IDS
     i18n.service.ts    lang derived from the URL; t(); localize(dict); first-visit redirect
     seo.service.ts     title, description, canonical, OG, hreflang per language & 404
-  shared/header/       sticky <header> + tui-app-bar: name, scrollspy anchors, lang + theme
-  shared/footer/
+  shared/header/       sticky <header> + tui-app-bar: site mark, scrollspy anchors, lang + theme
+  shared/footer/       copyright + back to top (section links live only in the sticky header)
   shared/reveal/       progressive-enhancement intersection/focus section reveal directive
   features/
     home/              composes hero + sections in SECTION_IDS order

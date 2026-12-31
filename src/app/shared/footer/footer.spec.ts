@@ -19,33 +19,18 @@ describe('Footer', () => {
     return fixture.nativeElement as HTMLElement;
   }
 
-  it('links every section, back to the top and keeps the copyright in English', async () => {
+  it('shows the copyright and a link to the top, without repeating the sections', async () => {
     const el = await render('/');
-    const nav = el.querySelector('footer nav');
-    expect(nav?.getAttribute('aria-label')).toBe('Footer');
-    expect(
-      Array.from(nav?.querySelectorAll('a') ?? [], (a) => [
-        a.textContent?.trim(),
-        a.getAttribute('href'),
-      ]),
-    ).toEqual([
-      ['About', '/#about'],
-      ['Experience', '/#experience'],
-      ['Skills', '/#skills'],
-      ['Projects', '/#projects'],
-      ['Contact', '/#contact'],
-    ]);
-    const top = el.querySelector('.footer__meta a');
-    expect(top?.textContent?.trim()).toBe('Back to top');
-    expect(top?.getAttribute('href')).toBe('/#top');
+    const links = el.querySelectorAll('a');
+    expect(links).toHaveLength(1);
+    expect(links[0].textContent.trim()).toBe('Back to top');
+    expect(links[0].getAttribute('href')).toBe('/#top');
     expect(el.textContent).toContain(`© ${new Date().getFullYear()} Janer Vega`);
   });
 
   it('stays on the Spanish page from /es', async () => {
     const el = await render('/es');
-    expect(el.querySelector('footer nav')?.getAttribute('aria-label')).toBe('Pie de página');
-    expect(el.querySelector('footer nav a')?.getAttribute('href')).toBe('/es#about');
-    const top = el.querySelector('.footer__meta a');
+    const top = el.querySelector('footer a');
     expect(top?.textContent?.trim()).toBe('Volver arriba');
     expect(top?.getAttribute('href')).toBe('/es#top');
   });
@@ -53,7 +38,7 @@ describe('Footer', () => {
   it('scrolls to the top when clicking Back to top', async () => {
     const scroll = vi.spyOn(TestBed.inject(ViewportScroller), 'scrollToPosition');
     const el = await render('/');
-    el.querySelector<HTMLAnchorElement>('.footer__meta a')?.click();
+    el.querySelector<HTMLAnchorElement>('footer a')?.click();
     expect(scroll).toHaveBeenCalledWith([0, 0]);
   });
 });

@@ -19,6 +19,9 @@ tui-app-bar {
 }
 
 .brand {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
   font: var(--tui-typography-heading-h6);
   color: var(--tui-text-primary);
   text-decoration: none;
