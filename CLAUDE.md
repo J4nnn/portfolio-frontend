@@ -183,8 +183,9 @@ the i18n dictionaries via `scripts/generate-cv.ts` (`bun run generate:cv`).
 **Vercel.** `vercel.json` permanently redirects (308) the retired blog
 (`blog.j4nn.dev/*`, `/blog`, `/blog/*`, `/feed.xml`) to the home page. Unknown URLs
 get `/404.html` with a real 404 status: `bun run build` copies it from
-`index.csr.html`, and the client renders NotFound. Don't replace it with a catch-all
-rewrite, which answers 200. Hashed files (`main-*`, `chunk-*`, `styles-*`,
+`index.csr.html`, and the client renders NotFound. The rules are one explicit `routes` list
+because Vercel's Angular preset otherwise appends a catch-all to `index.html`, which answers
+200. `routes` can't be combined with `redirects`, `headers` or `rewrites`. Hashed files (`main-*`, `chunk-*`, `styles-*`,
 `/media/*`) are cached as immutable; icons and unhashed images revalidate with
 `stale-while-revalidate`; HTML revalidates. `<base href="/">` must stay:
 `/es/index.html` references hashed assets relatively.
