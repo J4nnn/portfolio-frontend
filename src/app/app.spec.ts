@@ -28,7 +28,7 @@ describe('App', { timeout: PAGE_RENDER_TIMEOUT_MS }, () => {
     const { el } = await render('/');
     expect(el.querySelector('a.skip-link')?.getAttribute('href')).toBe('/#main');
     expect(el.querySelector('main#main')).not.toBeNull();
-    expect(el.querySelector('app-header')?.textContent).toContain('Janer Vega');
+    expect(el.querySelector('app-header')?.textContent).toContain('j4nn.dev');
     for (const id of ['about', 'experience', 'skills', 'projects', 'contact']) {
       expect(el.querySelector(`section#${id}`)).not.toBeNull();
     }

@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Meta, Title } from '@angular/platform-browser';
 import { provideRouter, Router } from '@angular/router';
-import { SITE_CONFIG } from './config';
+import { SITE_CONFIG, ogImageFor } from './config';
 import { SeoService } from './seo.service';
 import { translations } from './translations';
 
@@ -51,7 +51,13 @@ describe('SeoService', () => {
     expect(meta.getTag('property="og:url"')?.content).toBe(`${SITE_CONFIG.siteUrl}/`);
     expect(meta.getTag('property="og:locale"')?.content).toBe('en_US');
     expect(meta.getTag('property="og:locale:alternate"')?.content).toBe('es_CO');
+    expect(meta.getTag('property="og:image"')?.content).toBe(
+      `${SITE_CONFIG.siteUrl}${ogImageFor('en')}`,
+    );
     expect(meta.getTag('property="og:image:alt"')?.content).toBe(translations.en.meta.ogImageAlt);
+    expect(meta.getTag('name="twitter:image"')?.content).toBe(
+      `${SITE_CONFIG.siteUrl}${ogImageFor('en')}`,
+    );
     expect(meta.getTag('name="robots"')).toBeNull();
 
     expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
@@ -77,7 +83,13 @@ describe('SeoService', () => {
     expect(meta.getTag('property="og:url"')?.content).toBe(`${SITE_CONFIG.siteUrl}/es`);
     expect(meta.getTag('property="og:locale"')?.content).toBe('es_CO');
     expect(meta.getTag('property="og:locale:alternate"')?.content).toBe('en_US');
+    expect(meta.getTag('property="og:image"')?.content).toBe(
+      `${SITE_CONFIG.siteUrl}${ogImageFor('es')}`,
+    );
     expect(meta.getTag('property="og:image:alt"')?.content).toBe(translations.es.meta.ogImageAlt);
+    expect(meta.getTag('name="twitter:image"')?.content).toBe(
+      `${SITE_CONFIG.siteUrl}${ogImageFor('es')}`,
+    );
     expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
       `${SITE_CONFIG.siteUrl}/es`,
     );

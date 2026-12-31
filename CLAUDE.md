@@ -73,8 +73,8 @@ src/app/
     translations.ts    shell strings (meta, header, footer, 404), LANG_PATH, SECTION_IDS
     i18n.service.ts    lang derived from the URL; t(); localize(dict); first-visit redirect
     seo.service.ts     title, description, canonical, OG, hreflang per language & 404
-  shared/header/       sticky <header> + tui-app-bar: name, section anchors, lang + theme
-  shared/footer/
+  shared/header/       sticky <header> + tui-app-bar: site mark, scrollspy anchors, lang + theme
+  shared/footer/       copyright + back to top (section links live only in the sticky header)
   shared/reveal/       progressive-enhancement intersection/focus section reveal directive
   features/
     home/              composes hero + sections in SECTION_IDS order
@@ -168,19 +168,24 @@ them for prerendering. Specs that render Taiga components need `provideTaiga()`.
 `styles.scss`; JS-driven effects must check it too). Animations only reveal text
 that is already in the prerendered HTML.
 
-**SEO.** `src/index.html` hardcodes defaults (description, OG image, JSON-LD) for
-the shell; SeoService overrides the per-language tags. Keep `SITE_CONFIG` and
-`index.html` in sync. `public/sitemap.xml` lists `/` and `/es` with hreflang and is
-hand-maintained (two URLs). `public/og-default.png` is rendered from
+**SEO & generated assets.** `src/index.html` hardcodes defaults (description, OG image,
+`apple-touch-icon`, light/dark `theme-color`, JSON-LD) for the shell; SeoService overrides
+the per-language tags including localized `og:image` (`/og-default.png` for EN,
+`/og-es.png` for ES). Keep `SITE_CONFIG` and `index.html` in sync. `public/sitemap.xml`
+lists `/` and `/es` with hreflang and is hand-maintained (two URLs). `public/og-default.png`,
+`public/og-es.png` and `public/apple-touch-icon.png` are rendered from
 `scripts/generate-og.ts` (`bun run generate:og`) using the light theme's Gruvbox colors
-(parsed from `styles.scss`) and the site fonts (static TTFs of Jaini Purva and IBM
-Plex Sans fetched from Fontsource's CDN at the versions in `package.json`).
+(parsed from `styles.scss`) and the site fonts (static TTFs of Jaini Purva and IBM Plex
+Sans fetched from Fontsource's CDN at the versions in `package.json`). Downloadable EN/ES
+résumé PDFs (`public/cv-en.pdf`, `public/cv-es.pdf`, no phone number) are generated from
+the i18n dictionaries via `scripts/generate-cv.ts` (`bun run generate:cv`).
 
 **Vercel.** `vercel.json` permanently redirects (308) the retired blog
 (`blog.j4nn.dev/*`, `/blog`, `/blog/*`, `/feed.xml`) to the home page. Unknown URLs
 get `/404.html` with a real 404 status: `bun run build` copies it from
-`index.csr.html`, and the client renders NotFound. Don't replace it with a catch-all
-rewrite, which answers 200. Hashed files (`main-*`, `chunk-*`, `styles-*`,
+`index.csr.html`, and the client renders NotFound. The rules are one explicit `routes` list
+because Vercel's Angular preset otherwise appends a catch-all to `index.html`, which answers
+200. `routes` can't be combined with `redirects`, `headers` or `rewrites`. Hashed files (`main-*`, `chunk-*`, `styles-*`,
 `/media/*`) are cached as immutable; icons and unhashed images revalidate with
 `stale-while-revalidate`; HTML revalidates. `<base href="/">` must stay:
 `/es/index.html` references hashed assets relatively.

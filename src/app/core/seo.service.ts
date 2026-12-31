@@ -1,6 +1,6 @@
 import { DOCUMENT, Injectable, effect, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
-import { SITE_CONFIG, toCanonicalUrl } from './config';
+import { SITE_CONFIG, ogImageFor, toCanonicalUrl } from './config';
 import { I18nService } from './i18n.service';
 import { LANGS, LANG_PATH, translations } from './translations';
 
@@ -32,6 +32,7 @@ export class SeoService {
 
       const otherLang = lang === 'en' ? 'es' : 'en';
       const url = toCanonicalUrl(LANG_PATH[lang]);
+      const ogImage = toCanonicalUrl(ogImageFor(lang));
 
       this.title.setTitle(meta.title);
       this.meta.removeTag('name="robots"');
@@ -44,9 +45,11 @@ export class SeoService {
         property: 'og:locale:alternate',
         content: translations[otherLang].meta.locale,
       });
+      this.meta.updateTag({ property: 'og:image', content: ogImage });
       this.meta.updateTag({ property: 'og:image:alt', content: meta.ogImageAlt });
       this.meta.updateTag({ name: 'twitter:title', content: meta.title });
       this.meta.updateTag({ name: 'twitter:description', content: meta.description });
+      this.meta.updateTag({ name: 'twitter:image', content: ogImage });
 
       this.setLink('canonical', url);
       for (const l of LANGS) this.setLink('alternate', toCanonicalUrl(LANG_PATH[l]), l);

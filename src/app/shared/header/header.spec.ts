@@ -3,24 +3,43 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { provideTaiga, TUI_DARK_MODE, TuiRoot } from '@taiga-ui/core';
 import { I18nService } from '../../core/i18n.service';
+import { SECTION_IDS } from '../../core/translations';
 import { Header } from './header';
 
 // The dropdown renders in Taiga's portal layer, which lives in <tui-root>.
 @Component({
   imports: [Header, TuiRoot],
-  template: '<tui-root><app-header /></tui-root>',
+  template: `
+    <tui-root>
+      <app-header />
+      @for (id of sections; track id) {
+        <section [id]="id"></section>
+      }
+    </tui-root>
+  `,
 })
-class Host {}
+class Host {
+  protected readonly sections = SECTION_IDS;
+}
+
+type ObserverCallback = (entries: Partial<IntersectionObserverEntry>[]) => void;
 
 describe('Header', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Host],
-      providers: [provideRouter([{ path: 'es', children: [] }]), provideTaiga()],
+      providers: [
+        provideRouter([
+          { path: 'es', children: [] },
+          { path: '**', children: [] },
+        ]),
+        provideTaiga(),
+      ],
     }).compileComponents();
   });
 
   afterEach(() => {
+    vi.unstubAllGlobals();
     vi.restoreAllMocks();
   });
 
@@ -42,10 +61,45 @@ describe('Header', () => {
     return { fixture, el, button, open };
   }
 
+  function stubIntersectionObserver() {
+    let callback: ObserverCallback | undefined;
+    let observed: Element[] = [];
+    let disconnected = 0;
+
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        constructor(cb: ObserverCallback) {
+          callback = cb;
+        }
+        observe(element: Element): void {
+          observed.push(element);
+        }
+        disconnect(): void {
+          disconnected += 1;
+          observed = [];
+        }
+      },
+    );
+
+    return {
+      trigger: (entries: Partial<IntersectionObserverEntry>[]) => callback?.(entries),
+      get observed() {
+        return observed;
+      },
+      get disconnected() {
+        return disconnected;
+      },
+    };
+  }
+
   it('renders a header landmark with brand, desktop nav and a closed menu button', async () => {
     const { el, button } = await render('/');
     expect(el.querySelector('header')).not.toBeNull();
-    expect(el.querySelector('a.brand')?.getAttribute('href')).toBe('/');
+    const brand = el.querySelector('a.brand');
+    expect(brand?.getAttribute('href')).toBe('/');
+    expect(brand?.textContent.trim()).toBe('j4nn.dev');
+    expect(brand?.getAttribute('aria-label')).toBe('j4nn.dev, home');
     expect(el.querySelectorAll('nav.nav a')).toHaveLength(5);
     expect(button?.textContent).toContain('Open the section menu');
     expect(button?.getAttribute('aria-expanded')).not.toBe('true');
@@ -108,5 +162,72 @@ describe('Header', () => {
 
     expect(darkMode()).toBe(true);
     expect(themeButton.textContent).toContain('Switch to light theme');
+  });
+
+  describe('scrollspy', () => {
+    it('marks the intersecting section in desktop nav and mobile menu, then clears at top', async () => {
+      const io = stubIntersectionObserver();
+      const scrollY = vi.spyOn(window, 'scrollY', 'get').mockReturnValue(600);
+      const { fixture, el, open } = await render('/');
+
+      expect(io.observed.map((node) => node.id)).toEqual([...SECTION_IDS]);
+
+      const skillsSection = el.querySelector('#skills')!;
+      io.trigger([{ target: skillsSection, isIntersecting: true }]);
+      fixture.detectChanges();
+
+      const navLinks = Array.from(el.querySelectorAll<HTMLAnchorElement>('nav.nav a'));
+      const activeNav = navLinks.filter((link) => link.getAttribute('aria-current') === 'location');
+      expect(activeNav).toHaveLength(1);
+      expect(activeNav[0].getAttribute('href')).toBe('/#skills');
+      expect(activeNav[0].getAttribute('data-state')).toBe('active');
+
+      await open();
+      const menuLinks = Array.from(
+        el.querySelectorAll<HTMLAnchorElement>('tui-dropdown a[tuiOption]'),
+      );
+      const activeMenu = menuLinks.filter(
+        (link) => link.getAttribute('aria-current') === 'location',
+      );
+      expect(activeMenu).toHaveLength(1);
+      expect(activeMenu[0].getAttribute('href')).toBe('/#skills');
+
+      // Leaving the section mid-page keeps the last active indicator without flickering.
+      io.trigger([{ target: skillsSection, isIntersecting: false }]);
+      fixture.detectChanges();
+      expect(activeNav[0].getAttribute('aria-current')).toBe('location');
+
+      // Back at the top of the page (hero), the active indicator clears.
+      scrollY.mockReturnValue(0);
+      io.trigger([{ target: skillsSection, isIntersecting: false }]);
+      fixture.detectChanges();
+      expect(el.querySelector('nav.nav a[aria-current="location"]')).toBeNull();
+    });
+
+    it('clears the indicator on non-home routes and disconnects on destroy', async () => {
+      const io = stubIntersectionObserver();
+      vi.spyOn(window, 'scrollY', 'get').mockReturnValue(600);
+      const { fixture, el } = await render('/');
+
+      io.trigger([{ target: el.querySelector('#about')!, isIntersecting: true }]);
+      fixture.detectChanges();
+      expect(el.querySelector('nav.nav a[aria-current="location"]')?.getAttribute('href')).toBe(
+        '/#about',
+      );
+
+      await TestBed.inject(Router).navigateByUrl('/not-found');
+      await fixture.whenStable();
+      expect(el.querySelector('nav.nav a[aria-current="location"]')).toBeNull();
+      expect(io.observed).toEqual([]);
+
+      await TestBed.inject(Router).navigateByUrl('/');
+      await fixture.whenStable();
+      expect(io.observed).toHaveLength(SECTION_IDS.length);
+
+      const disconnectsBefore = io.disconnected;
+      fixture.destroy();
+      expect(io.disconnected).toBeGreaterThan(disconnectsBefore);
+      expect(io.observed).toEqual([]);
+    });
   });
 });

@@ -19,6 +19,15 @@
   gap: 1rem;
 }
 
+.hero__availability {
+  // Let the status label wrap cleanly on narrow viewports instead of clipping.
+  block-size: auto;
+  padding: 0.25rem 0.625rem;
+  // Taiga's own gap is 0.25rem, minus the icon's negative margin: too tight for a sentence.
+  gap: 0.5rem;
+  white-space: normal;
+}
+
 .hero__name {
   margin: 0;
   // Taiga's h1 token, scaled up fluidly: the display face is the page's signature.

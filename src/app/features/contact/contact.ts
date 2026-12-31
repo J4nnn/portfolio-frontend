@@ -2,7 +2,7 @@ import { Clipboard } from '@angular/cdk/clipboard';
 import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { TuiButton } from '@taiga-ui/core';
 import { TuiCardLarge } from '@taiga-ui/layout';
-import { SITE_CONFIG } from '../../core/config';
+import { SITE_CONFIG, cvPathFor } from '../../core/config';
 import { I18nService } from '../../core/i18n.service';
 import { CONTACT_I18N } from './contact.i18n';
 
@@ -22,6 +22,7 @@ export class Contact {
   private readonly i18n = inject(I18nService);
   protected readonly t = this.i18n.t;
   protected readonly text = this.i18n.localize(CONTACT_I18N);
+  protected readonly cvUrl = computed(() => cvPathFor(this.i18n.lang()));
 
   protected readonly email = SITE_CONFIG.email;
   protected readonly mailto = `mailto:${SITE_CONFIG.email}`;

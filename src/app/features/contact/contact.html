@@ -64,6 +64,11 @@
           <span class="visually-hidden">{{ t().newTab }}</span>
         </a>
       </li>
+      <li>
+        <a appearance="flat" download iconStart="@tui.download" tuiButton [href]="cvUrl()">
+          {{ text().downloadCv }}
+        </a>
+      </li>
     </ul>
   </div>
 </section>

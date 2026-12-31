@@ -1,5 +1,14 @@
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero__text">
+    <span
+      class="hero__availability accent-tint"
+      tuiBadge
+      appearance="secondary"
+      size="m"
+      iconStart="@tui.briefcase"
+    >
+      {{ text().availability }}
+    </span>
     <h1 class="hero__name" id="hero-title">{{ name }}</h1>
     <p class="hero__role">{{ text().role }}</p>
     <p class="hero__intro">{{ text().intro }}</p>
@@ -20,6 +29,9 @@
       </a>
       <a appearance="secondary" tuiButton [routerLink]="home()" fragment="projects">
         {{ text().projectsCta }}
+      </a>
+      <a appearance="outline" download iconStart="@tui.download" tuiButton [href]="cvUrl()">
+        {{ text().downloadCv }}
       </a>
 
       <ul class="hero__profiles" role="list" [attr.aria-label]="text().profiles">
