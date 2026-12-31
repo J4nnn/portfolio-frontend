@@ -10,6 +10,7 @@ export const SITE_CONFIG = {
   /** The site's own name, shown in the header next to the favicon's mark. */
   brand: 'j4nn.dev',
   siteUrl: 'https://www.j4nn.dev',
+  sudokuUrl: 'https://sudoku.j4nn.dev',
   email: 'j4nn.dev@gmail.com',
   githubUrl: 'https://github.com/J4nnn',
   linkedinUrl: 'https://www.linkedin.com/in/j4nn/',

@@ -1,5 +1,5 @@
 import { SITE_CONFIG } from '../../core/config';
-import { AppLang } from '../../core/translations';
+import { AppLang, LANG_PATH } from '../../core/translations';
 
 interface ProjectDate {
   value: string;
@@ -90,6 +90,27 @@ export const PROJECTS_I18N: Record<AppLang, ProjectsText> = {
         tags: ['FastAPI', 'Firebase', 'Python'],
       },
       {
+        id: 'sudoku',
+        title: 'Sudoku',
+        context: 'Personal project · Web game',
+        start: { value: '2026-12', label: 'Dec 2026' },
+        description:
+          'A free Sudoku game that runs entirely in the browser: three levels, a daily puzzle shared by every player, notes, hints and statistics, in English and Spanish.',
+        highlights: [
+          'Generates every puzzle in a Web Worker and grades it by the techniques needed to solve it, so none requires guessing.',
+          'Gives everyone the same daily puzzle without a server, by seeding the generator with the date.',
+          'Playable with the keyboard alone, with screen reader announcements and saved progress.',
+        ],
+        tags: ['Angular 22', 'TypeScript', 'Web Workers', 'Taiga UI', 'Vitest'],
+        links: [
+          {
+            label: 'Play',
+            url: SITE_CONFIG.sudokuUrl,
+            icon: '@tui.external-link',
+          },
+        ],
+      },
+      {
         id: 'portfolio',
         title: 'This portfolio',
         context: 'Personal project · Frontend development',
@@ -163,6 +184,27 @@ export const PROJECTS_I18N: Record<AppLang, ProjectsText> = {
           'Diseño de endpoints API y manejo de los datos de la aplicación con Firebase.',
         ],
         tags: ['FastAPI', 'Firebase', 'Python'],
+      },
+      {
+        id: 'sudoku',
+        title: 'Sudoku',
+        context: 'Proyecto personal · Juego web',
+        start: { value: '2026-12', label: 'Dic 2026' },
+        description:
+          'Un juego de sudoku gratuito que funciona por completo en el navegador: tres niveles, un sudoku del día igual para todos, notas, pistas y estadísticas, en español e inglés.',
+        highlights: [
+          'Genera cada sudoku en un Web Worker y lo clasifica según las técnicas necesarias para resolverlo, así que ninguno obliga a adivinar.',
+          'Ofrece a todos el mismo sudoku del día sin servidor, porque la fecha es la semilla del generador.',
+          'Se puede jugar solo con el teclado, con anuncios para lectores de pantalla y progreso guardado.',
+        ],
+        tags: ['Angular 22', 'TypeScript', 'Web Workers', 'Taiga UI', 'Vitest'],
+        links: [
+          {
+            label: 'Jugar',
+            url: `${SITE_CONFIG.sudokuUrl}${LANG_PATH.es}`,
+            icon: '@tui.external-link',
+          },
+        ],
       },
       {
         id: 'portfolio',
