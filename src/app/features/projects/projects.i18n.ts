@@ -108,6 +108,11 @@ export const PROJECTS_I18N: Record<AppLang, ProjectsText> = {
             url: SITE_CONFIG.sudokuUrl,
             icon: '@tui.external-link',
           },
+          {
+            label: 'Code',
+            url: SITE_CONFIG.sudokuRepoUrl,
+            icon: '@tui.github',
+          },
         ],
       },
       {
@@ -129,6 +134,11 @@ export const PROJECTS_I18N: Record<AppLang, ProjectsText> = {
             label: 'Live site',
             url: SITE_CONFIG.siteUrl,
             icon: '@tui.external-link',
+          },
+          {
+            label: 'Code',
+            url: SITE_CONFIG.portfolioRepoUrl,
+            icon: '@tui.github',
           },
         ],
       },
@@ -204,6 +214,11 @@ export const PROJECTS_I18N: Record<AppLang, ProjectsText> = {
             url: `${SITE_CONFIG.sudokuUrl}${LANG_PATH.es}`,
             icon: '@tui.external-link',
           },
+          {
+            label: 'Código',
+            url: SITE_CONFIG.sudokuRepoUrl,
+            icon: '@tui.github',
+          },
         ],
       },
       {
@@ -225,6 +240,11 @@ export const PROJECTS_I18N: Record<AppLang, ProjectsText> = {
             label: 'Sitio en vivo',
             url: SITE_CONFIG.siteUrl,
             icon: '@tui.external-link',
+          },
+          {
+            label: 'Código',
+            url: SITE_CONFIG.portfolioRepoUrl,
+            icon: '@tui.github',
           },
         ],
       },

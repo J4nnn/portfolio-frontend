@@ -13,6 +13,8 @@ export const SITE_CONFIG = {
   sudokuUrl: 'https://sudoku.j4nn.dev',
   email: 'j4nn.dev@gmail.com',
   githubUrl: 'https://github.com/J4nnn',
+  portfolioRepoUrl: 'https://github.com/J4nnn/portfolio-frontend',
+  sudokuRepoUrl: 'https://github.com/J4nnn/sudoku',
   linkedinUrl: 'https://www.linkedin.com/in/j4nn/',
   defaultOgImage: '/og-default.png',
   ogImages: {

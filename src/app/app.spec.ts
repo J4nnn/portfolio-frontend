@@ -45,6 +45,26 @@ describe('App', { timeout: PAGE_RENDER_TIMEOUT_MS }, () => {
     expect(document.documentElement.lang).toBe('es');
   });
 
+  describe('for a first Spanish-speaking visitor', () => {
+    beforeEach(() => {
+      localStorage.clear();
+      vi.spyOn(navigator, 'language', 'get').mockReturnValue('es-CO');
+    });
+
+    afterEach(() => vi.restoreAllMocks());
+
+    it('opens /es instead of /, keeping the query and fragment', async () => {
+      await render('/?ref=cv#projects');
+      expect(TestBed.inject(Router).url).toBe('/es?ref=cv#projects');
+    });
+
+    it('stays on an unknown address', async () => {
+      const { el } = await render('/nope');
+      expect(TestBed.inject(Router).url).toBe('/nope');
+      expect(el.textContent).toContain('Page not found');
+    });
+  });
+
   it('shows the localized not-found page for unknown paths', async () => {
     const { fixture, el } = await render('/nope');
     expect(el.textContent).toContain('Page not found');

@@ -66,14 +66,17 @@ describe('Projects', () => {
       ),
     ).toEqual(Array(5).fill(['header', 'p', 'footer']));
 
-    // Only the public sites have a link; private repos have none.
+    // Only the public projects have links.
     const cardLinks = el.querySelectorAll<HTMLAnchorElement>('article a');
     expect(Array.from(cardLinks, (link) => link.href)).toEqual([
       `${SITE_CONFIG.sudokuUrl}/`,
+      SITE_CONFIG.sudokuRepoUrl,
       `${SITE_CONFIG.siteUrl}/`,
+      SITE_CONFIG.portfolioRepoUrl,
     ]);
     expect(cardLinks[0].textContent).toContain('Play');
-    expect(cardLinks[1].textContent).toContain('Live site');
+    expect(cardLinks[1].textContent).toContain('Code');
+    expect(cardLinks[2].textContent).toContain('Live site');
     for (const link of cardLinks) {
       expect(link.target).toBe('_blank');
       expect(link.rel).toContain('noopener');
@@ -110,10 +113,13 @@ describe('Projects', () => {
     const cardLinks = el.querySelectorAll<HTMLAnchorElement>('article a');
     expect(Array.from(cardLinks, (link) => link.href)).toEqual([
       `${SITE_CONFIG.sudokuUrl}/es`,
+      SITE_CONFIG.sudokuRepoUrl,
       `${SITE_CONFIG.siteUrl}/`,
+      SITE_CONFIG.portfolioRepoUrl,
     ]);
     expect(cardLinks[0].textContent).toContain('Jugar');
-    expect(cardLinks[1].textContent).toContain('Sitio en vivo');
+    expect(cardLinks[1].textContent).toContain('Código');
+    expect(cardLinks[2].textContent).toContain('Sitio en vivo');
     expect(cardLinks[0].textContent).toContain('(se abre en una pestaña nueva)');
     expect(el.querySelectorAll('article')).toHaveLength(5);
   });
