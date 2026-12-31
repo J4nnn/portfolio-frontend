@@ -33,12 +33,12 @@ describe('Projects', () => {
     return { fixture, el: fixture.nativeElement as HTMLElement };
   }
 
-  it('renders all 4 CV projects, dates, technologies, live link and GitHub link in English', async () => {
+  it('renders all 5 projects, dates, technologies, live links and GitHub link in English', async () => {
     const { el } = await render('/');
 
     expect(el.querySelector('#projects-title')?.textContent).toContain('Projects');
     expect(Array.from(el.querySelectorAll('h3'), (heading) => heading.textContent?.trim())).toEqual(
-      ['COMA', 'Datos a la U', 'SentIA', 'This portfolio'],
+      ['COMA', 'Datos a la U', 'SentIA', 'Sudoku', 'This portfolio'],
     );
     expect(el.textContent).toContain('modular monolith');
     expect(el.textContent).toContain('3rd place nationwide');
@@ -51,6 +51,7 @@ describe('Projects', () => {
       '2024',
       '2024-10',
       '2024-11',
+      '2026-12',
       '2026-11',
     ]);
 
@@ -63,16 +64,21 @@ describe('Projects', () => {
       Array.from(el.querySelectorAll('article'), (card) =>
         Array.from(card.children, (child) => child.localName),
       ),
-    ).toEqual(Array(4).fill(['header', 'p', 'footer']));
+    ).toEqual(Array(5).fill(['header', 'p', 'footer']));
 
-    // Only the portfolio card has an external live site link; private repos have none.
+    // Only the public sites have a link; private repos have none.
     const cardLinks = el.querySelectorAll<HTMLAnchorElement>('article a');
-    expect(cardLinks).toHaveLength(1);
-    expect(cardLinks[0].href).toBe(`${SITE_CONFIG.siteUrl}/`);
-    expect(cardLinks[0].target).toBe('_blank');
-    expect(cardLinks[0].rel).toContain('noopener');
-    expect(cardLinks[0].textContent).toContain('Live site');
-    expect(cardLinks[0].textContent).toContain('(opens in a new tab)');
+    expect(Array.from(cardLinks, (link) => link.href)).toEqual([
+      `${SITE_CONFIG.sudokuUrl}/`,
+      `${SITE_CONFIG.siteUrl}/`,
+    ]);
+    expect(cardLinks[0].textContent).toContain('Play');
+    expect(cardLinks[1].textContent).toContain('Live site');
+    for (const link of cardLinks) {
+      expect(link.target).toBe('_blank');
+      expect(link.rel).toContain('noopener');
+      expect(link.textContent).toContain('(opens in a new tab)');
+    }
 
     const sectionLinks = el.querySelectorAll<HTMLAnchorElement>('section > a');
     expect(sectionLinks).toHaveLength(1);
@@ -90,7 +96,7 @@ describe('Projects', () => {
 
     expect(el.querySelector('#projects-title')?.textContent).toContain('Proyectos');
     expect(Array.from(el.querySelectorAll('h3'), (heading) => heading.textContent?.trim())).toEqual(
-      ['COMA', 'Datos a la U', 'SentIA', 'Este portafolio'],
+      ['COMA', 'Datos a la U', 'SentIA', 'Sudoku', 'Este portafolio'],
     );
     expect(el.textContent).toContain('3.er lugar nacional');
     expect(el.textContent).toContain('Desarrollador backend');
@@ -102,11 +108,14 @@ describe('Projects', () => {
     expect(el.textContent).not.toContain('This portfolio');
 
     const cardLinks = el.querySelectorAll<HTMLAnchorElement>('article a');
-    expect(cardLinks).toHaveLength(1);
-    expect(cardLinks[0].href).toBe(`${SITE_CONFIG.siteUrl}/`);
-    expect(cardLinks[0].textContent).toContain('Sitio en vivo');
+    expect(Array.from(cardLinks, (link) => link.href)).toEqual([
+      `${SITE_CONFIG.sudokuUrl}/es`,
+      `${SITE_CONFIG.siteUrl}/`,
+    ]);
+    expect(cardLinks[0].textContent).toContain('Jugar');
+    expect(cardLinks[1].textContent).toContain('Sitio en vivo');
     expect(cardLinks[0].textContent).toContain('(se abre en una pestaña nueva)');
-    expect(el.querySelectorAll('article')).toHaveLength(4);
+    expect(el.querySelectorAll('article')).toHaveLength(5);
   });
 
   it('opens and closes the Taiga details dialog with highlights, tags and links', async () => {
@@ -115,10 +124,10 @@ describe('Projects', () => {
     expect(el.querySelector('tui-dialog')).toBeNull();
 
     const detailsButtons = el.querySelectorAll<HTMLButtonElement>('article button[tuiButton]');
-    expect(detailsButtons).toHaveLength(4);
+    expect(detailsButtons).toHaveLength(5);
 
     // Open details for "This portfolio" (includes a live link).
-    detailsButtons[3].click();
+    detailsButtons[4].click();
     fixture.detectChanges();
     await fixture.whenStable();
 

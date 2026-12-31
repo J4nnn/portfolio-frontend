@@ -463,9 +463,9 @@ class PdfBuilder {
     color: Rgb,
     charSpace = 0,
   ): void {
-    const tc = charSpace !== 0 ? ` ${fmt(charSpace)} Tc` : '';
+    // Always set: the spacing outlives the text block, so a heading's would leak into the rest.
     this.current.ops.push(
-      `BT /${font} ${fmt(fontSize)} Tf${tc} ${fmtColor(color)} rg 1 0 0 1 ${fmt(x)} ${fmt(y)} Tm ${pdfString(text)} Tj ET`,
+      `BT /${font} ${fmt(fontSize)} Tf ${fmt(charSpace)} Tc ${fmtColor(color)} rg 1 0 0 1 ${fmt(x)} ${fmt(y)} Tm ${pdfString(text)} Tj ET`,
     );
   }
 

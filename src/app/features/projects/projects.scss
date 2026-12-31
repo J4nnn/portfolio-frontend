@@ -22,6 +22,11 @@
     display: grid;
     min-inline-size: 0;
   }
+
+  // Two columns at most: an odd last card takes the whole row instead of leaving a hole.
+  > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
 
 article {
