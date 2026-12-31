@@ -7,6 +7,8 @@ import type { AppLang } from './translations';
  */
 export const SITE_CONFIG = {
   authorName: 'Janer Vega',
+  /** The site's own name, shown in the header next to the favicon's mark. */
+  brand: 'j4nn.dev',
   siteUrl: 'https://www.j4nn.dev',
   email: 'j4nn.dev@gmail.com',
   githubUrl: 'https://github.com/J4nnn',

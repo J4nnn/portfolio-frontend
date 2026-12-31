@@ -1,20 +1,6 @@
 <footer class="footer">
-  <nav [attr.aria-label]="t().footer.nav">
-    <ul class="footer__links">
-      @for (id of sections; track id) {
-        <li>
-          <a tuiButton [routerLink]="home()" [fragment]="id">
-            {{ t().header.sections[id] }}
-          </a>
-        </li>
-      }
-    </ul>
-  </nav>
-
-  <div class="footer__meta">
-    <p class="footer__copy">© {{ year }} {{ name }} · {{ t().footer.builtWith }}</p>
-    <a tuiButton iconStart="@tui.arrow-up" [routerLink]="home()" fragment="top" (click)="toTop()">
-      {{ t().footer.backToTop }}
-    </a>
-  </div>
+  <p class="footer__copy">© {{ year }} {{ name }} · {{ t().footer.builtWith }}</p>
+  <a tuiButton iconStart="@tui.arrow-up" [routerLink]="home()" fragment="top" (click)="toTop()">
+    {{ t().footer.backToTop }}
+  </a>
 </footer>

@@ -34,7 +34,7 @@ type SectionId = (typeof SECTION_IDS)[number];
 const LANG_FLAG: Record<AppLang, 'US' | 'CO'> = { en: 'US', es: 'CO' };
 
 /**
- * Sticky top bar: name (home link), section anchors (inline on wide screens, a
+ * Sticky top bar: site mark (home link), section anchors (inline on wide screens, a
  * dropdown menu on narrow ones), language and theme switches.
  */
 @Component({
@@ -63,7 +63,7 @@ export class Header {
     this.darkMode() ? this.t().header.toLight : this.t().header.toDark,
   );
 
-  protected readonly name = SITE_CONFIG.authorName;
+  protected readonly brand = SITE_CONFIG.brand;
   protected readonly sections = SECTION_IDS;
   protected readonly home = this.i18n.homePath;
   protected readonly otherLang = computed<AppLang>(() => (this.i18n.lang() === 'en' ? 'es' : 'en'));

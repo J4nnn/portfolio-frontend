@@ -96,7 +96,10 @@ describe('Header', () => {
   it('renders a header landmark with brand, desktop nav and a closed menu button', async () => {
     const { el, button } = await render('/');
     expect(el.querySelector('header')).not.toBeNull();
-    expect(el.querySelector('a.brand')?.getAttribute('href')).toBe('/');
+    const brand = el.querySelector('a.brand');
+    expect(brand?.getAttribute('href')).toBe('/');
+    expect(brand?.textContent.trim()).toBe('j4nn.dev');
+    expect(brand?.getAttribute('aria-label')).toBe('j4nn.dev, home');
     expect(el.querySelectorAll('nav.nav a')).toHaveLength(5);
     expect(button?.textContent).toContain('Open the section menu');
     expect(button?.getAttribute('aria-expanded')).not.toBe('true');

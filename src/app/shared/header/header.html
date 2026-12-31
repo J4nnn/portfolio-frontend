@@ -1,7 +1,8 @@
 <header>
   <tui-app-bar size="l">
     <a tuiSlot="start" class="brand" [routerLink]="home()" [attr.aria-label]="t().header.home">
-      {{ name }}
+      <img alt="" height="24" src="/favicon.svg" width="24" />
+      {{ brand }}
     </a>
 
     <nav class="nav" [attr.aria-label]="t().header.nav">
